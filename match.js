@@ -78,7 +78,7 @@ const SkinMatch=(()=>{
     return {verdict,known,avoid,care,good,notes,look,pick:product?.pick||'',omitted:item.omitted}
   }
 
-  function create({btn,icon,esc,bottle,state,items,karte}){
+  function create({btn,icon,esc,bottle,state,items,karte,voice=()=>''}){
     let seen=[],at=-1
     const skin=()=>state().skin||{answers:{},verdicts:{},ng:[]}
     const first=()=>({洗顔料:'wash',保湿剤:'3',日焼け止め:'sun'})[karte.done()?karte.result().next?.kind:'']||'3'
@@ -111,7 +111,7 @@ const SkinMatch=(()=>{
         ${seen.length>1?'<h3>今日確かめた商品</h3><div class="rowStack">'+seen.map((s,i)=>btn('seen29','<span><b>'+esc(s.item.title)+'</b><small>'+verdicts[judge(s.item,s.use,items(),skin()).verdict][0]+'</small></span>'+(i===at?icon('check',18):'<span aria-hidden="true">›</span>'),'seen29',i,i===at?'aria-current="true"':'')).join('')+'</div><p class="meta">この一覧は保存しません。</p>':''}
         ${btn('again29',icon('camera',18)+'別の商品を確かめる','main24 full')}
         ${keepable&&!listed?btn('keep29',icon('save',18)+'コスメに登録する','minor full'):''}
-        <p class="guard26">成分名だけを見た一般的な案内です。配合量や使い心地、効果、アレルギーはわかりません。初めて使うときは、目立たない所で少量から試してください。</p></div>`
+        <p class="guard26">成分名だけを見た一般的な案内です。配合量や使い心地、効果、アレルギーはわかりません。初めて使うときは、目立たない所で少量から試してください。</p>${voice('この結果は、選ぶ役に立ちましたか？')}</div>`
     }
     function start(){
       return `<div class="guidePath26"><div class="opening26"><h3>買う前に、成分表を確かめる</h3><p>${karte.done()?'あなたの肌カルテと、合わなかった成分の記録に照らして確かめます。':'合わなかった成分の記録に照らして確かめます。肌の相談に答えると、悩みに合わせた結果になります。'}</p></div>

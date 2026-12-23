@@ -1,10 +1,15 @@
 // The purchase notebook and the fictional skin simulator are separate views.
 // Only a confirmed comparison can temporarily replace the simulator's ingredients.
+// Address of the feedback form. tools/trial-build.cjs fills it in for the trial;
+// while it is empty no feedback link appears.
+const FEEDBACK='https://docs.google.com/forms/d/e/1FAIpQLSccLPKuZqym0SMWQ5rBjvBOsCzQ-99FfQYdrhBzpXB0K-WX7A/viewform'
 function startStudio24() {
   const dict=routineDict24, book=LabNotebook, lib=book.make(dict)
   const {bottle,mark,swatches}=LabGlass
   const storeKey=book.key
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+  // Nothing about the visitor's answers goes into this link.
+  const voice=lead=>FEEDBACK?`<div class="voice30"><p>${lead}</p><a class="minor" href="${esc(FEEDBACK)}" target="_blank" rel="noopener noreferrer">感想を送る（1〜2分・匿名）</a></div>`:''
   const cash=x=>x===null?'未入力':Math.round(x).toLocaleString('ja-JP')+'円'
   const shortCost=x=>x===null?'費用未入力':cash(x)+' / 30日'
   const costChange=x=>x===null?'差額は未計算':Math.abs(x)<1e-8?'同額':Math.abs(x)<.5?'ほぼ同額':cash(Math.abs(x))+(x<0?'安い':'高い')
@@ -245,7 +250,7 @@ function startStudio24() {
           <div class="compareRoute26"><button id="my24">${icon('camera',21)}<span></span></button><button id="example24">見本で試す</button></div>
           <div class="more25"><span>根拠を読みたい方へ</span><button id="read24">${icon('note',16)}論文の一覧</button></div>
           <div class="route24"></div></details><div id="status24"></div>
-        <nav class="legal26" aria-label="規約など">${plus.selling?'<button type="button" id="plus27">買い切り版</button><a href="tokushoho.html" target="_blank" rel="noopener">特商法の表示</a>':''}<a href="terms.html" target="_blank" rel="noopener">利用規約</a><a href="privacy.html" target="_blank" rel="noopener">プライバシー</a></nav>
+        <nav class="legal26" aria-label="規約など">${plus.selling?'<button type="button" id="plus27">買い切り版</button><a href="tokushoho.html" target="_blank" rel="noopener">特商法の表示</a>':''}<a href="terms.html" target="_blank" rel="noopener">利用規約</a><a href="privacy.html" target="_blank" rel="noopener">プライバシー</a>${FEEDBACK?`<a href="${esc(FEEDBACK)}" target="_blank" rel="noopener noreferrer">感想を送る</a>`:''}</nav>
       </div></div>`
     el('help24').onclick=()=>openSheet('SKIN LAB の使い方',`<h3>肌の相談</h3><p>近い絵を選びながら21〜29問に答えると、朝と夜の手順、使うもの、見直す習慣が出ます。とばすこともできます。続けた場合の90日のイメージも見られます。</p>
        <h3>肌の記録</h3><p>始めるものを1つ決め、30・60・90日に同じ絵で答えると、始めたときと見比べられます。</p>
@@ -304,9 +309,9 @@ function startStudio24() {
     el('my24').querySelector('span').textContent=state.items.length?'自分の比較を開く':'コスメを比べる'
     if(el('plus27'))el('plus27').textContent=plus.active()?'購入済み':'買い切り版'
   }
-  const karte=SkinKarte.create({btn,icon,esc,bottle,state:()=>state,items:()=>state.items,engine:course26,paint})
+  const karte=SkinKarte.create({btn,icon,esc,bottle,state:()=>state,items:()=>state.items,engine:course26,paint,voice})
   const diary=SkinDiary.create({btn,icon,esc,state:()=>state,karte,date})
-  const match=SkinMatch.create({btn,icon,esc,bottle,state:()=>state,items:()=>state.items,karte})
+  const match=SkinMatch.create({btn,icon,esc,bottle,state:()=>state,items:()=>state.items,karte,voice})
   // Asked once, at the moment there is something worth keeping.
   function offerKeep(title){
     if(persisted)return

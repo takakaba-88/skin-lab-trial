@@ -1,9 +1,9 @@
 'use strict'
 // Offline copy of SKIN LAB's own files. Notes and photos never pass through here.
 // The two versions below are written by tools/stamp.cjs. Do not edit by hand.
-const APP='skinlab-app-318545a56'
+const APP='skinlab-app-cbe5dc891'
 const OCR='skinlab-ocr-94e1d2048'
-const CORE=["./","care.js?v=aa1fc8385","spots.js?v=c7ed4f1d4","studio.css?v=f56efaa37","care.css?v=6a69af62e","karte.css?v=1578a7046","path.css?v=c03ea6feb","path.js?v=532e68e3e","proof.js?v=ba540ba96","karte.js?v=d14ffe70b","match.js?v=748377e4f","diary.js?v=224bad7a9","routine.js?v=4f6a7fbd4","glass.js?v=115ada42b","notebook.js?v=71a57ced6","reader.js?v=50f47d47d","plus.js?v=c34b031e8","studio.js?v=6f3bb6a3b","collection.webp","face.webp","icon-180.png","icon-192.png","icon-512.png","icon-maskable.png","legal.css","manifest.webmanifest","privacy.html","terms.html"]
+const CORE=["./","care.js?v=aa1fc8385","spots.js?v=c7ed4f1d4","studio.css?v=f56efaa37","care.css?v=6a69af62e","karte.css?v=1eb66e85c","path.css?v=c03ea6feb","path.js?v=532e68e3e","proof.js?v=ba540ba96","karte.js?v=68d9e9cf0","match.js?v=931d30f9d","diary.js?v=224bad7a9","routine.js?v=4f6a7fbd4","glass.js?v=115ada42b","notebook.js?v=71a57ced6","reader.js?v=50f47d47d","plus.js?v=c34b031e8","studio.js?v=d7241a44d","collection.webp","face.webp","icon-180.png","icon-192.png","icon-512.png","icon-maskable.png","legal.css","manifest.webmanifest","privacy.html","terms.html"]
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

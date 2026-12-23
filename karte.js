@@ -407,7 +407,7 @@ const SkinKarte=(()=>{
     c.restore()
   }
 
-  function create({btn,icon,esc,bottle,state,items,engine,paint}){
+  function create({btn,icon,esc,bottle,state,items,engine,paint,voice=()=>''}){
     const fresh=()=>({answers:{},verdicts:{},ng:[]})
     const skin=()=>state().skin||fresh()
     const edit=change=>{const s=state();s.skin=s.skin||fresh();change(s.skin)}
@@ -486,7 +486,7 @@ const SkinKarte=(()=>{
         const now=list(answers()[id]).map(v=>labelOf(id,v)).filter(Boolean).join('、')
         return '<div class="row28"><span><small>'+questions[id].q+'</small><br>'+(now||'未回答')+'</span>'+btn('fix28','直す','link24',id,'aria-label="'+questions[id].q+'を直す"')+'</div>'}).join('')+'</details>'
       const foot=`<p class="guard26">回答をもとにした一般的な案内です。診断や効果の保証ではありません。合わないと感じたら使用をやめてください。</p>
-        <details class="refs26"><summary>参考にした資料</summary>${refs(r)}</details>${review}${btn('again27','最初から答え直す','link24 full')}${btn('forget27','相談の回答を消す','danger24 full')}`
+        <details class="refs26"><summary>参考にした資料</summary>${refs(r)}</details>${review}${btn('again27','最初から答え直す','link24 full')}${btn('forget27','相談の回答を消す','danger24 full')}${voice('この提案はどうでしたか？')}`
       const line=n=>'<li><small>'+n.from+'</small><span>'+n.to+'</span></li>'
       const notes=r.notes.length?'<div class="use26 notes28"><h3>あなたの答えから</h3><ul>'+r.notes.slice(0,5).map(line).join('')+'</ul>'+(r.notes.length>5?'<details class="more27"><summary>ほかに反映したこと　'+(r.notes.length-5)+'件</summary><ul>'+r.notes.slice(5).map(line).join('')+'</ul></details>':'')+'</div>':''
       const habits=r.habits.length?'<div class="use26"><h3>やめること・代わりにすること</h3><p class="meta">買い足さなくても、今日から変えられます。</p>'+r.habits.map(k=>{const h=SkinProof.habits[k];return `<div class="item26 habit28"><p class="no28">${h.stop}</p><p class="yes28">${h.todo}</p><p class="how26">${h.why}</p>${SkinProof.fold(h.papers,h.refs)}</div>`}).join('')+'</div>':''
