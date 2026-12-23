@@ -1,0 +1,163 @@
+/* Skin setup and ingredient comparisons */
+#diary #albumLabel26{margin:13px 0 4px;color:#2a4f45;font-size:.925rem;font-weight:600}
+#diary #control26{border-radius:14px;background:#e6efe7;color:#20483d;padding:10px 12px;margin:6px 0 9px;font-size:.85rem}
+#diary #diff26{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 8px;margin-top:5px;font-variant-numeric:tabular-nums}
+#diary #albumNote26{font-size:.84rem;line-height:1.65;color:#50635c;margin:8px 0 10px}
+@media(max-width:360px){#diary #stats b{font-size:16px}#diary #diff26{font-size:.79rem}}
+#choose,#care26{--pine26:#1d5346;--ink26:#183d36;--soft26:#e6f0e9;--line26:#d9e3db;--quiet26:#52665d;color:var(--ink26);font-family:system-ui,"Yu Gothic UI",sans-serif;letter-spacing:.012em}
+#choose{padding:18px 18px 0;background:radial-gradient(ellipse at 80% 28%,#f5e2d2 0,transparent 56%),#f9f7f1;max-width:535px}
+#choose .kicker{font:600 .7rem/1.65 system-ui;letter-spacing:.22em}
+#choose h2{font:600 1.4rem/1.45 "Yu Mincho",serif;letter-spacing:.06em;margin:3px 0}
+#choose #aim26{margin:4px 0 11px;font-size:.875rem;text-wrap:pretty;color:var(--quiet26)}
+#choose #mirror19{padding:0;margin:0 0 12px;background:transparent;position:relative;backdrop-filter:none;box-shadow:none;z-index:auto}
+#choose #mirror19 #preview15{width:clamp(160px,26svh,278px);max-width:100%;overflow:hidden;border-radius:24px;background:#eee1d5;box-shadow:0 12px 25px #54381810}
+#choose #sample15{margin:0;border-radius:24px}
+#choose #preview15 small{inset:auto auto 8px 8px;padding:3px 9px;color:#2e4b43;font-size:.73rem;letter-spacing:.02em}
+#choose #profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+#choose #profiles button{margin:0;padding:9px 2px;background:#ffffffd4;border:1px solid #d6dfd5;font-size:.925rem;text-align:center;color:#355148;min-height:44px}
+#choose #profiles button.on{border:1px solid var(--pine26);box-shadow:inset 0 0 0 1px var(--pine26);background:var(--soft26);font-weight:650;color:var(--pine26)}
+#choose .field26{border:1px solid #e6e6dd;background:#fffefb;border-radius:19px;padding:9px 12px 10px;box-shadow:0 4px 18px #213b3005}
+#choose #zones16,#care26 .seg26{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#edf0ec;border-radius:14px;padding:4px;margin:0 0 5px}
+#choose #zones16 button,#care26 .seg26 button{background:transparent;color:#405950;font-size:.875rem;min-height:40px;padding:7px 2px;margin:0;border:none;border-radius:11px;letter-spacing:0}
+#choose #zones16 button.on,#care26 .seg26 [aria-pressed="true"]{background:var(--pine26);color:#fff;font-weight:600}
+#choose #tune15,#choose #extra26{padding:0 3px;background:none}
+#choose :is(#tune15,#extra26) label{display:grid;grid-template-columns:6.2em minmax(40px,1fr) 2.4em;align-items:center;min-height:43px;text-align:left;color:#2a4942;font:500 .9rem/1.6 system-ui;letter-spacing:0;gap:3px}
+#choose #tune15 label{grid-template-columns:5.3em minmax(40px,1fr) 2.4em}
+#choose :is(#tune15,#extra26) input{margin:0;min-width:0;min-height:38px;cursor:pointer}
+#choose :is(#tune15,#extra26) output{text-align:right;font:600 .94rem/1.6 system-ui;font-variant-numeric:tabular-nums;color:#1d5346}
+#choose p.scale26,#choose p.note26,#choose #look26 p{font-size:.8125rem;line-height:1.55;color:#55675e;text-align:left;margin:1px 3px}
+#choose p.note26{padding:0 3px;margin-top:7px;line-height:1.6}
+#choose #look26{padding:0 13px;border-radius:14px;margin:9px 0 4px;background:#fffdf9d9;text-align:left;border:1px solid #e7e5dd}
+#choose #look26 summary{min-height:44px;display:list-item;padding:10px 0;font-size:.865rem;color:#39574b;letter-spacing:.01em}
+#choose #look26[open]{padding-bottom:12px}
+#choose #choice26{padding:12px 0 max(9px,env(safe-area-inset-bottom));position:sticky;bottom:0;background:linear-gradient(#f9f7f100,#f9f7f1 10px);z-index:4}
+#choose #controls26{display:contents}
+#choose #controls26 :is(summary,button,input){scroll-margin-block:calc(26svh + 18px) 155px}
+#choose #hint26,#choose .actions26 button{scroll-margin:0}
+#choose #hint26{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:11px 17px;text-align:left;background:linear-gradient(125deg,#1c4c41,#275e50);color:white;border:0;border-radius:18px;box-shadow:0 6px 14px #1a504119}
+#choose #hint26 small{display:block;color:#d6ede3;font:.8125rem/1.5 system-ui;letter-spacing:.03em;margin-bottom:2px}
+#choose #hint26 b{display:block;font-size:1rem;line-height:1.55;letter-spacing:.01em;font-weight:610}
+#choose #hint26 .arrow26{display:grid;place-content:center;flex:none;border:1px solid #f3fff650;width:32px;height:32px;border-radius:50%;font:1.7rem/1 Georgia;padding-bottom:4px}
+#choose .actions26{display:grid;grid-template-columns:1fr 2.4fr;gap:7px;margin-top:6px}
+#choose #enter10,#choose #chooseBack{margin:0;background:none;letter-spacing:.025em;padding:7px 3px;color:var(--pine26);font:550 .93rem/1.5 system-ui;min-height:44px}
+#choose #enter10{border:1px solid #c6d6cb;border-radius:15px;background:#fffefa}
+#choose #chooseBack{color:#52665d;text-decoration:underline;text-underline-offset:4px}
+main .gameIntro25{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8125rem}
+main #guideMain26{flex:none;font-size:.875rem;background:#fefffa;border:1px solid #c5d6ca;min-height:44px;color:#1b5145;padding:6px 12px;font-weight:600}
+#care26{width:min(100vw - 34px,540px);max-width:100vw;max-height:min(94dvh,1000px);margin:auto;padding:0;overscroll-behavior:contain;overflow:auto;background:#faf9f4;border:none;border-radius:25px;box-shadow:0 28px 86px #18352c35;line-height:1.65;text-align:left;scroll-padding-top:64px;--side26:21px}
+#care26::backdrop{background:#17312c6e;backdrop-filter:blur(5px)}
+#care26 .cap26{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:7px var(--side26);background:#faf9f4fa;border-bottom:1px solid var(--line26)}
+#care26 h2{font:600 1.175rem/1.5 "Yu Mincho",serif;letter-spacing:.04em;margin:0;color:var(--ink26);outline:none}
+#care26 .cap26 button{font:400 1.7rem/1 Georgia;padding:0;min-width:44px;flex:none;border:0;background:transparent;color:var(--ink26);margin-right:-7px}
+#care26 .body26{padding:15px var(--side26) max(20px,env(safe-area-inset-bottom))}
+#care26 .body26>div{min-width:0}
+#care26 button{font-size:.91rem;min-height:44px;letter-spacing:0;touch-action:manipulation;margin:0}
+#care26 :is(button,summary,a,input):focus-visible{outline:3px solid #aa5829;outline-offset:2px}
+#care26 p{margin:6px 0 10px;font-size:.91rem;line-height:1.7;text-wrap:pretty}
+#care26 h3{margin:0;line-height:1.5;font-size:1.05rem;color:var(--ink26)}
+#care26 #inputs26{text-align:center;color:#475f55;font-size:.85rem;font-variant-numeric:tabular-nums;padding:4px 0 0}
+#care26 .reason26{font-size:.875rem;color:var(--quiet26);margin:5px 0 10px}
+#care26 .pick26{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(44%,180px),1fr));gap:7px}
+#care26 .pick26 button{background:#fffefa;border:1px solid #cfddd0;padding:9px 12px;text-align:left;color:#264b40;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;border-radius:15px}
+#care26 .pick26 button[aria-pressed=true]{border-color:#38735f;background:#e6f1e9;box-shadow:inset 0 0 0 1px #38735f}
+#care26 .pick26 small{font-size:.78rem;color:#3b5b51}
+#care26 .pick26 b{font-weight:650;line-height:1.5;font-size:1rem;overflow-wrap:anywhere}
+#care26 .pick26 button:only-child{flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px;cursor:default}
+#care26 .pick26 .one26{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:8px;padding:12px 15px;color:var(--ink26);background:#e6f1e9;border-radius:14px}
+#care26 .one26 small{flex:none}
+#care26 .one26 b{font-size:1.075rem}
+#care26 .copy26{margin:9px 2px 14px}
+#care26 .lab26,#care26 .caution26{padding:12px 15px 14px;border-radius:19px;border:1px solid var(--line26);background:#fffefa}
+#care26 .caution26{margin:16px 0 12px;background:#fcf0df;color:#603d26;border-color:#ecd5b7}
+#care26 .caution26 h3{color:#673b21}
+#care26 .caution26 p:last-child{margin-bottom:0}
+#care26 .line26{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#care26 .zoom26{flex:none;min-height:40px;color:var(--pine26);font-size:.85rem;border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:3px}
+#care26 .limits26{margin:0 0 10px;color:#53665e;font-size:.815rem;line-height:1.6}
+#care26 .duo26{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 0}
+#care26 figure{margin:0;min-width:0}
+#care26 figcaption{font-size:.87rem;font-weight:600;color:var(--pine26);text-align:center;line-height:1.4;padding:5px 0}
+#care26 figure:first-child figcaption{color:#78573f}
+#care26 canvas{display:block;cursor:auto;width:100%;border-radius:14px;margin:0;aspect-ratio:1;background:#f5e2d2}
+#care26 #change26{padding-top:2px}
+#care26 #change26 p{font-size:.8125rem;margin:6px 0 5px;text-align:center;color:var(--quiet26)}
+#care26 #change26 div{display:grid;grid-template-columns:minmax(4.7em,1fr) auto minmax(3.5em,1fr);padding:5px 11px;gap:3px;font-size:.9rem;font-variant-numeric:tabular-nums}
+#care26 #change26 b{text-align:right;font-weight:650}
+#care26 .key26{background:var(--soft26);border-radius:9px;color:#184e40}
+#care26 .day26{display:flex;align-items:center;gap:10px;margin:3px 2px}
+#care26 .day26 output{min-width:4.4em;font-size:.92rem;font-weight:600;color:#1e4c40}
+#care26 .day26 input{min-width:0;min-height:39px;margin:0;cursor:pointer}
+#care26 .dates26{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#care26 .dates26 button{font-size:.825rem;min-width:0;white-space:nowrap;padding:6px 0;border-radius:11px;min-height:41px}
+#care26 .dates26 [aria-pressed=true]{background:var(--pine26);color:white;border-color:var(--pine26)}
+#care26 button.try26{display:flex;align-items:center;justify-content:center;gap:10px;border:0;background:var(--pine26);color:#fff;margin:14px 0 4px;width:100%;font-weight:600;min-height:47px;border-radius:14px}
+#care26 .bridge26{color:var(--quiet26);font-size:.82rem;text-align:left;margin:5px 0 10px}
+#care26 #trend26{margin:16px 0 11px;border-top:1px solid var(--line26);padding-top:12px}
+#care26 .legend26,#care26 .axis26{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:.78rem;color:#425a51}
+#care26 .axis26{line-height:1.3;padding:0 1px}
+#care26 .legend26 b{font-size:.89rem}
+#care26 .legend26 span:before{content:"";display:inline-block;width:14px;border-top:2px dashed #8d715b;margin-right:5px;vertical-align:middle}
+#care26 .legend26 span+span:before{border-top:3px solid #1c6150}
+#care26 #trend26 svg{display:block;width:100%;overflow:visible}
+#care26 .lab26 .limits26:last-child{margin-bottom:0}
+#care26 .shop26{margin:20px 2px 12px}
+#care26 details,#care26 .sources26{margin:0;padding:0;border-radius:0;background:transparent}
+#care26 details{border-top:1px solid var(--line26)}
+#care26 summary{font-size:.9rem;font-weight:550;min-height:46px;padding:11px 0}
+#care26 details p{overflow-wrap:anywhere;font-size:.87rem}
+#care26 .sources26 a{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:44px;font-size:.86rem;text-underline-offset:4px;color:var(--pine26)}
+#care26 .end26{width:100%;background:var(--pine26);color:white;margin-top:13px;border-radius:16px}
+@media(max-width:570px){
+ #care26{max-height:100dvh;height:100dvh;width:100%;border-radius:0;--side26:17px}
+ #care26 .cap26{padding-top:max(6px,env(safe-area-inset-top))}
+ #care26 .lab26{padding:9px 12px 12px}
+}
+@media(max-width:374px){
+ #choose{padding:12px 13px 0}
+ #choose #hint26{padding:10px 13px}
+ #choose #hint26 b{font-size:.92rem}
+ #choose #hint26 .arrow26{width:26px;height:26px}
+ #choose #profiles{gap:5px}
+ #choose #zones16 button, #choose #profiles button{font-size:.87rem}
+ #care26{--side26:12px}
+ #care26 .lab26{padding:8px 9px 11px}
+ #care26 :is(.seg26 button,.pick26 b){font-size:.84rem}
+ #care26 .pick26 button{padding:9px}
+ #care26 .duo26{gap:6px}
+ #care26 .dates26{gap:3px}
+ #care26 .dates26 button{font-size:.74rem}
+ #care26 #inputs26,#care26 figcaption{font-size:.81rem}
+ #care26 .legend26,#care26 .axis26{font-size:.75rem}
+}
+@media(max-width:849px) and (min-height:541px){
+ #choose #visual26{display:contents}
+ #choose #mirror19{position:sticky;top:-1px;z-index:3;margin:0 -18px 10px;padding:5px 18px 8px;background:linear-gradient(116deg,#faf8f1f7,#f9e8d9f7);border-radius:0 0 21px 21px;box-shadow:0 3px 12px #5c3c1b08}
+ #choose:has(#look26[open]) #mirror19 #preview15{width:clamp(118px,22svh,210px)}
+ #choose #mirror19 #preview15{margin:0 auto}
+ #choose #controls26 :is(summary,button,input){scroll-margin-block:calc(26svh + 18px) 155px}
+ #choose #controls26 #choice26 button{scroll-margin:0}
+}
+@media(max-width:374px) and (min-height:541px){#choose #mirror19{margin-inline:-13px}}
+@media(min-width:850px){
+ #choose{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(34px,5vw,70px);align-content:center;align-items:start;max-width:1090px;padding:clamp(24px,5vh,58px) 4vw;background:transparent;min-height:96svh}
+ #choose .kicker,#choose h2,#choose #aim26{text-align:left;margin:0}
+ #choose h2{font-size:1.7rem;margin:8px 0}
+ #choose #visual26{position:sticky;top:22px}
+ #choose #mirror19{width:100%;margin:20px 0 0}
+ #choose #mirror19 #preview15{width:min(100%,60svh);margin:0}
+ #choose #controls26{display:block;margin-top:3px}
+ #choose #choice26{position:static;background:transparent;padding-top:17px}
+ #choose #controls26 :is(summary,button,input){scroll-margin-block:30px}
+}
+@media(min-width:920px) and (min-height:600px){
+ #care26:has(#simulation26:not([hidden])){width:min(95vw,960px);--side26:24px}
+ #care26 .body26:has(#simulation26:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.19fr);column-gap:26px;grid-template-rows:repeat(7,auto) 1fr;align-items:start;padding-top:20px}
+ #care26 #simulation26:not([hidden]){display:contents}
+ #care26 .body26>.seg26,#care26 #inputs26,#care26 #info26,#care26 .shop26,#care26 details.sources26,#care26 .end26{grid-column:1}
+ #care26 .lab26{grid-column:2;grid-row:1/9;padding-top:8px}
+ #care26 .shop26{border-top:1px solid var(--line26);padding-top:16px;margin-top:6px}
+ #care26 .end26{background:transparent;color:var(--pine26)}
+ #care26 .duo26 canvas{width:min(100%,23svh);margin:0 auto}
+ #care26 #trend26 svg{height:82px;max-width:100%;margin:auto}
+}
+@media(max-height:540px){#choose #choice26{position:static}#choose #mirror19 #preview15{width:145px}}

@@ -1,0 +1,1129 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SKIN LAB | 肌悩みから探すスキンケアと成分シミュレーター</title>
+<meta name="theme-color" content="#faf9f5">
+<meta name="description" content="乾燥やテカリなどの肌悩みから、ケアの始め方と商品表示の見方を確認。成分表の照合や費用の比較、架空の肌による90日間のシミュレーションもできます。">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="SKIN LAB">
+<link rel="preload" as="image" href="collection.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#203f3c;font:15px/1.65 system-ui}main{max-width:800px;margin:auto;padding:20px 14px 60px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font:22px Georgia;letter-spacing:3px;border-bottom:1px solid #bacbc4;padding-bottom:13px}small,label{font:12px/1.6 system-ui;letter-spacing:.05em;color:#49625f}h1{font:normal 26px serif;margin:21px 0 8px}p{margin:8px 0 14px}button,select{background:white;color:inherit;border:1px solid #ccd8d0;border-radius:13px;font:inherit;padding:9px;cursor:pointer}button.on{background:#215952;color:white}button{flex:1}input{width:100%;accent-color:#24635c}section{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}article,details{background:white;border-radius:19px;padding:12px}canvas{display:block;width:100%;border-radius:12px;margin:8px 0;cursor:zoom-in}article button{display:block;width:100%;margin-top:6px;font-size:13px;padding:8px 1px}b{font-weight:550}strong{font:26px Georgia}summary{cursor:pointer}a{color:#16635c}details{margin-top:14px}#obs{border-left:3px solid #bd8063;padding-left:12px}em{color:#995336;font-style:normal}meter{width:100%;display:block;height:10px}aside{font-size:13px}h3{font-size:16px}select{max-width:52%}
+
+canvas{aspect-ratio:1;touch-action:manipulation}article{box-shadow:0 4px 18px #46331c0a}#goal:not(:empty){padding:12px;background:#efe5d7;margin-top:12px;border-radius:14px}#quest{flex:2}#steps button{padding:8px 1px;font-size:13px}button.on{background:#245952}article button.on:before{content:"✓ "}#steps{gap:3px}section{gap:8px}article{min-width:0}button{font-size:14px} @media(max-width:480px){article{padding:7px}article button{font-size:12px}main{padding:14px 10px}header{font-size:19px}h1{font-size:22px;margin:12px 0 0}section{margin:9px 0}p{font-size:13px}}
+</style><style>
+[hidden]{display:none!important}body{margin:0;background:#f7f5ef}body:has(dialog[open]){overflow:hidden}
+#cover,#choose{max-width:490px;margin:auto;padding:24px 22px 28px;text-align:center;min-height:100svh;background:radial-gradient(ellipse at 80% 40%,#f4d9c4,transparent 64%),#faf8f3}
+.kicker{letter-spacing:3px;font:11px system-ui;color:#6c6959;letter-spacing:3px}.brand{font:clamp(43px,12vw,68px) Georgia;margin:18px 0;letter-spacing:.07em}
+#cover img{width:90%;max-height:49svh;object-fit:cover;border-radius:50% 50% 5px 5px / 42% 42% 5px 5px;box-shadow:0 16px 32px #905c3519}
+#cover h2,#choose h2,#gloss h2,#cab h2{font:normal 23px serif;margin:18px 0 10px}
+#cover p,#choose p{font-size:13px}.primary{background:#214a43;color:white;border:none;padding:15px;width:100%;border-radius:32px;letter-spacing:2px;margin:8px 0}
+#choose img{width:125px;border-radius:50%;margin:22px 0 0}#profiles button{display:block;width:100%;text-align:left;background:#ffffffb0;margin:8px 0;padding:14px}#profiles button.on{border:1.5px solid #26564b;background:#deebe4;color:#214a43}#profiles small{display:block}
+#bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,740px);background:#fffcf8;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px #50361917;z-index:5}
+#bar button{font-size:11px;padding:6px 0;color:#28504a;background:none;border:none}#bar svg{display:block;margin:0 auto 4px;width:22px;height:22px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linejoin:round;stroke-linecap:round}
+main{padding-bottom:100px}#titleBack{flex:none;padding:0;border:none;font:21px Georgia;letter-spacing:3px;background:none}
+#chooseBack{border:none;background:none;padding:6px}#gloss,#cab,#mix,#diary{margin:auto;width:min(100%,550px);height:100dvh;max-height:100dvh;max-width:100%;border-radius:0;background:#faf8f3;overscroll-behavior:contain;padding:16px 16px calc(30px + env(safe-area-inset-bottom))}
+.top10{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.top10 button{flex:none}.top10 h2{font:normal 22px serif;margin:4px 0}
+#lookup{border:1px solid #dbd8ca;border-radius:12px;padding:12px;font-size:16px}#index10{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}#index10 button{text-align:left;font-size:13px;padding:10px 6px}#index10 button small{display:block;font-size:10px}#index10 .on small{color:white}
+#gloss #book,#cab #stock{padding:16px;margin:10px 0}#cab #saves>div{background:#f7f4ed;margin-top:10px;border-radius:18px;padding:10px;overflow:auto}#cab .btl{float:left;width:70px}#cab #saves button{padding:7px}
+#mix .top10{margin-bottom:5px}#mix #tray{top:-16px}#actions{bottom:-16px}
+</style>
+<div id=cover><div class=kicker>BASI Q WORKS　 /　 β 0.26</div><div class=brand>SKIN LAB</div><img id=hero alt="肌の観察モデル"><h2>肌の悩みから、スキンケアを選ぶ。</h2><p id=trouble role=status>起動準備中です。この表示が続く場合は、このページをChromeかSafariで開いてください。</p><button id=begin class=primary disabled>成分シミュレーター</button><small>架空の肌でケアを比較します。実際の肌の診断や予測には使えません。</small></div>
+<style>
+#choose{padding:16px;max-width:520px}
+#choose h2{margin:8px 0;font-size:21px}
+#preview15{width:min(100%,29svh);margin:0 auto 9px;position:relative}
+#preview15 canvas{border-radius:26px;margin:0;aspect-ratio:1}
+#preview15 small{position:absolute;bottom:9px;left:10px;padding:3px 10px;background:#fffdefdc;border-radius:20px;pointer-events:none}
+#profiles{display:flex;gap:6px}
+#profiles button{padding:9px 0;text-align:center;border-radius:14px;font-size:14px}
+#tune15{background:#fffcf8;padding:7px 12px;border-radius:18px}
+#tune15 label{display:grid;grid-template-columns:86px 1fr 42px;align-items:center;text-align:left;min-height:36px;letter-spacing:0;color:#24443f;font-size:13px}
+#tune15 output{text-align:right;font-variant-numeric:tabular-nums}
+
+#tune15 input{margin:0;min-width:0}
+#choose #enter10{padding:12px;margin:10px 0 0}
+#choose p{font-size:12px;color:#58665a;margin:6px 0}
+#profile15{border:none;padding:3px 0;font-size:12px;background:none;color:#276356;text-decoration:underline;text-underline-offset:4px;flex:none}
+</style>
+<div id=choose hidden><div id="visual26"><div class=kicker>SKIN LAB　／　90日間のシミュレーション</div><img hidden id=model alt=""><h2>モデルの肌を設定</h2><p id="aim26">タイプを選んで、比べたい条件を調整できます。</p>
+<style>
+#mirror19{position:sticky;top:0;z-index:5;background:linear-gradient(115deg,#faf8f3,#f8e6d6);margin:0 -16px 10px;padding:8px 16px;border-radius:0 0 22px 22px;box-shadow:0 5px 12px #60370e0c}
+#mirror19 #preview15{margin:auto;width:min(100%,30vh,30svh,300px)}
+#tune15 input{scroll-margin-top:calc(30svh + 30px)}
+@media(max-height:480px){#mirror19{padding:4px 16px}#preview15 small{display:none}}
+</style><div id=mirror19><div id=preview15><canvas width=600 height=600 id=sample15></canvas><small>タップで拡大</small></div></div>
+</div><div id="controls26"><div id="setup26"><div id=profiles role="group" aria-label="肌タイプの初期値"></div><style>#zones16{display:flex;gap:5px;margin:4px 0 9px}#zones16 button{font-size:13px;padding:7px 0}#tune15 label[hidden]{display:none!important}#zone16{display:block;text-align:center;margin:7px auto;font-size:12px;color:#795032}</style><div class="field26"><div id=zones16 role="group" aria-label="調整する部位"><button>頬・あご</button><button>額・鼻</button></div><div id=tune15></div>
+  <p class="scale26">0 は弱く、100 は強く感じる目安です。</p></div>
+  <details id="look26"><summary>毛穴・吹き出物・目元の小ジワ</summary><div id="extra26"></div><p>顔全体の見た目を変えます。成分でこれらが改善するかは判定できません。</p></details>
+<p class="note26">数値は架空の肌の設定です。別のタイプを選ぶと初期値に戻ります。</p></div>
+  <div id="choice26"><button type="button" id="hint26" hidden><span><small id="hintArea26"></small><b id="hintName26"></b></span><span class="arrow26" aria-hidden="true">›</span></button>
+<div class="actions26"><button id=chooseBack>戻る</button><button class=primary id=enter10>この肌で比較を始める</button></div></div></div></div>
+<dialog id=gloss><div class=top10><h2>成分辞典</h2><button onclick="this.closest('dialog').close()">戻る</button></div><input id=lookup type=search placeholder="成分名・英語名で検索" aria-label="成分検索"><div id=readHere></div><div id=index10></div></dialog>
+<dialog id=cab><div class=top10><h2>コスメ棚</h2><button onclick="this.closest('dialog').close()">戻る</button></div><small>保存した容器の成分を、AかBにセットします。</small><div class=row id=targets><button>A に使う</button><button>B に使う</button></div><div id=placeShelf></div><button id=newJar class=primary>成分を選ぶ画面を開く</button></dialog>
+<nav id=bar hidden></nav>
+<main hidden><header><button id=titleBack>SKIN LAB</button><small>BASI Q WORKS　β 0.26</small></header>
+<div class="row intro"><button id=profile15 title="肌設定を編集">肌設定</button><button id=openDiary>肌のアルバム</button></div>
+<div class=row><select id=type aria-label=肌タイプ><option>乾燥肌</option><option>脂性肌</option><option>混合肌</option></select><select id=event aria-label=環境><option>穏やかな日々</option><option>10〜16日目に乾燥</option><option>10〜16日目に刺激</option><option>冬の90日間</option></select></div>
+<div class=row style="margin-top:12px"><button id=reset>最初の比較に戻す</button></div><style>#reset{font-size:13px;padding:10px 0}#book{background:white;border-radius:14px;padding:9px;margin:8px 0}#book select{max-width:100%;width:100%;margin:8px 0}#readout{font-size:14px}#readout p{margin:5px 0}</style><style>
+body{background:linear-gradient(150deg,#fdfaf5,#edece3);color:#24443f}main{max-width:740px}header{font-size:23px}header small{font-size:10px}.intro h1{font-size:21px;margin:12px 0}.intro small{font-size:11px}#pair article{position:relative;display:flex;flex-direction:column;padding:6px 6px 8px;box-shadow:0 3px 14px #543b1e0a}article b{position:absolute;top:12px;left:12px;background:#fffaf1e6;padding:2px 9px;border-radius:20px;font-size:11px;pointer-events:none}article canvas{margin:0 0 6px}article aside,article p{padding:0 5px}article p{flex:1}#pair .mixbtn{background:#245952;color:white}#pair .mixbtn:hover{background:#347266}#play{background:#ae5d40;color:white;flex:none;padding:8px 14px}#zoom{font-size:12px}#weather{font-size:13px;color:#854327;margin:7px 0}#track{background:white;border-radius:18px;padding:13px;margin:14px 0}#line{display:block;width:100%}#track select{padding:5px;font-size:13px}#branch{width:100%;margin-top:8px;background:#f7e9dc;color:#793f2a}#branch.on{background:#90472f;color:white}#track small{font-size:11px}#type,#event{font-size:14px}#event{max-width:65%}#day{font-size:21px}#time{margin:10px 0}#obs{font-size:13px}
+</style><button id=branch></button><style>
+body{background:#f8f6f1;color:#203f3c}main{max-width:620px;padding:16px 15px 125px}header{border:0;padding:0 0 8px}#titleBack{font-size:19px}.intro h1{font:normal 20px serif;margin:5px 0}#openDiary{font-size:12px;background:transparent;color:#275850;border:1px solid #adc3b7;padding:7px 12px}
+#tabs13{background:#e8ebe5;border-radius:16px;display:flex;padding:4px;margin:12px 0;gap:3px}
+#tabs13 button{border:none;background:transparent;font-size:13px;padding:9px 2px;color:#465853}
+#tabs13 .sel{background:#fff;color:#173f37;box-shadow:0 2px 4px #353d3012}
+#hero13{position:relative;overflow:hidden;aspect-ratio:1;width:min(100%,max(215px,calc(100svh - 530px)));margin:0 auto;border-radius:24px;touch-action:pan-y;cursor:ew-resize;isolation:isolate}
+#hero13 canvas{margin:0;position:absolute;inset:0;border-radius:0;pointer-events:none}
+#hero13 b{position:absolute;top:14px;border-radius:24px;padding:4px 10px;background:#fffdf1d9;font:14px Georgia;letter-spacing:1px}
+#rail13{position:absolute;top:0;height:100%;width:1.5px;background:white;left:50%}
+#rail13:after{content:'‹  ›';position:absolute;top:73%;left:-19px;width:39px;border-radius:50%;text-align:center;background:#fff;line-height:38px;font-size:20px;box-shadow:0 4px 10px #60201d30}
+#rail13:focus-visible{outline:3px solid #08534e}
+#lead13{text-align:center;font-size:12px;color:#526b61;margin:8px 0}
+#pulse13{display:flex;gap:6px;margin:10px 0}
+#pulse13 div{flex:1;background:#fff;border:1px solid #eeeae2;border-radius:15px;padding:8px 2px;text-align:center;font-size:12px}
+#pulse13 span{display:block;font:19px Georgia;letter-spacing:1px;margin-top:3px}
+#pulse13 i{font:14px Georgia;color:#928575}
+#pulse13 em{color:#975030;font-style:normal}
+#edit13 button{color:#fff;background:#234f47;padding:12px 4px;border:0}
+#edit13 button+button{background:#955137}
+#edit13 small{display:block;letter-spacing:0;color:#fffcf3;margin-top:3px;font-size:11px}
+#mode13{margin-bottom:10px}#mode13 select{font-size:14px}
+#timeline13{margin:12px 0;padding:10px 12px;border-radius:16px;background:#fff}
+#timeline13 #day{font-size:19px}#timeline13 #weather{font-size:12px;margin:0 0 6px}
+#timeline13 button{padding:8px 6px}#timeline13 #steps button{background:#f7f5f0;border:none}
+#timeline13 #steps .on{background:#28584f;color:white}
+#help13{border:1px solid #cddbd4;background:#eef3ee;margin:12px 0;padding:12px;border-radius:16px;font-size:13px}
+#help13 button{font-size:12px;padding:7px}#help13 p{margin:4px 0}
+#bar{max-width:620px}
+</style>
+<div class="gameIntro25"><span><b>架空の肌でケアを比較</b><br>実際の効果は予測できません。</span><button id="guideMain26" type="button" hidden>成分の候補</button></div><div id=receipt20 role=status hidden></div><div id=tabs13><button class=sel>重ねて比較</button><button>並べてケア</button><button>条件を変える</button></div>
+<div id=mode13></div>
+<div id=focus13>
+<style>#zones14{display:flex;gap:3px;margin:0 0 9px}#zones14 button{font-size:12px;padding:9px 0;border-radius:18px;white-space:nowrap}#hero13{width:min(100%,max(206px,calc(100svh - 570px)),450px)}#lead13{font-size:11px}</style><div id=zones14><button>全体</button><button>左頬</button><button>右頬</button><button>額</button><button>鼻</button><button>あご</button></div><style>
+#compare17{display:flex;background:#eeeae2;border-radius:13px;padding:3px;margin:0 auto 9px;max-width:400px}
+#compare17 button{flex:1;font-size:12px;padding:10px 0;background:none;border:0;border-radius:11px;color:#645d55}
+#compare17 button[aria-pressed=true]{color:white;background:#244e47}
+#pulse13 strong{display:block;font-size:12px;margin-top:3px;color:#335c53;font-weight:500}
+#hero13 b{font-size:12px}
+</style><div id=compare17 role=group aria-label="比較方法"><button>A と B</button><button>A の前後</button><button>B の前後</button></div><div id=hero13><canvas width=600 height=600 id=b13></canvas><canvas width=600 height=600 id=a13></canvas>
+<b style="left:14px">A</b><b style="right:14px">B</b><div hidden id=spotPin23></div><div id=rail13 tabindex=0 role=slider aria-label="AとBの境界" aria-valuemin=0 aria-valuemax=100></div></div>
+<div id=quick17 style="display:flex;gap:4px;margin-top:8px" aria-label="観察日"></div><p id=lead13>顔を左右になぞると、同じ場所で比べられます</p>
+<button id=follow23 hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.8 15.8L22 22M7 10h6m-3-3v6"/></svg>吹き出物を追う</span><small id=count23></small></button>
+<div id=pulse13></div><div class=row id=edit13><button id=left13></button><button id=right13></button></div>
+</div>
+<small id=zone16></small><section id=pair></section>
+<div class=row><strong id=day></strong><button id=play>▶ 再生</button><button id=zoom style="flex:none">頬を拡大 4×</button></div><input type=range min=0 max=90 value=14 id=time aria-label=経過日数>
+<div id=weather></div><div id=steps class=row></div><style>#guide12,#explain12{background:#e2ede8;border-radius:14px;color:#234840;padding:12px;font-size:13px;margin:10px 0}#guide12 p{margin:4px 0}#herbs button:last-child{grid-column:1/-1}#msg:empty{display:none}</style><div id=guide12></div><small>左右は画面上の向きです。ふくらみと跡の数は、全体表示では顔全体、拡大時はその部位の数です。赤みの数値は肌の地色の変化を示し、吹き出物の数とは別です。吹き出物の経過は A・B で共通です。毛穴・吹き出物・小ジワは外見の設定です。</small><div id=track><div class=row><b>90日の推移</b><select id=metric aria-label="グラフの指標"><option>うるおい</option><option>テカリ</option><option>赤み</option></select></div><svg id=line viewBox="0 0 320 106" role=img aria-label="A・Bごとの変化"></svg><small>━ A　<span style="color:#b55735">┄ B</span>　色帯はイベント期間。グラフをタップして移動。</small></div><p id=obs aria-live=polite></p>
+<small>成分を変更すると、再計算します。「途中から変える」では、Bの成分を10日目から使います。切り替えると選んだ成分は最初の状態に戻ります。棚は残ります。肌の画像は生成した架空の人物に演出を重ねたものです。数値はモデル内の指数で、効果の確率や測定値ではありません。</small>
+<details><summary>成分ノート　／　研究とモデルの設定</summary>
+<h3>01　グリセリン</h3>角層の水分保持に関わる保湿成分。<a href="https://europepmc.org/article/MED/18510666">総説</a>をもとに、このモデルではうるおいの指標に反映。何日で何点上がるかは独自設定。
+<h3>02　ワセリン</h3>皮膚表面を覆って水分の蒸発を抑える。<a href="https://dermnetnz.org/topics/emollients-and-moisturisers">DermNetの解説</a>を参考に、乾燥イベントの影響を軽減。表面の光沢も加える。光沢と皮脂分泌は別。
+<h3>03　ナイアシンアミド</h3><a href="https://europepmc.org/article/MED/16766489">2%配合製品の試験</a>では、2つの試験で低下した皮脂の指標が異なる。ここでは数週間かけてテカリに影響する仮説を試す。ニキビ改善率は設定しない。
+<h3>保留　レチノール</h3><a href="https://europepmc.org/article/MED/17515510">24週間の試験</a>は平均87歳の36人の腕を対象とした。顔の90日後を予測する根拠には使わない。<a href="https://dermnetnz.org/topics/topical-retinoids">刺激に関する注意点</a>も別途考慮する。
+<h3>追加した5成分</h3>ヒアルロン酸Na、BG、尿素は保湿、ジメチコンとミネラルオイルは油膜として簡略化。係数は独自の設定。剤形・濃度・併用時の反応を再現しません。現物を混ぜる手順ではありません。<h3>コスメ棚の成分</h3>ベタイン・ソルビトール・パンテノール・PCA-Na・プロパンジオール・DPGは保湿、スクワラン・ホホバ種子油・シア脂は油膜というモデル内の役割に簡略化。セラミドNP・レチノール・アスコルビン酸は記録のみ。数値に影響しないのは効果の有無を示しません。<h3>モデルの限界</h3>各指標は0〜100の独自の値。両側で毛穴の配置、初期状態、環境を固定。乾燥と赤みの連動や回復速度は仮設定。頬・あごと額・鼻で別々の肌状態を使います。成分数で肌荒れを決めず、刺激イベントは成分と独立。濃度・剤形・体質差は未実装。<a href="https://europepmc.org/article/MED/28166390">湿疹の保湿剤レビュー</a>でも製品間の優劣を確定する証拠は限定的。実際の化粧品づくりや治療には使えません。</details></main>
+<style>
+dialog{border:0;border-radius:22px;padding:18px;width:min(480px,96%);color:inherit;background:#faf8f3;max-height:94dvh}dialog::backdrop{background:#15262399}#rack,#herbs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:12px 0}#rack{grid-template-columns:repeat(4,1fr)}#rack button{padding:8px 0;font-size:11px}#rack i{display:block;margin:8px auto;width:21px;height:34px;border-radius:5px;background:linear-gradient(100deg,#c8986d,#fff2d9,#ce9567);box-shadow:0 -6px 0 -2px #aa8f72}#rack button:nth-child(4) i{width:33px;height:21px;margin-top:21px}#rack button:nth-child(2) i{width:17px;border-radius:9px 9px 4px 4px}
+#herbs button{padding:8px 1px;font-size:13px}#herbs .on:before{content:"✓ "}#herbs span{display:block;font-size:11px;opacity:.82}#apply{width:100%;margin-top:8px}#msg{white-space:pre-line;font-size:13px;color:#8d412c}#clip{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:10px;box-sizing:border-box;font-size:16px}#scan{padding:12px;background:#eee9df}#scan button{font-size:13px}#rack .drop i{animation:drop .45s}@keyframes drop{50%{transform:translateY(4px);filter:brightness(1.4)}}article p{font-size:12px;margin:5px 0;overflow-wrap:anywhere}
+</style>
+<style>
+#rack button,.vials button{background:#f6f0e7;color:#5d4638;border:1px solid transparent;padding:5px 0 8px;border-radius:14px;font-size:12px}
+#rack button.on,.vials button.on{border-color:#38746a;color:#19453d;background:#e3eee8}
+.vials{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}
+.btl{height:90px;display:block;position:relative;--tint:#92c4bf;--w:34px;--h:58px;--cap:21px}
+.btl:before{content:'';position:absolute;bottom:3px;left:14%;width:80%;height:8px;background:radial-gradient(ellipse,#58443544,transparent 68%);filter:blur(2px)}
+.btl span{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:var(--w);height:var(--h);background:linear-gradient(90deg,#2c17192b,#ffffffc9 17%,transparent 38%,#fff5 68%,#60452f33 94%,#fff8),linear-gradient(0deg,var(--tint) 70%,#fff9 72%,#ffffffa0);border-radius:9px 9px 5px 5px;box-shadow:inset 0 -4px 1px #fff7,0 1px 3px #58463455}
+.btl span:after{content:'S K';font:9px Georgia;letter-spacing:1px;display:block;text-align:center;margin-top:calc(var(--h)*.36);color:#493e32}
+.btl span:before{content:'';position:absolute;width:75%;bottom:99%;height:var(--cap);left:12.5%;background:linear-gradient(90deg,#886846,#ffe9bc 25%,#c59866 59%,#ffdfb1 84%,#a67a52);border-radius:3px 3px 1px 1px}
+.b1{--tint:#d69560;--w:38px;--h:44px;--cap:14px}.b1:after,.b2:after{content:'';position:absolute;bottom:65px;width:15px;height:19px;left:calc(50% - 7.5px);background:linear-gradient(90deg,#354841,#668276,#25433b);border-radius:10px 10px 2px 2px}
+.b2{--tint:#f4debe;--w:36px;--h:53px;--cap:11px}.b2:after{bottom:71px;background:#bf986a;height:6px;width:29px;left:calc(50% - 6px);border-radius:3px;box-shadow:-2px 4px 0 -1px #ac8359}
+.b3{--w:56px;--h:29px;--cap:13px;--tint:#e6b3a9}.b3 span:before{left:0;width:100%;border-radius:5px}
+#pace{max-width:100%;margin:8px 0}
+</style>
+<style>
+#openDiary{flex:none;background:#244e47;color:white;padding:7px 13px;font-size:13px}#diary{width:min(96%,490px);padding:15px}#split{position:relative;touch-action:none;cursor:ew-resize;border-radius:18px;overflow:hidden;margin:10px auto;width:min(100%,45vh);aspect-ratio:1}#split canvas{position:absolute;margin:0;inset:0;border-radius:0;pointer-events:none}#split span{position:absolute;top:9px;background:#fffdf1dc;padding:3px 10px;border-radius:20px;font:12px Georgia}#divider{position:absolute;height:100%;width:2px;background:white;top:0;transform:translateX(-50%)}#divider:after{content:'‹ ›';position:absolute;top:67%;width:36px;height:36px;background:white;left:-17px;border-radius:100%;text-align:center;line-height:34px;color:#214d48;box-shadow:0 3px 10px #71382233}
+#stats{display:flex;gap:6px;margin:10px 0}#stats div{flex:1;border-radius:12px;background:#ebe6da;padding:7px;text-align:center;font-size:13px}#stats b{display:block;font:19px Georgia;margin-top:5px}#diary select{width:100%;max-width:none;margin:8px 0}#diary button{font-size:13px}#diary p{font-size:13px;margin:6px 0}#diary input[type=checkbox]{width:auto}#feedback{color:#944824}#diary details{padding:10px;margin-top:8px}
+</style>
+<style>
+#follow23{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #dce5dc;background:#e9f0e8;color:#204e45;padding:8px 12px;border-radius:14px;min-height:44px;font-size:14px}
+#follow23 span{display:flex;align-items:center;gap:6px}
+#follow23 small{letter-spacing:0;color:#3c5d54;font-size:13px}
+#follow23 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
+#follow23:hover{background:#ddeada}
+#diarySpots23{font-size:14px;color:#345448;margin:6px 0}
+#spotPin23{position:absolute;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed white;pointer-events:none;filter:drop-shadow(0 1px 2px #45241180)}
+#study23{margin:auto;max-height:100dvh;width:min(100%,510px);max-width:100%;background:#faf8f4;color:#21473f;padding:0;border:none;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
+#study23 .head{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;position:sticky;top:0;z-index:3;background:#faf8f4}
+#study23 h2{font:normal 21px/1.45 serif;letter-spacing:.04em;margin:0;outline:0}
+#study23 button{min-height:42px;font-size:14px;border:1px solid #ccd8d1;flex:none}
+#study23 button:focus-visible,#follow23:focus-visible{outline:3px solid #a24d2b;outline-offset:2px}
+#study23 .head button{padding:6px 13px;border-radius:25px;background:transparent}
+#study23 .body23{padding:0 16px calc(15px + env(safe-area-inset-bottom))}
+#areas23{display:grid;grid-template-columns:repeat(5,1fr);background:#e6ece5;border-radius:15px;padding:3px;gap:1px}
+#areas23 button{border:none;color:#39554c;background:none;padding:5px 0}
+#areas23 button[aria-pressed=true]{background:#245349;color:white}
+#study23 .chapter{display:flex;align-items:center;justify-content:space-between;margin:3px 0;font-size:14px;gap:5px}
+#study23 #other23{border:0;padding:6px 2px;background:none;text-decoration:underline;text-underline-offset:4px;color:#34675b}
+#study23 .frame23{position:relative;isolation:isolate;background:#f4d6c0;border-radius:23px;overflow:hidden;width:min(100%,39vh,39svh,365px);aspect-ratio:1;margin:auto}
+#lens23{margin:0;cursor:pointer}
+#locator23{width:23%;height:23%;position:absolute;left:4%;top:4%;overflow:hidden;border-radius:50%;border:2px solid #fffcf5;box-shadow:0 2px 8px #60370e33;pointer-events:none}
+#locator23 img{width:100%;display:block}
+#locator23 span{position:absolute;transform:translate(-50%,-50%);width:18%;height:18%;border:2px solid white;background:#245349ab;border-radius:50%}
+#pointer23{pointer-events:none;position:absolute;inset:36%;border-radius:50%;border:1.5px dashed #ffffffe6;filter:drop-shadow(0 1px 2px #4926106b)}
+#day23{position:absolute;top:5%;right:5%;padding:4px 11px;border-radius:20px;background:#fffaf0e8;font:16px/1.5 Georgia;color:#364b40;pointer-events:none}
+#study23 #mark23{position:absolute;right:4%;bottom:4%;color:white;background:#3c2c24ba;border:1px solid #fff5;border-radius:22px;padding:5px 11px;min-height:36px}
+#study23 .scrub{display:flex;align-items:center;gap:12px;margin:9px 0 6px}
+#play23{background:#245349;border-color:transparent;color:white;display:flex;align-items:center;justify-content:center;gap:5px;min-width:82px;padding:8px}
+#play23 svg{width:14px;height:14px;fill:currentColor}
+#scrub23{margin:0;min-width:0;height:38px;cursor:pointer}
+#study23 .phase23{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+#stage23{font-size:18px;letter-spacing:.04em;color:#713e2c}
+#study23 small{font-size:13px;letter-spacing:0}
+#desc23{font-size:16px;line-height:1.5;margin:4px 0 11px;min-height:3em}
+#film23{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:400px;margin:auto}
+#film23 button{padding:3px 3px 5px;border-radius:14px;border:2px solid transparent;background:white;min-width:0;line-height:1.5;color:#335348}
+#film23 canvas{margin:0 0 4px;border-radius:9px;cursor:pointer}
+#film23 span{display:block;font:14px/1.4 Georgia,serif;color:#77503c}
+#film23 button[aria-pressed=true]{border-color:#245349;background:#ecf3ea}
+#study23 .studyFoot{font-size:14px;color:#4b625b;margin:9px 0 0}
+#study23 #return23{margin:10px 0 0}
+#study23 .primary{font-size:16px;min-height:46px;padding:11px 0;letter-spacing:.04em}
+#study23 details{font-size:14px;margin:6px 0;padding:8px 12px;background:#f0eee6}
+#study23 summary{font-weight:500}
+#study23 details p{font-size:14px}
+@media(max-width:520px){#study23{height:100dvh;border-radius:0}}
+@media(max-width:365px){#study23 .body23{padding-inline:10px}#follow23{padding-inline:7px}#follow23 small{font-size:12px}#study23 #chapter23,#study23 #other23{font-size:13px}#study23 .head{padding:6px 10px}#study23 h2{font-size:19px}}
+@media(max-height:730px) and (orientation:portrait){#study23 .frame23{width:min(100%,35svh)}#study23 #desc23{font-size:14px}#study23 .chapter button{min-height:34px}#study23 .scrub{margin:5px 0 2px}}
+@media(orientation:landscape) and (min-width:600px) and (max-height:590px){
+ #study23{width:min(100%,880px);border-radius:0}
+ #study23 .layout23{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:15px}
+ #study23 .frame23{width:min(100%,68svh)}
+ #study23 .pane23{position:sticky;top:62px;align-self:start}
+ #study23 .scrub{margin-top:0}
+}
+/* Keep the observation control and the two recipe buttons within reach. */
+#lead13{font-size:12px;margin:3px 0 5px}
+#focus13{scroll-margin-top:8px}
+#pulse13{margin:7px 0}
+#pulse13 div{padding:5px 1px;line-height:1.4}
+#pulse13 span{margin-top:2px;font-size:20px;font-variant-numeric:tabular-nums}
+#pulse13 strong{margin-top:2px}
+#follow23,#study23 button,#quick17 button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(41,87,74,.08)}
+#study23 .frame23 canvas{touch-action:pan-y}
+#study23 .body23{overflow-wrap:anywhere}
+#study23 #play23{min-width:92px}
+#study23 #play23 span{white-space:nowrap}
+@media(max-width:520px) and (min-height:731px){
+ #study23 .frame23{width:min(100%,39svh,max(34svh,calc(100svh - 530px)),365px)}
+ #study23 .chapter button{min-height:38px}
+ #study23 #desc23{margin:3px 0 7px}
+}
+@media(max-width:620px){
+ main{padding-top:8px}
+ header{padding-bottom:3px}
+ #tabs13{margin:5px 0}
+ #tabs13 button{padding-block:8px}
+ #zones14{margin-bottom:5px}
+ #compare17{margin-bottom:6px}
+ #compare17 button{padding-block:8px}
+ #edit13 button{padding-block:8px}
+ #pulse13 small,#edit13 small{margin-top:0}
+ #quick17{margin-top:5px!important}
+ #pulse13 div{padding:4px 1px}
+}
+@media(max-height:760px) and (max-width:620px){
+ #pulse13{margin:4px 0}
+ #pulse13 span{font-size:18px;letter-spacing:.5px}
+ #pulse13 strong{margin-top:0}
+ #tabs13 button,#zones14 button,#compare17 button{padding-block:6px}
+ #follow23{padding-block:5px;min-height:39px}
+}
+@media(max-width:365px){
+ #study23 .head{padding-inline:9px}#study23 .head button{padding:5px 8px;font-size:14px}
+ #study23 #studyTitle23{font-size:17px;letter-spacing:0}
+}
+@media(max-height:610px) and (orientation:portrait){
+ #study23 .frame23{width:min(100%,31svh)}
+ #study23 .chapter{margin:0}
+ #study23 #desc23{margin:1px 0 4px}
+ #study23 .scrub{margin:4px 0}
+ #study23 .head{padding-block:4px}
+ #study23 #areas23 button{min-height:36px}
+ #study23 #stage23{font-size:16px}
+}
+@media(orientation:landscape) and (min-width:600px) and (max-height:590px){
+ #study23 .frame23{width:min(100%,max(165px,calc(100svh - 162px)))}
+}
+</style>
+<dialog id="study23" aria-labelledby="studyTitle23">
+  <div class="head"><h2 id="studyTitle23" tabindex="-1" autofocus>吹き出物の経過</h2><button type="button" id="close23">閉じる</button></div>
+<div class="body23" id="studyBody23">
+    <div id="areas23" role="group" aria-label="追いかける部位"></div>
+    <div class="chapter"><span id="chapter23"></span><button type="button" id="other23"></button></div>
+    <div class="layout23">
+      <div class="pane23">
+        <div class="frame23">
+          <canvas id="lens23" width="600" height="600" aria-label="観察中の肌を拡大"></canvas>
+          <div id="locator23" aria-hidden="true"><img alt="" src="face.webp"><span></span></div>
+          <div id="pointer23"></div><div id="day23"></div>
+          <button type="button" id="mark23" aria-pressed="true">印を隠す</button>
+        </div>
+      </div>
+      <div>
+        <div class="scrub">
+          <button type="button" id="play23"><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg><span>再生</span></button>
+          <input id="scrub23" type="range" min="0" max="90" step="1" aria-label="吹き出物の観察日">
+        </div>
+        <div class="phase23"><b id="stage23"></b><small id="context23"></small></div>
+        <p id="desc23"></p>
+        <div id="film23" role="group" aria-label="同じ場所の経過。タップして日付を選択"></div>
+        <button type="button" id="return23" class="primary">この日を比較画面で見る</button>
+        <p class="studyFoot">経過はA・Bで共通。日数はモデル内の設定です。</p>
+        <details id="learn23"><summary>ふくらみが引いても色が残るのは？</summary>
+          <p>炎症が落ち着いた後に、平らな赤みや茶色っぽい色が残ることがあります。色の変化は、へこみや盛り上がりが残る傷あととは別です。実際には薄くなるまで数か月以上かかることもあります。</p>
+          <p>この観察では、ひとつの場所に注目して経過を短く描いています。治る日数や化粧品の効果を予測する機能ではありません。</p>
+          <a href="https://dermnetnz.org/topics/acne-scarring" rel="noopener noreferrer" target="_blank">参考資料　DermNet（英語）</a>
+        </details>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id=diary><div class=row><strong>肌のアルバム</strong><button id=dc style="flex:none">閉じる</button></div>
+<select id=records aria-label="見る記録"></select>
+<div id=controls class=row><button id=da>A</button><button id=db>B</button><button id=d30>30日後</button><button id=dnow>表示日</button></div>
+<div id=split><canvas id=after9 width=600 height=600></canvas><canvas id=before9 width=600 height=600></canvas><span style="left:9px">DAY 00</span><span style="right:9px" id=end9></span><div id=divider></div></div>
+<input type=range id=ratio min=0 max=100 value=50 aria-label="開始時と経過後の境界">
+<div class=row><small>写真を左右になぞって比較</small><button id=macro style="flex:none">頬を拡大</button></div>
+<div id="albumLabel26"></div><div id=stats></div><div id="control26" hidden><b id="controlHeading26"></b><div id="diff26"></div></div><p id="albumNote26">初日からの変化には時間や環境の影響も含まれます。架空の肌の記録で、製品の効果や治療結果を示すものではありません。</p><div id=diarySpots23></div><p id=recipe9></p>
+<div class=row><button class=on id=store9>この結果を残す</button><button id=remove9>記録を削除</button></div>
+<p id=feedback role=status></p>
+<label><input type=checkbox id=retain> このブラウザにアルバムを残す</label>
+<small id=privacy></small>
+</dialog>
+<dialog id="mix"><div class=top10><h2>成分を選ぶ</h2><strong id=which></strong><button id=cancel style="flex:none">閉じる</button></div>
+<label>ケアの間隔　<select id=pace><option value=1>毎日</option><option value=2>隔日</option><option value=3>3日ごと</option></select></label><div id=rack></div><small>容器を選び、成分をタップ。選択中の容器だけ編集できます。</small>
+<details id=book><summary>成分辞典　32種</summary><select id=entry aria-label="成分を調べる"></select><div id=readout></div></details><details id=scan><summary>＋ 成分表を取り込む（600表記以上）</summary>
+<aside>成分欄だけを明るく正面から撮影してください。商品名や顔は写さず、日本語の横書き推奨。画像は端末内で一時処理します。</aside>
+<style>
+#scan .pick20{position:relative;display:grid;place-items:center;flex:1;min-height:48px;border-radius:14px;background:white;font-size:14px;color:#244e47;overflow:hidden;cursor:pointer}
+#scan .pick20:first-child,#scan #use20{background:#244e47;color:white}
+#scan .pick20:focus-within{outline:2px solid #a55331}
+#scan .pick20 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#use20[hidden]+#skip20{display:none}#scan .row{margin:10px 0}#msg{overflow-wrap:anywhere;color:#22483e;background:#fffcf7;border-radius:12px;padding:10px}#msg:empty{display:none}
+#snap20{width:100%;max-height:105px;object-fit:contain}
+#scan button{width:100%;margin:5px 0}#receipt20{background:#e4efe9;color:#214b40;padding:10px;border-radius:14px;font-size:13px;white-space:pre-line}
+</style>
+<div class=row><label class=pick20>カメラで撮る<input type=file accept="image/*" capture="environment" id=cam20></label><label class=pick20>写真を選ぶ<input type=file accept="image/*" id=photo></label></div>
+<small>カメラが開かない場合は、スマホで先に撮影して「写真を選ぶ」から読み込めます。アプリ内で開けない場合は Safari・Chrome でお試しください。</small>
+<img id=snap20 hidden alt="選択した成分表">
+<p id=msg role=status></p><button hidden id=use20></button><button id=skip20>候補を破棄</button>
+<label for=clip>読み取った文字・手入力</label>
+<textarea id=clip rows=3 autocomplete=off spellcheck=false placeholder="例　水、グリセリン、BG"></textarea><button id=parse>この文字で成分を照合</button></details>
+<style>
+#tray{display:flex;align-items:center;background:linear-gradient(115deg,#e1eee9,#f6ebdd);border-radius:18px;padding:6px 14px;margin:10px 0;gap:12px}#tray svg{width:78px;flex:none}#tray b{display:block;font:20px serif}#stock{margin-top:8px;padding:12px;background:white}#stock button{font-size:13px}#stock small{display:block;letter-spacing:0;margin:6px 0}#saves div{padding:10px 0;border-top:1px solid #eee}#saves button{margin:3px}#note{color:#854428;font-size:13px}#stock input{width:auto}#actions{position:sticky;bottom:-18px;background:#faf8f3;padding:6px 0 12px}#actions button{margin:0;padding:9px 2px}#herbs{grid-template-columns:repeat(2,minmax(0,1fr))}#herbs button{font-size:12px}#herbs span{font-size:10px}#mix{padding:14px}#tray{position:sticky;top:-14px;z-index:1}#actions{bottom:-14px;z-index:2}#tip{font-size:13px}#rack button{font-size:11px}
+</style>
+<details id=stock><summary>コスメ棚　<span id=count></span></summary><small>保存するのは容器の種類と成分番号だけ。棚へ保存しても、比較にはまだ反映されません。</small><label><input id=keep type=checkbox> このブラウザに棚を残す</label><small id=mode></small><div id=saves></div></details>
+<div id=tray><svg viewBox="0 0 100 104" aria-hidden="true"><defs><linearGradient id=glass><stop stop-color="#ac7850"/><stop offset=".4" stop-color="#fff1ce"/><stop offset="1" stop-color="#be8051"/></linearGradient></defs><g transform="rotate(34 49 37)"><rect x="42" y="-4" width="14" height="23" rx="7" fill="#244d48"/><rect x="37" y="11" width="24" height="10" rx="3" fill="url(#glass)"/><path d="M45 21v11l4 6 4-6V21" fill="white" stroke="#71968c"/></g><path id=bead d="M49 38q-9 12 0 12q9 0 0-12" fill="#388e85"/><path d="M38 61h22v7q18 4 18 13v17H20V81q0-9 18-13z" fill="url(#glass)"/><rect id=fill x="23" y="89" width="52" height="7" rx="3" fill="#32726e"/><ellipse cx="49" cy="61" rx="12" ry="3" fill="#765441"/></svg><div><b id=jar></b><span id=tip>成分をタップして追加</span><br><small>濃度は扱いません。</small></div></div>
+<div id=explain12></div><details id=notesBox21><summary>この容器の成分メモ（計算対象外）</summary><div id=memo21 style="overflow-wrap:anywhere"></div></details><div id=herbs></div>
+<aside id=summary></aside><small>写真との照合・修正後に確定。重複は1回分。濃度は不明で、実際の製品の効能や安全性は判定しません。</small>
+<div id=actions><div role=status id=note></div><div class=row><button id=save>この容器を保存</button><button class=on id=apply>確認して反映</button></div></div></dialog>
+<script src="care.js?v=aa1fc8385"></script>
+<script src="spots.js?v=c7ed4f1d4"></script>
+<link rel="stylesheet" href="studio.css?v=f56efaa37">
+<link rel="stylesheet" href="care.css?v=6a69af62e">
+<link rel="stylesheet" href="karte.css?v=1578a7046">
+<link rel="stylesheet" href="path.css?v=c03ea6feb">
+<script src="path.js?v=532e68e3e"></script>
+<script src="proof.js?v=ba540ba96"></script>
+<script src="karte.js?v=d14ffe70b"></script>
+<script src="match.js?v=748377e4f"></script>
+<script src="diary.js?v=224bad7a9"></script>
+<script src="routine.js?v=4f6a7fbd4"></script>
+<script src="glass.js?v=115ada42b"></script>
+<script src="notebook.js?v=71a57ced6"></script>
+<script src="reader.js?v=50f47d47d"></script>
+<script src="plus.js?v=c34b031e8"></script>
+<script src="studio.js?v=6f3bb6a3b"></script>
+<script>
+const el=id=>document.getElementById(id),names=['グリセリン','ワセリン','ナイアシンアミド','ヒアルロン酸Na','BG','ジメチコン','ミネラルオイル','尿素'],sets=[[1,0,0],[1,1,0]],days=[0,1,7,14,30,90];let zoomed=false;
+
+let timer=null,branching=false
+function phase(i,e){return e===3?(i>=10&&i<=16||i>=52&&i<=64?1:i>=31&&i<=34?2:0):i>=10&&i<=16?e:0}
+function formula([g,w,n,a=0,b=0,c=0,d=0,u=0,...extra]){
+// Fictional model. All weights are design parameters.
+g+=extra.slice(13,20).filter(Boolean).length*.45
+w+=extra.slice(20).filter(Boolean).length*.45
+g+=extra.slice(0,6).filter(Boolean).length*.5;w+=extra.slice(6,9).filter(Boolean).length*.55
+return [Math.min(1.2,g+.8*a+.6*b+.7*u),Math.min(1.1,w+.7*c+.85*d),n,extra[12]?1:0]}
+// These bounded modifiers are model settings, not clinical effect estimates.
+function balance22(H,O,g,w){
+ let dry=Math.max(0,Math.min(1,(50-H)/30)),oil=Math.max(0,Math.min(1,(O-55)/35))
+ return [6*dry*Math.min(1,g,w),5*oil*w]
+}
+function insight22(ids,tzone){
+ let p=active15(),k=tzone?6:0
+ let [g,w]=formula(ids),[combo,gloss]=balance22(p[1+k],p[2+k],g,w)
+ return combo>0&&gloss>0?'保湿と油膜でうるおいが上がります。油膜のツヤも強まります。':combo>0?'乾きやすい部位で保湿と油膜を併用。うるおいが上がります。':gloss>0?'もともとテカリがある部位。油膜でツヤが強まります。':g&&w?'保湿と油膜を併用。もともとのうるおいが高く、上乗せはありません。':g?'保湿中心。油膜を加えるとツヤも変わります。':w?'油膜中心。乾燥イベントの影響を抑えます。':'保湿・油膜の成分なし。'
+}
+function journey(j,tzone=false,neutral=false){
+return course26(j,tzone,neutral,active15(),el('event').selectedIndex,sets,period,branching,false)
+}
+// The ingredient view uses the same engine with isolated inputs. No simulator
+// state, journal data or product formulas are modified to draw the comparison.
+function course26(j,tzone,neutral,profile,e,plans,pace,split,task){
+let offset=tzone?6:0,H=profile[1+offset],h=H,o=profile[2+offset],r=profile[3+offset],nLevel=0,arr=[[h,o,r]],forms=plans.map(formula)
+for(let i=1;i<=90;i++){
+let idx=split&&i<10?0:j,first=split&&idx===1?10:1;let [g,w,n,matte=0]=(i-first)%pace[idx]===0?forms[idx]:[0,0,0],event=phase(i,e)
+let [bonus,gloss]=neutral?[0,0]:balance22(H,o,g,w)
+h+=(H+g*22+w*14+bonus-(event===1?29:0)*(1-.65*w)-h)*.16
+r+=(12+(task?0:(profile[3+offset]-37)*.26)+Math.max(0,47-h)*.75+(event===2?55:0)-r)*.19
+nLevel+=(n-nLevel)*(1-Math.exp(-1/23))
+arr.push([h,(o*(1-.27*nLevel)+w*14+gloss)*(matte?.82:1),r].map(x=>Math.round(Math.min(100,Math.max(0,x)))))}
+return arr}
+function pause(){clearInterval(timer);timer=null;el('play').textContent='▶ 再生'}
+function seek(t){pause();el('time').value=t;draw()}
+el('play').onclick=()=>{if(timer)return pause()
+if(+el('time').value===90)seek(0)
+el('play').textContent='Ⅱ 停止'
+timer=setInterval(()=>{let t=+el('time').value+1;el('time').value=t;draw();if(t>=90)pause()},240)}
+el('branch').onclick=()=>{if(branching){branching=false;pause();draw();return}
+start();branching=true;el('event').selectedIndex=3;seek(9)}
+el('metric').onchange=()=>draw()
+el('line').onclick=e=>{let b=el('line').getBoundingClientRect();seek(Math.round(((e.clientX-b.left)*320/b.width-24)/3.2))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+function chart(t,series){
+let e=el('event').selectedIndex,m=el('metric').selectedIndex,x=i=>24+3.2*i,y=v=>84-.75*v
+let svg=''
+for(let i=1;i<=90;i++){let z=phase(i,e);if(z)svg+='<rect x="'+(x(i)-1.6)+'" y="6" width="3.25" height="78" fill="'+(z===1?'#efe4cc':'#f8d9d4')+'"/>'}
+for(let v of [0,50,100])svg+='<path stroke="#dbded8" d="M24 '+y(v)+'h288"/><text x="0" y="'+(y(v)+3)+'" font-size="10" fill="#60706d">'+v+'</text>'
+for(let i of [0,15,30,45,60,75,90])svg+='<text text-anchor="middle" x="'+x(i)+'" y="100" font-size="10" fill="#60706d">'+i+'</text>'
+svg+='<path stroke="#736559" d="M'+x(t)+' 4v82"/>'
+series.forEach((a,j)=>{let color=j?'#b55735':'#245952';svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(j?'5 3':'none')+'" points="'+a.map((v,i)=>x(i)+','+y(v[m])).join(' ')+'"/><circle cx="'+x(t)+'" cy="'+y(a[t][m])+'" r="3" fill="'+color+'"/>'})
+el('line').innerHTML=svg
+el('branch').className=branching?'on':''
+el('branch').textContent=branching?'初日からの比較に戻す':'冬の90日間で、10日目からケアを変える'
+el('weather').textContent=(branching?(t<10?'両方ともAを使用中。10日目にBへ分岐。':'10日目から別々のケア。'):'')+['穏やかな日','乾燥が続く日','刺激イベント中'][phase(t,e)]
+}
+let portrait=new Image(),side=1
+const regions14=[[202,339,51,39,1,.7],[400,339,51,39,1,.7],[302,143,72,39,.62,1.1],[302,322,25,22,.37,1.35],[300,471,39,22,.74,.82]]
+let region14=1
+function focus14(i){
+region14=i<0?1:i;zoomed=i>=0;draw()}
+function sync14(){
+el('zoom').textContent=zoomed?'全体に戻す':'頬を拡大 4×'
+el('zones14').querySelectorAll('button').forEach((b,i)=>{let on=i===(zoomed?region14+1:0);b.className=on?'on':'';b.setAttribute('aria-pressed',on)})
+}
+el('zones14').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>focus14(i-1))
+// Reuse a bounded set of exact, day-independent texture layers at 1×.
+// The active spots, their shadows and the surface gloss remain live.
+const texture23=regions14.map(()=>new Map())
+function paint(c,[h,o,r],day=+el('time').value,zone=zoomed?region14:-1,profile=active15(),tz=profile.length===10?profile.slice(7):[h,o,r],view={}){
+let ctx=c.getContext('2d'),seed=91,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ctx.setTransform(1,0,0,1,0,0)
+let center=view.point?[view.point.x,view.point.y]:regions14[zone]
+const mag=view.scale||4,scale=mag*c.width/600
+if(center)ctx.setTransform(scale,0,0,scale,c.width/2-scale*center[0],c.height/2-scale*center[1])
+if(portrait.complete&&portrait.naturalWidth)ctx.drawImage(portrait,0,0,600,600);else{ctx.fillStyle='#f1c6aa';ctx.fillRect(0,0,600,600);ctx.fillStyle='#744632';ctx.font='22px sans-serif';ctx.fillText('画像なし・簡易表示',160,500)}
+function glow(x,y,z,col,a){if(a<.005)return;let f=ctx.createRadialGradient(x,y,0,x,y,z);f.addColorStop(0,'rgba('+col+','+Math.min(.96,a)+')');f.addColorStop(1,'rgba('+col+',0)');ctx.fillStyle=f;ctx.fillRect(x-z,y-z,z*2,z*2)}
+const original16=[h,o,r];let lines=profile[6]/100
+if(lines>0)for(let sign of [-1,1])for(let l=0;l<4;l++){
+let x=300+sign*(103-l*5),y=258+l*6
+ctx.lineCap='round';ctx.lineWidth=.65+lines*.65
+for(let off of [1,0]){ctx.beginPath();ctx.moveTo(x,y+off);ctx.quadraticCurveTo(x+sign*10,y+off+3,x+sign*(16+lines*8),y+off-4+l*3)
+ctx.strokeStyle=off?'rgba(255,233,215,'+lines*.48+')':'rgba(119,59,37,'+lines*.37+')';ctx.stroke()}}
+regions14.forEach(([cx,cy,rx,ry,flush,oil],k)=>{
+if(center&&(Math.abs(center[0]-cx)>rx+90||Math.abs(center[1]-cy)>ry+90))return
+seed=791+k*1237
+let [h,o,r]=k===2||k===3?tz:original16;const dry=Math.max(0,(68-h)/68),shine=o*oil/100,red=r*flush/100
+// Keep texture landmarks fixed across days, zoom levels and recipes.
+const clamp18=v=>Math.max(0,Math.min(1,v))
+const pores=profile[4]/100, nose=k===3
+function texture(){
+ctx.save()
+ctx.translate(cx,cy);ctx.scale(rx,ry)
+glow(0,0,1.38,'163,58,48',red*.41)
+glow(-.13,-.2,1.06,'255,214,171',h*.0008)
+ctx.restore()
+for(let i=0;i<52;i++){
+ let a=rand()*Math.PI*2,d=Math.sqrt(rand()),x=cx+Math.cos(a)*rx*d,y=cy+Math.sin(a)*ry*d
+ let fade=(1-d*d)*(k===1?1+.48*Math.cos(a):1)
+ glow(x,y,5+rand()*rx*.32,'175,55,45',fade*red*.15*(k===0?.74:1))
+ glow(x-2,y+1,3+rand()*6,'143,81,52',fade*.054)
+}
+// Fine relief with a soft shadow and a broken rim, denser by the nose.
+for(let i=0;i<rx*ry*(nose?.61:.39);i++){
+ let a=rand()*Math.PI*2,d=Math.sqrt(rand()),u=Math.cos(a)*d,v=Math.sin(a)*d
+ let x=cx+rx*u,y=cy+ry*v
+ let fade=clamp18((1-d)*3)*(.4+.6*rand())
+ let inner=k<2?1+(k?-u:u)*.42:1
+ let sz=(.32+.64*rand()**2)*(.62+pores*.94)*(1+.15*shine)*inner
+ let contrast=fade*(.11+.37*pores+.08*dry)
+ glow(x-.1,y+sz*.63,sz*.9,'255,231,209',contrast*.61)
+ glow(x,y,sz,'102,50,35',contrast)
+ if(i%6===0)glow(x,y,1.4+rand()*2,'172,51,41',fade*red*.34)
+ let len=.6+rand()*2.7,tilt=rand()*1.6-.8
+ if(dry>.02&&i%3===0){
+  ctx.strokeStyle='rgba(255,241,221,'+(.26*dry*fade)+')';ctx.lineWidth=.36
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+len*.6,y+tilt);ctx.lineTo(x+len,y+tilt-.44);ctx.stroke()
+  glow(x,y,1.7,'255,228,199',dry*.12*fade)
+ }
+ let spec=shine*Math.exp(-7*((u+.1)**2+(v+.19)**2))
+ glow(x,y,sz*.84,'255,250,235',spec*fade*.92)
+}
+}
+if(!center&&!view.legacy){
+  const cache=texture23[k], key=[h,o,r,profile[4]].join(',')
+  let tile=cache.get(key)
+  const left=cx-Math.ceil(rx*1.4)-8, top=cy-Math.ceil(ry*1.4)-8
+  if(!tile){
+    tile=document.createElement('canvas')
+    tile.width=(cx-left)*2
+    tile.height=(cy-top)*2
+    const faceCtx=ctx
+    ctx=tile.getContext('2d')
+    ctx.translate(-left,-top)
+    texture()
+    ctx=faceCtx
+    if(cache.size>=10)cache.delete(cache.keys().next().value)
+  }else cache.delete(key)
+  cache.set(key,tile)
+  ctx.drawImage(tile,left,top)
+}else texture()
+if(!view.legacy&&typeof SkinSpots!=='undefined'){
+  SkinSpots.draw(ctx,glow,k,day,profile[5])
+}else for(let i=0;i<(k<2?7:k===3?1:3);i++){
+let angle=rand()*6.28,dist=.23+.55*rand(),x=cx+rx*Math.cos(angle)*dist,y=cy+ry*Math.sin(angle)*dist
+let age=(day+rand()*23)%23,peak=Math.sin(age*Math.PI/23)**2,size=1.35+peak*1.94,amp=Math.min(1,profile[5]/48*(.24+red*1.6))*peak
+glow(x,y,size*3.6,'177,43,34',amp*.34)
+glow(x,y+1,size*1.35,'136,50,31',amp*.58)
+glow(x,y-.4,size,'225,106,83',amp*.83)
+glow(x-.6,y-1.2,size*.44,'255,221,192',amp*.44)
+}
+ctx.save();ctx.translate(cx-rx*.12,cy-ry*.24);ctx.scale(rx,ry)
+glow(0,0,.82,'255,244,223',shine*.19+h*.0005)
+glow(.13,-.08,.36,'255,251,235',shine*.22)
+ctx.restore()
+})
+}
+for(let j of [0,1]){
+el('pair').insertAdjacentHTML('beforeend','<article><b>'+(j?'B':'A')+'</b><canvas width=600 height=600></canvas><aside></aside>'+'<p></p><button class=mixbtn>成分を選ぶ</button></article>')}
+el('steps').innerHTML=days.map(x=>'<button>'+x+'日</button>').join('')
+
+
+// Earlier albums stored completed exercises. Keep them so old data stays valid.
+const wins=new Set()
+function draw(){el('receipt20').hidden=true;sync14();if(typeof SkinGuide26!=='undefined')SkinGuide26.sync();el('profile15').textContent=el('type').options[kind15].text+'・設定'
+let t=+el('time').value;el('day').textContent='DAY '+String(t).padStart(2,'0')
+studyView23?.updateHome(t)
+let series=[journey(0),journey(1)],states=series.map(a=>a[t]),fore=[journey(0,true),journey(1,true)],useT=zoomed&&(region14===2||region14===3),visible=useT?fore.map(a=>a[t]):states;chart(t,useT?fore:series)
+el('zone16').textContent=(useT?'額・鼻':'頬・あご')+'の数値とグラフ'
+document.querySelectorAll('#pair article').forEach((p,j)=>{
+paint(p.querySelector('canvas'),states[j],t,undefined,active15(),fore[j][t]);p.querySelector('canvas').onclick=e=>{let rect=e.currentTarget.getBoundingClientRect(),x=(e.clientX-rect.left)*600/rect.width,y=(e.clientY-rect.top)*600/rect.height;let d=regions14.map(([u,v])=>Math.hypot(u-x,v-y));focus14(zoomed?-1:d.indexOf(Math.min(...d)))}
+p.querySelector('aside').innerHTML=visible[j].map((x,i)=>['うるおい','テカリ','赤み'][i]+'　'+x+'<meter max=100 value='+x+'></meter>').join('')
+p.querySelector('button').onclick=()=>openMix(j);
+p.querySelector('p').textContent=Array.from(new Set(boxes[j].flat())).map(i=>names[i]).join('・')||'未選択';p.querySelector('p').textContent+=' ／ '+['毎日','隔日','3日ごと'][period[j]-1]})
+el('steps').querySelectorAll('button').forEach((b,i)=>{b.className=t===days[i]?'on':'';b.onclick=()=>{seek(days[i])}})
+
+let now=branching&&t<10?0:mode17===1?0:1,idx12=sets[now],due=t>0&&(t-(branching&&now===1?10:1))%period[now]===0
+el('guide12').innerHTML='<b>観察メモ　／　'+(now?'B':branching&&t<10?'分岐前のA':'A')+'</b><p>'+(idx12[20]?(due?'今日は仕上げを使用。光沢の見え方だけが変わります。':'仕上げはケア当日だけ有効です。'):'')+(idx12[2]?'ナイアシンアミドは日数をかけて光沢に作用する設定です。':'')+(formula(idx12)[1]?'油膜は乾燥を和らげ、使用日はツヤも増えます。':'')+'</p><small>モデル内のルールです。現実の製品の効果や相性を予測しません。</small>'
+let compareSide=mode17===1?0:1,actual=visible[compareSide],baseline=journey(compareSide,useT,true)[t]
+let diff=(i)=>{let v=actual[i]-baseline[i];return v>0?'+'+v:String(v)}
+el('guide12').innerHTML='<b>肌との相性　'+(compareSide?'B':'A')+' ／ '+(useT?'額・鼻':'頬・あご')+'</b><p>'+insight22(sets[branching&&t<10?0:compareSide],useT)+'</p><p>肌状態による補正を外した場合との差<br>うるおい '+diff(0)+'　テカリ '+diff(1)+'　赤み '+diff(2)+'</p><small>同じ成分・日数で比較。丸めや上限で差が出ない場合があります。</small><hr>'+el('guide12').innerHTML
+compare13(visible,t,series[0][0],fore[0][0],useT);el('obs').textContent=t?'Aに対するBの差　'+visible[1].map((x,i)=>{let d=x-visible[0][i];return ['うるおい','テカリ','赤み'][i]+(d>0?'+':' ')+d}).join(' ／ '):'同じ初期状態からスタート。日数を進めてみよう。'}
+function toggle(){region14=1;zoomed=!zoomed;el('zoom').textContent=zoomed?'全体に戻す':'頬を拡大 4×';draw()}
+el('zoom').onclick=toggle;for(let i of ['time','type','event'])el(i).oninput=()=>{pause();if(i!=='time'){if(i==='type'){kind15=el('type').selectedIndex;personal15=preset15(kind15)}else el('type').selectedIndex=kind15;branching=false}draw()}
+function start(){
+if(el('s24return')&&!el('s24return').hidden)el('s24return').dispatchEvent(new Event('restore-game'))
+pause();branching=false;period=[1,1]
+boxes=[[[0],[],[],[]],[[0],[],[],[1]]]
+el('type').selectedIndex=kind15;el('event').selectedIndex=0;el('time').value=14;zoomed=false;el('zoom').textContent='頬を拡大 4×'
+sets[0]=[1,0,0];sets[1]=[1,1,0];draw()}
+el('reset').onclick=()=>start()
+const labels=['化粧水','美容液','乳液','クリーム'],roles=['保湿','油膜','皮脂に着目','保湿','保湿','油膜','油膜','保湿'],dict=['グリセリン|濃グリセリン|glycerin|glycerol','ワセリン|白色ワセリン|petrolatum','ナイアシンアミド|ニコチン酸アミド|niacinamide','ヒアルロン酸na|ヒアルロン酸ナトリウム|sodiumhyaluronate','bg|1,3-ブチレングリコール|butyleneglycol','ジメチコン|dimethicone','ミネラルオイル|流動パラフィン|mineraloil','尿素|urea']
+
+for(const [i,[name,en]] of [["ベタイン","betaine"],["ソルビトール","sorbitol"],["パンテノール","panthenol"],["PCA-Na","sodiumpca"],["プロパンジオール","propanediol"],["DPG","dipropyleneglycol"],["スクワラン","squalane"],["ホホバ種子油","simmondsiachinensis(jojoba)seedoil"],["シア脂","butyrospermumparkii(shea)butter"],["セラミドNP","ceramidenp"],["レチノール","retinol"],["アスコルビン酸","ascorbicacid"]].entries()){
+names.push(name);dict.push(name.toLowerCase()+'|'+en);roles.push(i<6?'保湿':i<9?'油膜':'記録のみ')}
+
+const cards=[
+'角層の水分保持に関わる。冬の乾燥などを扱った総説がある。','皮膚表面を覆い、水分の蒸発を抑える。油膜による光沢と皮脂分泌は区別する。','2%配合品の2つの試験では変化した皮脂指標が異なる。このモデルでは時間とともにテカリに作用。','ヒアルロン酸のナトリウム塩。分子量などによる差は扱わない。','ブチレングリコール。溶剤としての働きは省略。','シリコーンの一種。皮膜の性質は処方で異なる。','鉱物由来の油性成分。石油由来という情報だけで刺激は判断できない。','濃度により角質への作用が変わる。このモデルでは保湿だけを扱う。','アミノ酸の誘導体。ここでは保湿の役割だけを採用。','糖アルコールの一種。保湿剤として扱う。','プロビタミンB5。このモデルでは赤みへの直接効果を設定していない。','天然保湿因子に関連するピロリドンカルボン酸の塩。','保湿剤・溶剤。プロピレングリコールと区別。','ジプロピレングリコール。BGとは別の成分。','スクワレンとは異なる油性成分。','液状のワックスを含む植物由来の油性成分。','シアバターとも呼ばれる油脂。使用感の差は再現しない。',
+'2026年の二重盲検試験。中等度のアトピー性皮膚炎の成人60人に標準治療とクリームを併用。42日までのバリア指標の変化に有意な群間差はなかった。複合製品の結果から単一成分の効果は決められない。',
+'2007年の試験。平均87歳の36人の腕に0.4%配合ローションを24週間使用し、基剤と比べて小じわの評価が改善。顔の短期的な赤みや保湿効果への換算は保留。',
+'2003年の二重盲検試験。光老化のある女性の胸元と腕で5%ビタミンCクリームと基剤を6か月比較し、見た目や皮膚表面の改善を報告。顔の90日間の変化や他の誘導体には当てはめない。']
+// Retired. The slot remains so saved shelves and albums keep their meaning.
+names.push('さらさら仕上げ');roles.push('旧項目');cards.push('以前の版で使っていたシミュレーション専用の項目です。使用日だけ表面の光沢を抑えます。')
+const refs={0:18510666,1:'https://dermnetnz.org/topics/emollients-and-moisturisers',2:16766489,17:42868105,18:17515510,19:12823436}
+// Preserve existing IDs, including the powder at index 20.
+dict.push('')
+const added22=[["トレハロース", "trehalose", "https://www.chifure.co.jp/products/skinfreshener/2007"], ["ジグリセリン", "diglycerin", "https://www.chifure.co.jp/products/skinlotion/2628"], ["メチルグルセス-10", "methylgluceth-10", "https://www.chifure.co.jp/products/skinlotion/2628"], ["異性化糖", "saccharideisomerate", "https://www.chifure.co.jp/products/skinlotion/9983"], ["ペンチレングリコール", "pentyleneglycol|1,2-ペンタンジオール", "https://www.chifure.co.jp/products/moisturecream/2221"], ["エリスリトール", "erythritol", "https://www.chifure.co.jp/products/allinone/8006"], ["水添レシチン", "hydrogenatedlecithin", "https://www.chifure.co.jp/products/moisturecream/2632"], ["トリエチルヘキサノイン", "triethylhexanoin|トリ2-エチルヘキサン酸グリセリル", "https://www.chifure.co.jp/products/skinlotion/2871"], ["セテアリルアルコール", "cetearylalcohol", "https://www.chifure.co.jp/products/milkylotion/2630"], ["ベヘニルアルコール", "behenylalcohol", "https://www.chifure.co.jp/products/milkylotion/2630"], ["サラシミツロウ", "whitebeeswax", "https://www.chifure.co.jp/products/milky_lotion/2986"], ["ジフェニルジメチコン", "diphenyldimethicone", "https://www.chifure.co.jp/products/allinone/8006"]]
+added22.forEach(([name,en,url],k)=>{
+ const moist=k<7
+ refs[names.length]=url
+ names.push(name);roles.push(moist?'保湿':'油膜')
+ dict.push(name.toLowerCase()+'|'+en)
+ cards.push('メーカーの配合目的は「'+(moist?'保湿成分':'油性エモリエント成分')+'」。'+(moist?'このモデルでは水分を保つ役。':'このモデルでは油膜を作り、ツヤを増す役。')+'この製品での用途を参考にした分類です。単独での効果量は未評価です。')
+})
+const counted22=i=>i<17||i>20
+function evidence22(i){
+ if(i===20)return 'シミュレーション専用'
+ if(i>20)return '用途のみ確認'
+ if(i===0)return '総説'
+ if(i===1)return '専門解説'
+ if(refs[i])return '特定製品のヒト試験'
+ return '個別研究は未確認'
+}
+el('entry').innerHTML=names.map((n,i)=>'<option'+(i===20?' hidden disabled':'')+'>'+n+'</option>').join('')
+function readCard(){let i=el('entry').selectedIndex,x=refs[i]
+el('readout').innerHTML='<b>'+names[i]+' ・ '+roles[i]+'</b><p>根拠の範囲　'+evidence22(i)+'</p><p>'+cards[i]+'</p><small>'+(i===20?'架空の設定です。':x?'<a target="_blank" rel="noopener noreferrer" href="'+(typeof x==='number'?'https://europepmc.org/article/MED/'+x:x)+'">'+(i>20?'出典・配合目的欄':i===1?'専門解説':'研究要旨')+' ↗</a>':'モデル用の概要。個別の研究は未確認。')+'</small><p>実物の配合量・使い方を示すものではありません。</p>'}
+el('entry').onchange=readCard;readCard()
+function empty(){return [[],[],[],[]]}
+let boxes=[[[0],[],[],[]],[[0],[],[],[1]]],draft,jj,slot,worker,seq=0
+function end20(){seq++;worker?.terminate();worker=null;el('parse').disabled=false;el('apply').disabled=false;el('clip').readOnly=false}
+function stop(){end20();el('cam20').value='';el('snap20').hidden=true;el('snap20').removeAttribute('src');el('use20').hidden=true;el('use20').onclick=null;el('clip').value='';el('msg').textContent='';el('photo').value=''}
+
+const key='basi.skinlab.shelf.05'
+let shelf=[]
+try{let raw=localStorage.getItem(key);if(raw){let a=JSON.parse(raw);if(Array.isArray(a)&&a.length<=40&&a.every(x=>Array.isArray(x)&&x.length===2&&Number.isInteger(x[0])&&labels[x[0]]&&Array.isArray(x[1])&&x[1].length<=names.length&&x[1].every(y=>Number.isInteger(y)&&names[y]))){shelf=a;el('keep').checked=true}}}catch{}
+function persist(){
+try{if(el('keep').checked)localStorage.setItem(key,JSON.stringify(shelf));else localStorage.removeItem(key)}
+catch{el('keep').checked=false;el('note').textContent='端末保存・削除を確認できません。ブラウザの設定をご確認ください。'}}
+function stock(){
+el('count').textContent=shelf.length+' / 40'
+el('mode').textContent=el('keep').checked?'同じブラウザ・同じ保存場所で利用。オフにすると保存分を削除します。':'今開いているページのみ。再読み込みで棚が消えます。'
+el('saves').innerHTML=shelf.map(([k,ids],i)=>'<div>'+labels[k]+' '+String(i+1).padStart(2,'0')+'<small>'+ids.map(n=>names[n]).join('・')+'</small><button>この成分を使う</button><button>削除</button></div>').join('')||'<small>下の「この容器を保存」で追加できます。</small>'
+el('saves').querySelectorAll('div').forEach((v,i)=>{
+v.children[1].onclick=()=>{if(el("cab").open)toLab10();stop();slot=shelf[i][0];draft[slot]=shelf[i][1].slice();el('stock').open=false;renderMix();el('note').textContent=labels[slot]+'を仮セットしました。確認して反映してください。'}
+v.children[2].onclick=()=>{if(confirm('棚からこの容器を削除しますか？')){shelf.splice(i,1);persist();stock()}};if(el("cab").open)v.insertAdjacentHTML("afterbegin",bottle(shelf[i][0]))})
+}
+el('keep').onchange=()=>{persist();stock()}
+el('save').onclick=()=>{
+let a=[...draft[slot]].sort((x,y)=>x-y)
+if(!a.length)return el('note').textContent='先に成分を選んでください。'
+if(shelf.some(([k,ids])=>k===slot&&ids.join()==a.join()))return el('note').textContent='同じ組み合わせが棚にあります。'
+if(shelf.length>=40)return el('note').textContent='棚がいっぱいです。'
+shelf.push([slot,a]);el('note').textContent=labels[slot]+'を棚に追加しました。';if(el('keep').checked)persist();stock()}
+function bottle(i){return '<div aria-hidden="true" class="btl b'+i+'"><span></span></div>'}
+let period=[1,1]
+
+function renderMix(){
+let memo=notes21.get(draft[slot])||[]
+el('notesBox21').hidden=!memo.length
+el('memo21').textContent=memo.join('・')
+
+let unique=[...new Set(draft.flat())]
+el('explain12').textContent='全体　計算対象 '+unique.filter(counted22).length+'種 ・ 記録のみ '+unique.filter(i=>i>=17&&i<20).length+'種'+(unique.includes(20)?' ＋ 仕上げ':'')
+
+let flags=names.map((_,i)=>+unique.includes(i))
+el('explain12').innerHTML+='<div style="font-size:12px;margin-top:5px">頬・あご　'+insight22(flags,false)+'<br>額・鼻　'+insight22(flags,true)+'<br>同じ役割の成分を重ねても、上がり幅には上限があります。モデル内の設定です。</div>'
+stock();el('note').textContent='';el('jar').textContent=labels[slot]+'　'+draft[slot].length+'種'
+el('tip').textContent='成分をタップして追加'
+let h=Math.min(17,draft[slot].length*3);el('fill').setAttribute('y',96-h);el('fill').setAttribute('height',h)
+
+el('which').textContent=jj?'B':'A'
+el('rack').innerHTML=labels.map((x,i)=>'<button class="'+(i===slot?'on':'')+'">'+bottle(i)+x+' · '+draft[i].length+'</button>').join('')
+el('rack').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{stop();slot=i;renderMix()})
+el('herbs').innerHTML=names.map((x,i)=>'<button'+(i===20&&!unique.includes(20)?' style="display:none"':'')+' class="'+(draft[slot].includes(i)?'on':'')+'">'+x+'<span>'+roles[i]+'</span></button>').join('')
+el('herbs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{let a=draft[slot];if(a.includes(i))a.splice(a.indexOf(i),1);else a.push(i);renderMix();el('entry').selectedIndex=i;readCard();el("tip").textContent=names[i]+(a.includes(i)?" を追加":" を外しました");if(a.includes(i)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)el("bead").animate([{transform:"translateY(-2px)"},{transform:"translateY(16px)",opacity:0}],{duration:460,easing:"ease-in"});el('rack').children[slot].classList.add('drop')})
+el('summary').textContent=labels[slot]+'  /  '+(draft[slot].map(i=>names[i]).join('・')||'未選択')
+}
+function openMix(j){target10=j;pause();jj=j;slot=0;draft=boxes[j].map(a=>{let copy=a.slice();notes21.set(copy,notes21.get(a)||[]);return copy});stop();el('scan').open=false;el('stock').open=false;renderMix();el('pace').value=period[j];el('mix').showModal();el('mix').scrollTop=0}
+el('mix').onclose=stop;el('cancel').onclick=()=>el('mix').close()
+el('apply').onclick=()=>{
+if(!el('use20').hidden){el('scan').open=true;el('use20').scrollIntoView({block:'center'});el('note').textContent='読み取り候補は未反映です。入れ替えるか、候補を破棄してください。';return}
+period[jj]=+el('pace').value;boxes[jj]=draft;sets[jj]=names.map((_,i)=>+draft.flat().includes(i));el('mix').close();draw()
+let receipt=el('receipt20')
+receipt.textContent='✓ '+(jj?'B':'A')+' に反映しました\n'+(draft.map((a,i)=>(a.length||notes21.get(a)?.length)?labels[i]+'　'+a.map(n=>names[n]).join('・')+(notes21.get(a)?.length?' ＋メモ '+notes21.get(a).length+'種':''):'').filter(Boolean).join('\n')||'成分なし')
+receipt.hidden=false;receipt.scrollIntoView({block:'nearest'})}
+// Label-only matches never affect the simulated values.
+const labelNames21=["(C13,14)イソパラフィン", "(アクリル酸ヒドロキシエチル/アクリロイルジメチルタウリンNa)コポリマー", "(アクリレーツ/アクリル酸アルキル(C10-30))クロスポリマー", "(アクリレーツ/ジメチコン)コポリマー", "(アクリロイルジメチルタウリンアンモニウム/VP)コポリマー", "(エイコサン二酸/テトラデカン二酸)デカグリセリル液", "(ジメチコン/(PEG-10/15))クロスポリマー", "(ジメチコン/ビニルジメチコン)クロスポリマー", "(乳酸/グリコール酸)コポリマー", "1,2-ヘキサンジオール", "1,2-ペンタンジオール", "1,3-プロパンジオール", "10-ヒドロキシウンデカン酸", "2-オクチルドデカノール", "2-メタクリロイルオキシエチルホスホリルコリン・メタクリル酸ブチル共重合体液", "3-O-エチルアスコルビン酸", "3-グリセリルアスコルビン酸", "3-メチル-1,3-ブタンジオール", "BG", "BHT", "D-パントテニルアルコール", "DL-PCA・Na液", "DPG", "EDTA-2Na", "L-アスコルビン酸2-グルコシド", "L-アルギニン", "L-グルタミン酸", "N,N-ジメチルアミノエチルメタクリル酸ジエチル硫酸塩・N,N-ジメチルアクリルアミド・ジメタクリル酸ポリエチレングリコール共重合体/PEG混合物", "N-アミジノ-L-プロリン", "N-ステアロイル-L-グルタミン酸ナトリウム", "N-ラウロイル-L-グルタミン酸ジ(フィトステリル・2-オクチルドデシル)", "PCA-Na", "PEG(30)", "PEG-11メチルエーテルジメチコン", "PEG-12ジメチコン", "PEG-32", "PEG-4", "PEG-40水添ヒマシ油", "PEG-50水添ヒマシ油", "PEG-6", "PEG-60水添ヒマシ油", "PEG-75", "PEG-8", "PEG-9ポリジメチルシロキシエチルジメチコン", "PEG/PPG-300/55コポリマー", "PEG1540", "PEG20000", "PEG6000", "PEG60水添ヒマシ油", "PG", "POE(17)POP(17)ブチルエーテル", "POE(24)POP(24)グリセリルエーテル", "POE(26)グリセリル", "POEイソセチルエーテル", "POEオクチルドデシルエーテル", "POEベヘニルエーテル", "POEメチルグルコシド", "POEラウリルエーテル", "POE・POPジメチコン共重合体", "POE・POPデシルテトラデシルエーテル", "POE・POPブチルエーテル", "POE・ジメチコン共重合体", "POE水添ヒマシ油", "POE硬化ヒマシ油", "POPメチルグルコシド", "PPG-10メチルグルコース", "PPG-17ブテス-17", "PPG-6デシルテトラデセス-30", "PVP", "TEA", "VP・スチレン共重合体エマルション", "a-オレフィンオリゴマー", "d-δ-トコフェロール", "dl-α-トコフェロール", "dl-カンフル", "l-メンチルグリセリルエーテル", "l-メントール", "α-オレフィンオリゴマー", "α-グルカン", "アクリル酸アルキル共重合体エマルション(1)", "アクリル酸ナトリウム・アクリロイルジメチルタウリン酸ナトリウム共重合体/イソヘキサデカン/ポリソルベート80", "アクリル酸・メタクリル酸アルキル共重合体", "アクリレーツコポリマーアンモニウム", "アジピン酸", "アスコフィルムノドスムエキス", "アスコルビルグルコシド", "アスコルビン酸", "アスナロエキス", "アスパラゴプシスアルマタエキス", "アセチルグルコサミン", "アセチルヒアルロン酸Na", "アセチル化ヒアルロン酸ナトリウム", "アゼライン酸", "アッケシソウエキス", "アボカド油", "アマチャヅルエキス", "アマチャヅル葉エキス", "アラキデス-20", "アラニン", "アラビアゴム", "アラントイン", "アルキル-1,3-ジメチルブチルエーテル", "アルギニン", "アルギン酸Na", "アルピニアカツマダイ種子エキス", "アルブチン", "アルミナ", "アロエエキス(2)", "アロエベラ葉エキス", "アーチチョーク葉エキス", "アーティチョークエキス", "アーモンド油", "イザヨイバラエキス", "イソステアリルアルコール", "イソステアリルグリセリルエーテル", "イソステアリルペンタエリスリルグリセリルエーテル", "イソステアリン酸", "イソステアリン酸PEG-20ソルビタン", "イソステアリン酸PEG-60グリセリル", "イソステアリン酸POE(20)ソルビタン", "イソステアリン酸イソステアリル", "イソステアリン酸コレステリル", "イソステアリン酸ポリグリセリル", "イソノナン酸イソトリデシル", "イソノナン酸イソノニル", "イソプロパノール", "イソプロピルメチルフェノール", "イソペンチルジオール", "イソマルト", "イノシトール", "イプシロン-アミノカプロン酸", "イリス根エキス", "エタノール", "エチルパラベン", "エチルヘキサン酸セチル", "エチルヘキシルグリセリン", "エデト塩酸", "エデト酸ナトリウム水和物", "エデト酸塩", "エトキシジグリコール", "エリスリトール", "エーデルワイスエキス", "オウバクエキス", "オクタステアリン酸ポリグリセリル-6", "オクチルドデカノール", "オクチルドデセス-16", "オクチルドデセス-25", "オタネニンジン根エキス", "オトギリソウエキス", "オリゴペプチド-24", "オリブ油", "オリーブ果実油", "オリーブ油脂肪酸セトステアリル・オリーブ油脂肪酸ソルビット混合物", "オレイン酸POE(20)ソルビタン", "オレイン酸POE(6)ソルビタン", "オレフィンオリゴマー", "カオリン", "カッコンエキス", "カニナバラ果実油", "カプリルヒドロキサム酸", "カプロオイルスフィンゴシン", "カプロオイルテトラペプチド-3", "カプロオイルフィトスフィンゴシン", "カミツレ花エキス", "カモミラET", "カモミラエキス(1)", "カルボキシビニルポリマー", "カルボマー", "カンテン", "ガゴメエキス", "ガラクトアラビナン", "ガンマ-アミノ-ベータ-ヒドロキシ酪酸", "キサンタンガム", "キサンタンヒドロキシプロピルトリモニウムクロリド", "キシリチルグルコシド", "キシリトール", "キハダ樹皮エキス", "クエン酸", "クエン酸Na", "クエン酸トリエチル", "クエン酸ナトリウム", "クエン酸ナトリウム水和物", "クズ根エキス", "クダモノトケイソウ果実エキス", "クリサンテルムインジクムエキス", "クロルフェネシン", "クロレラエキス", "グリコシルトレハロース", "グリコーゲン", "グリコール酸", "グリシン", "グリセリルエチルヘキシルエーテル", "グリセリルグルコシド", "グリセリルグルコシド液", "グリセリン", "グリセリン脂肪酸エステル", "グリセレス-26", "グリチルリチン酸2K", "グリチルリチン酸ジカリウム", "グリチルレチン酸ステアリル", "グルコシルセラミド", "グルコシルヘスペリジン", "グルコン酸", "グルタチオン", "グルタミン酸", "グレープフルーツエキス", "グレープフルーツ果実エキス", "コハク酸", "コハク酸2Na", "コハク酸ジエトキシエチル", "コメ胚芽油", "コラーゲン", "コラーゲン・トリペプチドF", "コレステロール", "コレステロール(羊毛)", "コンフリーカルス培養エキス", "サクシニルアテロコラーゲン液", "サクシノイルアテロコラーゲン", "サクラ葉抽出液", "サラシミツロウ", "サリチル酸", "サンシュユ果実エキス", "シア脂", "シア脂油", "シクロデキストリン", "シクロヘキサン-1,4-ジカルボン酸ビスエトキシジグリコール", "シクロヘキサンジカルボン酸ビスエトキシジグリコール", "シクロペンタシロキサン", "シナノキエキス", "シャクヤク根エキス", "シュガースクワラン", "ショ糖脂肪酸エステル", "シリカ", "シロキクラゲ多糖体", "ジイソステアリン酸ポリグリセリル", "ジエチルアミノヒドロキシベンゾイル安息香酸ヘキシル", "ジエチルヘキサン酸ネオペンチルグリコール", "ジカプリン酸ネオペンチルグリコール", "ジグリセリン", "ジステアリルジモニウムクロリド", "ジステアリン酸PEG-150", "ジステアルジモニウムヘクトライト", "ジヒドロキシリグノセロイルフィトスフィンゴシン", "ジフェニルシロキシフェニルトリメチコン", "ジフェニルジメチコン", "ジペンタエリトリット脂肪酸エステル(2)", "ジメタクリル酸グリコールクロスポリマー", "ジメチコン", "ジメチルイソソルバイド", "ジメチルシロキサン・メチル(ウンデシルグリセリルエーテル)シロキサン共重合体", "ジラウロイルグルタミン酸リシンNa", "ジリノール酸ジ(フィトステリル/イソステアリル/セチル/ステアリル/ベヘニル)", "スイゼンジノリ多糖体", "スギナエキス", "スクテラリアアルピナ花/葉/茎エキス", "スクロース", "スクワラン", "ステアリルアルコール", "ステアリン酸", "ステアリン酸PEG-40", "ステアリン酸PEG-45", "ステアリン酸PEG-5グリセリル", "ステアリン酸PEG-60グリセリル", "ステアリン酸POEソルビタン", "ステアリン酸グリセリル", "ステアリン酸グリセリル(SE)", "ステアリン酸コレステリル", "ステアリン酸ソルビタン", "ステアリン酸ポリグリセリル-10", "ステアロイルグルタミン酸Na", "ステアロイルメチルタウリンNa", "セイヨウオトギリソウ花/葉/茎エキス", "セイヨウシロヤナギ樹皮エキス", "セイヨウトチノキ種子エキス", "セイヨウネズ果実エキス", "セスキオレイン酸ソルビタン", "セタノール", "セチルPGヒドロキシエチルパルミタミド", "セテアリルアルコール", "セテアレス-25", "セテアレス25", "セテス-20", "セラミド1", "セラミド2", "セラミド3", "セラミド6II", "セラミドEOS", "セリン", "ソメイヨシノ葉エキス", "ソルビット液", "ソルビトール", "ソルビトール液", "ソルビトール発酵多糖液", "タチジャコウソウ花/葉エキス", "タベブイアインペチギノサ樹皮エキス", "タマリンドガム", "タマリンド種子多糖体", "ダイズエキス", "ダイズ種子エキス", "ダイズ芽エキス", "ダイマージリノール酸(フィトステリル/イソステアリル/セチル/ステアリル/ベヘニル)", "ダイマージリノール酸ダイマージリノレイル", "チオクト酸", "チャ葉エキス", "チンピエキス", "ツバキ種子油", "ツボクサエキス", "ツボクサ葉エキス", "テトラ2-エチルヘキサン酸ペンタエリトリット", "テトラエチルヘキサン酸ペンタエリスリチル", "テトラオレイン酸POEソルビット", "テトラオレイン酸ソルベス-30", "テトラオレイン酸ソルベス-40", "テトラオレイン酸ポリオキシエチレンソルビット", "テトラヘキシルデカン酸アスコルビル", "テトラペプチド-5", "デカメチルシクロペンタシロキサン", "デキストラン", "デシルグルコシド", "トウキンセンカエキス", "トウキンセンカ花エキス", "トウキ根エキス", "トウミツ", "トゲキリンサイ/ミツイシコンブ/ウスバアオノリエキス", "トコフェロール", "トコフェロール酢酸エステル", "トラネキサム酸", "トリ(カプリル・カブリン酸)グリセリル", "トリ(カプリル・カプリン酸)グリセリル", "トリ(カプリル酸/カプリン酸)グリセリル", "トリ(カプリル酸/カプリン酸/ミリスチン酸/ステアリン酸)グリセリル", "トリ2-エチルヘキサン酸グリセリル", "トリイソステアリン", "トリイソステアリン酸PEG-50水添ヒマシ油", "トリイソステアリン酸ポリオキシエチレングリセリル", "トリイソステアリン酸ポリグリセリル-2", "トリエチルヘキサノイン", "トリエチルヘキサン酸グリセリル", "トリオクタン酸グリセリル", "トリオレイン酸POE(20)ソルビタン", "トリシロキサン", "トリポリヒドロキシステアリン酸ジペンタエリスリチル", "トリメリト酸トリエチルヘキシル", "トレオニン", "トレハロース", "トレハロース液", "ドクダミエキス", "ナイアシンアミド", "ニコチン酸トコフェロール", "ニンジンエキス", "ニーム葉エキス", "ノバラ油", "ハイドロゲンジメチコン", "ハクガイシ水解エキス", "ハチミツ", "ハチミツエキス", "ハトムギ発酵液", "ハベルレアロドペンシス葉エキス", "ハルパゴフィタム根エキス", "バクチオール", "バチルアルコール", "パラオキシ安息香酸エステル", "パラフィン", "パラベン", "パルミチン酸", "パルミチン酸デキストリン", "パルミチン酸レチノール", "パルミトイルジペプチド-18", "パンテノール", "ヒアルロン酸Na", "ヒアルロン酸Na-2", "ヒアルロン酸クロスポリマーNa", "ヒアルロン酸ナトリウム(2)", "ヒアルロン酸ヒドロキシプロピルトリモニウム", "ヒドロキシウンデカン酸", "ヒドロキシエタンジホスホン酸液", "ヒドロキシエチルウレア", "ヒドロキシエチルセルロース", "ヒドロキシエチルセルロースヒドロキシプロピルステアリルエーテルヒドロキシプロピルスルホン酸ナトリウム", "ヒドロキシプロピルデンプンリン酸", "ヒドロキシプロピルメチルセルロース", "ヒドロキシプロピルメチルセルロースステアロキシエーテル", "ヒマワリ種子油", "ヒメフウロエキス", "ビオサッカリドガム-1", "ビスPEG-18メチルエーテルジメチルシラン", "ビスエチルヘキシルオキシフェノールメトキシフェニルトリアジン", "ビタミンA油", "ビタミンCテトライソパルミテート", "ビタミンCリン酸Mg", "ビタミンE", "ビブリオアルギノリチクス培養液", "ビルベリー葉エキス", "ビート根エキス", "ピリドキシンHCl", "ピロロキノリンジオントリカルボン酸2Na", "ピロ亜硫酸Na", "ピロ亜硫酸ナトリウム", "フィチン酸", "フィトスフィンゴシン", "フェノキシエタノール", "フユボダイジュ花エキス", "フユポダイジュ花エキス", "フラーレン", "ブチルカルバミン酸ヨウ化プロピニル", "ブドウ果実エキス", "ブドウ種子油", "ブルラン", "プラセンタエキス", "プルラン", "プルーン分解物", "プロテアーゼ", "プロパンジオール", "プロピルパラベン", "プロポリスエキス", "プロリン", "ヘキサデシロキシPGヒドロキシエチルヘキサデカナミド", "ヘキシル3-グリセリルアスコルビン酸", "ヘーゼルナッツ油", "ベタイン", "ベヘニルアルコール", "ベヘネス-5", "ベヘン酸", "ベヘン酸グリセリル", "ベンチレングリコール", "ペンチレングリコール", "ホップエキス", "ホホバ油", "ホホバ種子油", "ポリアクリルアミド", "ポリエチレングリコール4000", "ポリオキシエチレンセチルエーテル", "ポリオキシエチレンベヘニルエーテル", "ポリオキシエチレンポリオキシプロピレングリセリルエーテル(24E.O.)(24P.O.)", "ポリオキシエチレンポリオキシプロピレンデシルテトラデシルエーテル", "ポリオキシエチレン硬化ヒマシ油", "ポリクオタニウム-51", "ポリクオタニウム-7", "ポリシリコーン-13", "ポリシリコーン-15", "ポリスチレン", "ポリソルベート60", "ポリビニルアルコール", "ポリメチルシルセスキオキサン", "ポリリシノレイン酸ポリグリセリル-6", "マイクロクリスタリンワックス", "マカデミアナッツ脂肪酸フィトステリル", "マカデミア種子油", "マヨラナ葉エキス", "マルチトール", "マルトデキストリン", "マロニエエキス", "マンニトール", "ミツロウ", "ミネラルオイル", "ミリスチルアルコール", "ミリスチン酸", "ミリスチン酸ポリグリセリル-10", "ミリスチン酸ミリスチル", "メタクリロイルオキシエチルホスホリルコリン・メタクリル酸ブチル共重合体液", "メチルグルセス-10", "メチルパラベン", "メチルフェニルポリシロキサン", "メチルポリシロキサン", "メチレンビスベンゾトリアゾリルテトラメチルブチルフェノール", "メトキシケイヒ酸エチルヘキシル", "メドウフォーム油", "メドウフォーム種子油", "メマツヨイグサ抽出液", "メマツヨイグサ種子エキス", "メリアアザジラクタ葉エキス", "モノステアリン酸グリセリン", "モノステアリン酸ポリエチレングリコール", "モノミリスチン酸デカグリセリル", "ヤグルマギクエキス", "ヤグルマギク花エキス", "ヤシ油アルキルグルコシド", "ヤシ油脂肪酸アシルグリシンK", "ヤシ油脂肪酸アシルグルタミン酸Na", "ヤシ脂肪酸スクロース", "ユキノシタエキス", "ユビキノン", "ユーカリエキス", "ユーカリ葉エキス", "ヨクイニンエキス", "ラウリルPEG-9ポリジメチルシロキシエチルジメチコン", "ラウリルグルコシド", "ラウリルジメチルアミノ酢酸ベタイン", "ラウリルヒドロキシスルホベタイン液", "ラウリルベタイン", "ラウリン酸", "ラウリン酸PEG", "ラウリン酸POE(20)ソルビタン", "ラウレス-4", "ラウレス-7", "ラウレス硫酸Na", "ラウロイルアスパラギン酸Na液", "ラウロイルグルタミン酸ジ(オクチルドデシル/フィトステリル/ベヘニル)", "ラウロイルグルタミン酸ジ(コレステリル/ベヘニル/オクチルドデシル)", "ラウロイルグルタミン酸ジ(コレステリル・オクチルドデシル)", "ラウロイルグルタミン酸ジ(フィトステリル/オクチルドデシル)", "ラウロイルグルタミン酸ジ(フィトステリル/オケチルドデシル)", "ラウロイルグルタミン酸ジ(フィトステリル・オクチルドデシル)", "ラノリン", "ラフィノース", "リシン", "リボフラビン", "リンゴ酸", "リンゴ酸Na", "リンゴ酸ジイソステアリル", "リン酸1Na", "リン酸2Na", "リン酸Na", "リン酸アスコルビルMg", "リン酸セチル", "レシチン", "レモンエキス", "レモン果実エキス", "ローズヒップ油", "ローズマリーエキス", "ローマカミツレエキス", "ローマカミツレ花エキス", "ローヤルゼリーエキス", "ワセリン", "乳酸", "乳酸Na", "乳酸Na液", "乳酸桿菌/コメ発酵物", "乳酸球菌/ヒアルロン酸発酵液", "二酸化炭素", "分岐脂肪酸(C12-31)コレステリル", "加水分解エラスチン", "加水分解コラーゲン", "加水分解シルク", "加水分解シロガラシ種子エキス", "加水分解シロバナルーピンタンパク", "加水分解ダイズタンパク", "加水分解デンプン", "加水分解ヒアルロン酸", "加水分解ヒアルロン酸Na", "加水分解ヒアルロン酸アルキル(C12-13)グリセリル", "加水分解卵殻膜", "加水分解水添デンプン", "合成フルオロフロゴパイト", "含水シリカ", "塩化K", "塩化Na", "大豆たん白加水分解物(2)", "大豆たん白水解物-2", "天然ビタミンE", "安息香酸Na", "安息香酸塩", "月見草油", "架橋型ジメチコン", "架橋型ポリエーテル変性シリコーン混合物", "水", "水添パーム油", "水添ホスファチジルコリン", "水添ポリ(C6-12オレフィン)", "水添ポリイソブテン", "水添レシチン", "水添大豆リン脂質", "水溶性コラーゲン", "水溶性コラーゲン液", "水溶性ショウキョウエキス(K)", "水溶性プロテオグリカン", "水素添加大豆リン脂質", "水解シルク液", "水酸化AI", "水酸化Al", "水酸化K", "水酸化Na", "水酸化カリウム液(A)", "水酸化ナトリウム液", "水酸化大豆リン脂質", "流動イソパラフィン", "流動パラフィン", "濃グリセリン", "炭酸Na", "無水エタノール", "無水キシリトール", "無水クエン酸", "無水ケイ酸", "異性化糖", "疎水化ヒドロキシプロピルメチルセルロース", "白金", "硫酸Ba", "硫酸Mg", "硬化油", "窒素", "粘度調整剤", "精製水", "糖脂質", "自己乳化型モノステアリン酸グリセリル", "親油型ステアリン酸グリセリル", "親油型モノステアリン酸グリセリル", "軽質イソパラフィン", "軽質流動イソパラフィン", "軽質流動パラフィン", "酢酸DL-α-トコフェロール", "酢酸トコフェロール", "酵母エキス", "酵母エキス(4)", "酸化Zn", "酸化スズ", "酸化チタン", "酸化亜鉛", "酸化鉄", "長鎖二塩基酸ビス3-メトキシプロピルアミド", "長鎖分岐脂肪酸コレステリル", "飽和脂肪酸グリセリル", "香料"]
+const notes21=new WeakMap()
+const norm21=x=>x.normalize('NFKC').replace(/[−‒‐–]/g,'-').toLowerCase().replace(/[\s*★☆※]/g,'')
+const lookup21=new Map(labelNames21.map(n=>[norm21(n),n]))
+for(let [id,aliases] of dict.entries())if(aliases)for(let a of aliases.split('|'))lookup21.set(norm21(a),id)
+for(let [key,id] of Object.entries({'ヒアルロン酸Na-2':3,'ヒアルロン酸ナトリウム(2)':3,'1,3-プロパンジオール':12,'D-パントテニルアルコール':10,'ジプロピレングリコール':13,'L-アスコルビン酸':19,'ポリジメチルシロキサン':5,'ホホバ油':15,'シアバター':16,'water':'水','aqua':'水','ethanol':'エタノール','phenoxyethanol':'フェノキシエタノール','citricacid':'クエン酸','fragrance':'香料'}))lookup21.set(norm21(key),id)
+const routineDict24=typeof RoutineLab!=='undefined'?RoutineLab.dictionary(names,lookup21,norm21):null
+function match21(t){
+ if(routineDict24)return routineDict24.parse(t)
+ let words=[],ids=new Set(),memo=new Set(),unknown=[]
+ function add(x){
+  if(!x)return
+  let k=norm21(x),hit=lookup21.get(k)
+  if(hit===undefined&&x.includes('・')){x.split('・').forEach(add);return}
+  if(words.includes(k))return
+  words.push(k)
+  if(typeof hit==='number')ids.add(hit)
+  else if(hit)memo.add(hit)
+  else unknown.push(x)
+ }
+ let parts=t.slice(0,12000).normalize('NFKC').replace(/(?:^|[【\n、])\s*(?:その他の成分|有効成分|全成分|配合成分|成分|ingredients)\s*[:】]?/gi,'、').replace(/(\d),(?=\d)|N,(?=N-)/gi,m=>m[0]+'，').split(/[、,;。【】]/)
+ for(let x of parts){if(lookup21.has(norm21(x)))add(x);else x.split(/[\r\n]+/).map(y=>y.trim()).forEach(add)}
+ return {ids:[...ids],memo:[...memo],unknown,total:words.length}
+}
+function extract(t){
+let {ids,memo,unknown,total}=match21(t)
+let dest=(jj?'B':'A')+' ／ '+labels[slot]
+let btn=el('use20'),list=a=>a.map(i=>names[i]).join('・')
+let active=ids.filter(counted22),record=ids.filter(i=>!counted22(i))
+btn.hidden=!ids.length&&!memo.length
+el('msg').textContent=dest+'　未反映\n照合できた表記 '+(total-unknown.length)+' / '+total+'件（重複を除く）\n肌の計算　'+(list(active)||'該当なし')+
+(record.length?'\nモデル内で記録　'+list(record):'')+
+(memo.length?'\n成分メモのみ　'+memo.join('・'):'')+
+(unknown.length?'\n未照合　'+unknown.join('、'):'')+
+'\n成分表と見比べてください。濃度・読取漏れは判定できません。'+
+(memo.length?'メモは今回の比較だけに残り、棚やアルバムには保存されません。':'')
+btn.textContent=ids.length?labels[slot]+'を入れ替える（モデル内 '+ids.length+'種）':'今の成分を保ち、メモだけ更新'
+btn.onclick=()=>{
+if(ids.length)draft[slot]=ids.slice()
+notes21.set(draft[slot],memo)
+renderMix();btn.hidden=true
+el('msg').textContent=dest+' に仮セット\n'+(ids.length?list(ids):'選択中の成分は変更なし')+(memo.length?'\n成分メモ　'+memo.join('・'):'')+'\n下の「確認して反映」で確定します。'
+el('note').textContent=dest+' に仮セットしました。'}
+}
+el('skip20').onclick=()=>{stop();renderMix()}
+el('clip').oninput=()=>{el('use20').hidden=true;el('msg').textContent='編集中。「この文字で成分を照合」を押してください。'}
+el('parse').onclick=()=>extract(el('clip').value)
+el('cam20').onchange=el('photo').onchange=async e=>{
+let file=e.target.files[0];if(!file)return;stop();let ticket=seq
+let status=el('msg'),img=el('snap20')
+el('parse').disabled=el('apply').disabled=el('clip').readOnly=true
+status.textContent='写真を開いています…'
+function fail(){if(ticket===seq){end20();status.textContent='読み取りに失敗しました。選んだ成分は変わっていません。成分欄を大きく撮り直すか、文字を貼り付けてください。'}}
+let url=URL.createObjectURL(file)
+try{
+img.src=url;await img.decode();if(ticket!==seq)return
+img.hidden=false;status.textContent='写真を受け取りました。端末内で文字を読み取り中…'
+let c=document.createElement('canvas'),z=Math.min(2,2100/Math.max(img.naturalWidth,img.naturalHeight));c.width=img.naturalWidth*z;c.height=img.naturalHeight*z;let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)
+let data=ctx.getImageData(0,0,c.width,c.height).data
+worker=new Worker('ocr.js');worker.onerror=fail
+worker.onmessage=e=>{if(ticket!==seq)return;if(!e.data?.trim())return fail();end20();el('clip').value=e.data.trim();extract(el('clip').value)}
+worker.postMessage([data,c.width,c.height],[data.buffer]);setTimeout(fail,45000)
+}catch{fail()}finally{URL.revokeObjectURL(url)}}
+
+const dk='skinlab.journal.09'
+let logs=[],pick9=1,at9=30,macro9=false,current9
+const valid9=x=>x&&(!x.tz||(Array.isArray(x.tz)&&x.tz.length===3&&x.tz.every(v=>Number.isInteger(v)&&v>=0&&v<=100)))&&(!x.profile||valid15(x.profile))&&[0,1].includes(x.j)&&[0,1,2].includes(x.k)&&[0,1,2,3].includes(x.e)&&Number.isInteger(x.day)&&x.day>=0&&x.day<=90&&[x.a,x.b].every(v=>Array.isArray(v)&&v.length===3&&v.every(q=>Number.isInteger(q)&&q>=0&&q<=100))&&Array.isArray(x.plan)&&x.plan.length<=2&&x.plan.every(z=>[1,2,3].includes(z.every)&&Array.isArray(z.items)&&z.items.length===4&&z.items.every(v=>Array.isArray(v)&&v.length<=names.length&&v.every(n=>Number.isInteger(n)&&n>=0&&n<names.length)))
+try{let v=JSON.parse(localStorage.getItem(dk));if(v&&Array.isArray(v.logs)&&v.logs.length<=24&&v.logs.every(valid9)&&Array.isArray(v.wins)){logs=v.logs;v.wins.filter(i=>[0,1,2].includes(i)).forEach(i=>wins.add(i));el('retain').checked=true}}catch{}
+function persist9(clear=false){
+let enabled=el('retain').checked
+try{if(enabled)localStorage.setItem(dk,JSON.stringify({logs,wins:[...wins]}));else if(clear)localStorage.removeItem(dk)}
+catch{el('retain').checked=false;el('privacy').textContent='保存や削除を確認できません。ブラウザ設定をご確認ください。';return}
+el('privacy').textContent=enabled?'肌の初期値も保存。同じブラウザ・保存場所のみ。オフで保存分を削除します。写真は残しません。':'肌の初期値を含みます。今のページだけで有効。再読み込みで消えます。コスメ棚とは別の設定です。'}
+el('retain').onchange=()=>persist9(true)
+function cut9(){let p=+el('ratio').value;el('before9').style.clipPath='inset(0 '+(100-p)+'% 0 0)';el('divider').style.left=p+'%'}
+el('ratio').oninput=cut9
+function slide9(e){let r=el('split').getBoundingClientRect();el('ratio').value=(e.clientX-r.left)*100/r.width;cut9()}
+el('split').onpointerdown=e=>{el('split').setPointerCapture(e.pointerId);slide9(e)}
+el('split').onpointermove=e=>{if(el('split').hasPointerCapture(e.pointerId))slide9(e)}
+function list9(i=0){
+let sel=el('records');sel.replaceChildren(new Option('現在の比較　／　記録 '+logs.length+' 件','0'))
+logs.forEach((x,k)=>sel.add(new Option('記録 '+(logs.length-k)+'　'+el('type').options[x.k].text+' ・ '+(x.j?'B':'A')+' ・ '+x.day+'日後',k+1)))
+sel.selectedIndex=i;view9()}
+function baseline26(profile,event,day){
+ const emptyPlan=[[0,0,0],[0,0,0]]
+ return [false,true].map(zone=>course26(0,zone,false,profile,event,emptyPlan,[1,1],false,false)[day])
+}
+function delta26(x,fore){
+ const pair=x.without26,base=Array.isArray(pair)&&pair[fore?1:0],result=fore?x.tz:x.b
+ if(!Array.isArray(base)||base.length!==3||!base.every(v=>Number.isInteger(v)&&v>=0&&v<=100)||!result)return null
+ return result.map((value,i)=>value-base[i])
+}
+function view9(){
+let idx=el('records').selectedIndex
+el('controls').style.display=idx?'none':'flex'
+el('store9').hidden=!!idx;el('remove9').hidden=!idx
+el('feedback').textContent=''
+let path=journey(pick9),plan=j=>({every:period[j],items:boxes[j].map(v=>v.slice())})
+current9=idx?logs[idx-1]:{course:studyView23?23:0,zone:macro9?region14:-1,tz:journey(pick9,true)[at9],profile:active15().slice(),j:pick9,k:el('type').selectedIndex,e:el('event').selectedIndex,day:at9,a:path[0],b:path[at9],plan:branching&&pick9?[plan(0),plan(1)]:[plan(pick9)]}
+// Save the same-day reference with new comparisons. Never reconstruct
+// a missing reference from an older model or replace a recorded profile.
+if(!idx&&!branching)current9.without26=baseline26(current9.profile,current9.e,current9.day)
+let x=current9
+el('end9').textContent='DAY '+String(x.day).padStart(2,'0')
+const isNew=x.course===23&&studyView23
+const zoneId=idx&&Number.isInteger(x.zone)&&regions14[x.zone]?x.zone:region14
+const area=macro9?zoneId:-1,profile=x.profile||preset15(x.k).slice(0,7)
+const options={legacy:!isNew}
+paint(el('before9'),x.a,0,area,profile,undefined,options)
+paint(el('after9'),x.b,x.day,area,profile,x.tz||x.b,options)
+el('macro').textContent=macro9?'顔全体':['左頬','右頬','額','鼻','あご'][zoneId]+'を拡大'
+el('diarySpots23').textContent=isNew&&profile[5]?
+  (area<0?'顔全体':SkinSpots.regions[area])+'　'+studyView23.spotLabel(x.day,profile[5],area,true):''
+let tView=macro9&&[2,3].includes(zoneId)&&x.tz&&profile.length===10;el('stats').innerHTML=(tView?x.profile.slice(7):x.a).map((v,i)=>'<div>'+['うるおい','テカリ','赤み'][i]+'<b>'+v+' → '+(tView?x.tz:x.b)[i]+'</b></div>').join('')
+el('albumLabel26').textContent=(tView?'額・鼻':'頬・あご')+'　／　'+(x.day?'初日 → '+x.day+'日目':'初日の設定')
+const dif=delta26(x,tView)
+el('control26').hidden=!dif||x.day===0
+el('controlHeading26').textContent=x.day+'日目の「成分を加えない場合」との差'
+el('diff26').replaceChildren()
+dif?.forEach((v,i)=>{
+ const tag=document.createElement('span')
+ tag.textContent=['うるおい','テカリ','赤み'][i]+' '+(v>0?'＋'+v:v<0?'−'+(-v):'±0')
+ el('diff26').append(tag)
+})
+el('recipe9').textContent=(tView?'額・鼻':'頬・あご')+' ／ '+el('type').options[x.k].text+' ・ '+el('event').options[x.e].text+' ／ '+x.plan.map((v,i)=>(i?'10日目からB':x.plan.length===2?'初日からA':x.j?'B':'A')+'（'+['毎日','隔日','3日ごと'][v.every-1]+'）'+(v.items.map((a,k)=>a.length?labels[k]+'［'+a.map(n=>names[n]).join('・')+'］':'').filter(Boolean).join('、')||'未選択')).join(' → ')
+;['da','db','d30','dnow'].forEach((k,i)=>el(k).className=[pick9===0,pick9===1,at9===30,at9===+el('time').value&&at9!==30][i]?'on':'')
+el('dnow').textContent=el('time').value+'日目';cut9()}
+el('openDiary').onclick=()=>{pause();macro9=zoomed;at9=+el('time').value;pick9=page13===0&&mode17===1?0:1;el('ratio').value=50;list9();el('diary').showModal();el('diary').scrollTop=0}
+el('dc').onclick=()=>el('diary').close()
+el('records').onchange=()=>{
+ const saved=logs[el('records').selectedIndex-1]
+ macro9=saved?Number.isInteger(saved.zone)&&!!regions14[saved.zone]:zoomed
+ view9()
+}
+el('macro').onclick=()=>{macro9=!macro9;view9()}
+el('da').onclick=()=>{pick9=0;view9()}
+el('db').onclick=()=>{pick9=1;view9()}
+el('d30').onclick=()=>{at9=30;view9()}
+el('dnow').onclick=()=>{at9=+el('time').value;view9()}
+el('store9').onclick=()=>{
+if(logs.length>=24){el('feedback').textContent='24件まで保存できます。不要な記録を削除してください。';return}
+let old=logs.findIndex(x=>JSON.stringify(x)===JSON.stringify(current9))
+if(old>=0){list9(old+1);el('feedback').textContent='同じ記録を開きました。';return}
+logs.unshift(current9);persist9();list9(1);el('feedback').textContent='アルバムに追加しました。'}
+el('remove9').onclick=()=>{let i=el('records').selectedIndex;if(i&&confirm('この記録を削除しますか？')){logs.splice(i-1,1);persist9();list9()}}
+persist9()
+
+let selected10=0,target10=1,returnHome=false
+const home10=document.querySelector('main')
+function show10(id){pause();for(let k of ['cover','choose'])el(k).hidden=k!==id
+home10.hidden=el('bar').hidden=id!=='home';scrollTo(0,0)}
+// Leave the former first slot empty. Albums from older versions keep their original arrays.
+const terms15=[null,'うるおい','テカリ','赤み','毛穴の目立ち','吹き出物','目元の小ジワ','うるおい','テカリ','赤み']
+function preset15(k){return [null,[24,57,39][k],[20,80,48][k],37,[28,65,48][k],[30,55,45][k],15,[32,57,58][k],[35,89,82][k],[29,32,22][k]]}
+let personal15=preset15(0),kind15=0,editing15=personal15.slice(),lens15=-1,editingZone26=0
+function active15(){return personal15}
+function valid15(x){return Array.isArray(x)&&[7,10].includes(x.length)&&x.every((n,i)=>i===0?n===null||Number.isInteger(n)&&n>=18&&n<=80:Number.isInteger(n)&&n>=0&&n<=100)}
+
+function editZone16(z){
+editingZone26=z
+Array.from(el('zones16').children).forEach((b,i)=>{b.className=i===z?'on':'';b.setAttribute('aria-pressed',i===z)})
+Array.from(el('tune15').children).forEach(l=>l.hidden=Number(l.dataset.zone)!==z)
+lens15=-1;preview15()}
+Array.from(el('zones16').children).forEach((b,i)=>b.onclick=()=>editZone16(i))
+function preview15(){
+editing15.forEach((v,i)=>{if(!i)return;el('v15'+i).value=v;el('num15'+i).textContent=v})
+if(typeof SkinGuide26!=='undefined')SkinGuide26.update(editing15,editingZone26)
+paint(el('sample15'),editing15.slice(1,4),0,lens15,editing15)
+el('preview15').lastElementChild.textContent=lens15<0?'タップで拡大':'タップで全体へ'
+}
+el('sample15').onclick=e=>{let b=e.currentTarget.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;lens15=lens15>=0?-1:y<.32?2:y>.68?4:Math.abs(x-.5)<.07?3:x<.5?0:1;preview15()}
+terms15.forEach((v,i)=>{
+ if(!i)return
+ const row=document.createElement('label')
+ row.dataset.zone=i>6?1:0
+ row.innerHTML='<span>'+v+'</span><input id=v15'+i+' aria-label="'+v+'" type=range min=0 max=100><output for=v15'+i+' id=num15'+i+'></output>'
+ el(i>=4&&i<=6?'extra26':'tune15').append(row)
+ el('v15'+i).oninput=e=>{editing15[i]=+e.target.value;preview15()}
+})
+function profiles10(k){selected10=k;el('profiles').replaceChildren();['乾燥肌','脂性肌','混合肌'].forEach((name,i)=>{let b=document.createElement('button');b.className=i===k?'on':'';b.setAttribute('aria-pressed',i===k);b.textContent=name;b.onclick=()=>{if(selected10===i)return;editing15=preset15(i);lens15=-1;profiles10(i)};el('profiles').append(b)});preview15()}
+function choose10(back,draft=null){
+ returnHome=back;editing15=(draft?.profile||personal15).slice();lens15=-1
+ profiles10(draft?.kind??kind15);editZone16(draft?.zone??0);show10('choose')
+}
+el('profile15').onclick=()=>choose10(true)
+el('begin').onclick=()=>choose10(false)
+el('enter10').onclick=()=>{tab13(0);kind15=selected10;personal15=editing15.slice();branching=false;el('type').selectedIndex=kind15;el('time').value=0;zoomed=false;el('zoom').textContent='頬を拡大 4×';show10('home');draw()}
+el('sample15').tabIndex=0
+el('sample15').setAttribute('role','button')
+el('sample15').setAttribute('aria-label','肌のプレビューを拡大・縮小')
+el('sample15').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lens15=lens15>=0?-1:editingZone26?2:1;preview15()}}
+el('chooseBack').onclick=()=>show10(returnHome?'home':'cover')
+el('titleBack').onclick=()=>show10('cover')
+function index10(){
+let q=el('lookup').value.trim().normalize('NFKC').toLowerCase().replace(/\s/g,'')
+el('index10').replaceChildren()
+names.forEach((n,i)=>{if(i===20||!(dict[i]||n).includes(q))return
+let b=document.createElement('button');b.innerHTML=n+'<small>'+roles[i]+'</small>';b.className=el('entry').selectedIndex===i?'on':'';b.onclick=()=>{el('entry').selectedIndex=i;readCard();index10();el('gloss').scrollTop=0};el('index10').append(b)})
+if(!el('index10').children.length)el('index10').textContent='一致する成分なし'}
+function gloss10(){pause();el('readHere').append(el('book'));el('book').open=true;el('lookup').value='';index10();el('gloss').showModal();el('gloss').scrollTop=0}
+el('entry').addEventListener('change',index10);el('lookup').oninput=index10
+el('gloss').onclose=()=>{el('scan').before(el('book'));el('book').open=false}
+function targets10(k){target10=k;Array.from(el('targets').children).forEach((b,i)=>{b.className=i===k?'on':'';b.onclick=()=>targets10(i)})}
+function cabinet10(){pause();targets10(target10);el('placeShelf').append(el('stock'));el('stock').open=true;el('cab').showModal();stock();el('cab').scrollTop=0}
+function toLab10(){el('cab').close();el('tray').before(el('stock'));el('stock').open=false;openMix(target10)}
+el('cab').onclose=()=>{if(el('stock').parentElement===el('placeShelf')){el('tray').before(el('stock'));el('stock').open=false}}
+el('newJar').onclick=toLab10
+const links10=[['トップ','M3 10L12 3 21 10V21H15V14H9V21H3Z',()=>el('titleBack').click()],['肌設定','M12 2Q-4 21 12 22Q28 21 12 2Z',()=>choose10(true)],['成分','M8 3H16M10 3V10L4 20Q4 21 6 21H18Q20 21 20 20L14 10V3M8 14H16',()=>openMix(target10)],['コスメ棚','M2 21H22M4 18V7H10V18ZM5 4H9M14 18V11H21V18ZM14 8H21',cabinet10],['アルバム','M3 4H21V20H3ZM3 17L10 10L15 15L18 12L21 15M15 8H16',()=>el('openDiary').click()],['成分辞典','M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21',gloss10]]
+links10.forEach(([name,path,fn])=>{let b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+name;b.onclick=fn;el('bar').append(b)})
+
+
+let page13=0,pos13=50
+const trials13=el('reset').parentElement,choices13=el('type').parentElement
+el('mode13').append(choices13,el('branch'),trials13)
+const timeline13=document.createElement('div')
+timeline13.id='timeline13';el('guide12').before(timeline13)
+timeline13.append(el('day').parentElement,el('time'),el('weather'),el('steps'))
+function tab13(i){
+page13=i
+Array.from(el('tabs13').children).forEach((b,j)=>{b.className=i===j?'sel':'';b.setAttribute('aria-pressed',i===j)})
+el('mode13').hidden=i!==2;el('focus13').hidden=i!==0;el('pair').hidden=i===0
+}
+Array.from(el('tabs13').children).forEach((b,i)=>b.onclick=()=>{pause();tab13(i)})
+function slide13(v){el('spotPin23').hidden=true;pos13=Math.max(0,Math.min(100,Math.round(v)));el('a13').style.clipPath='inset(0 '+(100-pos13)+'% 0 0)';el('rail13').style.left=pos13+'%';el('rail13').setAttribute('aria-valuenow',pos13)}
+function move13(e){let b=el('hero13').getBoundingClientRect();slide13(100*(e.clientX-b.left)/b.width)}
+el('hero13').onpointerdown=e=>{el('hero13').setPointerCapture(e.pointerId);move13(e)}
+el('hero13').onpointermove=e=>{if(el('hero13').hasPointerCapture(e.pointerId))move13(e)}
+el('rail13').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();slide13(pos13+(e.key==='ArrowLeft'?-5:5))}}
+el('left13').onclick=()=>openMix(0);el('right13').onclick=()=>openMix(1)
+let mode17=0
+for(const day of [0,7,14,30,60,90]){let b=document.createElement("button");b.textContent=day?day+"日":"初日";b.style.cssText="flex:1;padding:8px 0;font-size:12px";b.onclick=()=>{pause();seek(day)};el("quick17").append(b)}
+const start17=document.createElement('canvas')
+start17.width=start17.height=600
+Array.from(el('compare17').children).forEach((btn,i)=>btn.onclick=()=>{
+  pause();mode17=i;slide13(50);draw()
+})
+function compare13(states,t,baseCheek,baseT,useT){
+Array.from(el("quick17").children).forEach((b,i)=>{let on=t===[0,7,14,30,60,90][i];b.setAttribute("aria-pressed",on);b.style.background=on?"#244e47":"white";b.style.color=on?"white":"#244e47"})
+Array.from(el('compare17').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',i===mode17))
+let labels=mode17?['DAY 0',(mode17===1?'A':'B')+' · DAY '+t]:['A','B']
+el('hero13').querySelectorAll('b').forEach((b,i)=>b.textContent=labels[i])
+el('rail13').setAttribute('aria-label',labels.join(' と ')+' の境界')
+if(mode17){
+  paint(start17,baseCheek,0,undefined,active15(),baseT)
+  states=[useT?baseT:baseCheek,states[mode17-1]]
+}
+document.querySelectorAll('#pair canvas').forEach((c,i)=>{
+let src=mode17?(i?document.querySelectorAll('#pair canvas')[mode17-1]:start17):c
+el(i?'b13':'a13').getContext('2d').drawImage(src,0,0)
+let list=Array.from(new Set(boxes[i].flat()))
+let sub=list.length?names[list[0]]+(list.length>1?' ＋'+(list.length-1)+'種':''):'成分を選択'
+el(i?'right13':'left13').innerHTML=(i?'B':'A')+' の成分を選ぶ<small>'+sub+'</small>'})
+el('pulse13').innerHTML=['うるおい','テカリ','赤み'].map((n,i)=>{
+ let a=states[0][i],b=states[1][i],d=b-a
+ return '<div>'+n+'<span>'+a+' <i>'+(mode17?'→':'/')+'</i> <em>'+b+'</em></span><strong>'+(d?(mode17?'開始時比 ':'B − A　')+(d>0?'+':'')+d:'差なし')+'</strong></div>'
+}).join('')
+el('lead13').textContent='DAY '+t+' ・ '+(useT?'額・鼻':'頬・あご')+'の数値 ｜ '+(!t?'まずは30日を選んでみよう':mode17?'なぞって初日と比較':'左右になぞって A・B を比較')
+
+}
+const studyView23=typeof setupSpotStudy==='function'?setupSpotStudy():null
+tab13(0);slide13(50)
+
+function notice10(msg){el('trouble').textContent=msg;el('trouble').hidden=!msg}
+function boot10(){el('begin').disabled=false;notice10('');try{draw()}catch(err){notice10('描画を完了できませんでした。ブラウザを更新してもう一度お試しください。');console.error(err)}}
+portrait.onload=()=>{el("model").src=portrait.src;
+let cover18=document.createElement("canvas");cover18.width=cover18.height=600
+paint(cover18,personal15.slice(1,4),0,-1,personal15)
+el("hero").src=cover18.toDataURL("image/jpeg",.97);boot10()
+if(!el('choose').hidden)preview15()
+if(el('diary').open)view9()
+studyView23?.refreshPortrait()
+if(typeof SkinGuide26!=='undefined')SkinGuide26.refresh()}
+portrait.onerror=()=>{el('hero').hidden=el('model').hidden=true;notice10('顔画像を読み込めません。簡易表示で進めます。');draw()}
+boot10()
+try{
+ if(routineDict24&&typeof startStudio24==='function')startStudio24()
+ if(typeof SkinGuide26!=='undefined')SkinGuide26.install()
+}catch(error){
+ console.error('コスメ比較を開けませんでした。',error)
+ notice10('コスメ比較の準備中です。成分シミュレーターは引き続き使えます。')
+}
+portrait.src='face.webp'
+// Open the observation demo directly without changing the ordinary launch flow.
+if(location.hash==='#spots'&&studyView23){
+  el('enter10').click()
+  el('follow23').click()
+}
+// Offline copy of the app itself. It never sees notes, photos or label text.
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
+</script><details><summary>OCR ライセンス</summary>Tesseract.js-core 5.1.1 / Tesseract OCR / tessdata_fast Japanese · Apache 2.0 · 組み込み用に連結・辞書を符号化<pre style="white-space:pre-wrap">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></details></html>

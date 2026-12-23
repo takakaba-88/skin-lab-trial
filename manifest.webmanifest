@@ -1,0 +1,17 @@
+{
+  "name": "SKIN LAB",
+  "short_name": "SKIN LAB",
+  "description": "肌悩みからスキンケアの手がかりを探し、手持ちと購入候補の成分名・費用を比べる",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf9f5",
+  "theme_color": "#faf9f5",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
