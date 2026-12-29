@@ -173,11 +173,11 @@ const SkinGuide26=(()=>{
       const right=ing.name
       el('trend26').innerHTML=`<div class="legend26"><b>${key?'テカリ':'うるおい'}</b><span>${left}</span><span>${right}</span></div>
         <svg aria-hidden="true" viewBox="0 0 290 74" fill="none">
-          <path d="M5 7H284M5 37.5H284M5 68H284" stroke="#d8e1d9"/>
-          <polyline points="${points(0)}" stroke="#8d715b" stroke-dasharray="5 4" stroke-width="1.8"/>
-          <polyline points="${points(1)}" stroke="#1c6150" stroke-width="2.5"/>
-          <path d="M${x(day)} 6V68" stroke="#59796c" stroke-width="1"/>
-          <circle cx="${x(day)}" cy="${y(values[1][day][key])}" r="4" fill="#145140" stroke="white" stroke-width="1.5"/>
+          <path d="M5 7H284M5 37.5H284M5 68H284" stroke="#e1dff0"/>
+          <polyline points="${points(0)}" stroke="#8a86ad" stroke-dasharray="5 4" stroke-width="1.8"/>
+          <polyline points="${points(1)}" stroke="#d0245e" stroke-width="2.5"/>
+          <path d="M${x(day)} 6V68" stroke="#8a86ad" stroke-width="1"/>
+          <circle cx="${x(day)}" cy="${y(values[1][day][key])}" r="4" fill="#d0245e" stroke="white" stroke-width="1.5"/>
         </svg><div class="axis26"><span>初日</span><span>30日</span><span>60日</span><span>90日</span></div>`
     }
     function show(profile,area,from,options={}){

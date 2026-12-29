@@ -2,14 +2,19 @@
 // Only a confirmed comparison can temporarily replace the simulator's ingredients.
 // Address of the feedback form. tools/trial-build.cjs fills it in for the trial;
 // while it is empty no feedback link appears.
-const FEEDBACK='https://docs.google.com/forms/d/e/1FAIpQLSccLPKuZqym0SMWQ5rBjvBOsCzQ-99FfQYdrhBzpXB0K-WX7A/viewform'
+const FEEDBACK=''
 function startStudio24() {
   const dict=routineDict24, book=LabNotebook, lib=book.make(dict)
   const {bottle,mark,swatches}=LabGlass
   const storeKey=book.key
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+  // 週1回, 約3か月 and 7〜10日 stay on one line, as do two words that phrase breaking cuts
+  // in half. Attributes and the text being typed are left as they are.
+  // The four kinds drawn on the face, and the two that are only registered.
+  const kindName=k=>[...labels,'洗顔料','日焼け止め'][k]
+  const joined=html=>html.replace(/([週約〜](?=\d)|\dか(?=[月所])|手が(?=かり)|ぬる(?=ま湯)|は(?=っきり|ね返)|分の(?=\d)|\+(?=\+)|UV-(?=[AB])|塗る(?=もの)|[ぁ-ん](?=[ぁ-ん]。<))(?![^<]*(?:>|<\/textarea))/g,'$1\u2060')
   // Nothing about the visitor's answers goes into this link.
-  const voice=lead=>FEEDBACK?`<div class="voice30"><p>${lead}</p><a class="minor" href="${esc(FEEDBACK)}" target="_blank" rel="noopener noreferrer">感想を送る（1〜2分・匿名）</a></div>`:''
+  const voice=lead=>FEEDBACK&&!counter?`<div class="voice30"><p>${lead}</p><a class="minor" href="${esc(FEEDBACK)}" target="_blank" rel="noopener noreferrer">感想を送る（1〜2分・匿名）</a></div>`:''
   const cash=x=>x===null?'未入力':Math.round(x).toLocaleString('ja-JP')+'円'
   const shortCost=x=>x===null?'費用未入力':cash(x)+' / 30日'
   const costChange=x=>x===null?'差額は未計算':Math.abs(x)<1e-8?'同額':Math.abs(x)<.5?'ほぼ同額':cash(Math.abs(x))+(x<0?'安い':'高い')
@@ -29,7 +34,8 @@ function startStudio24() {
       star:'M12 3l2.9 6 6.6.8-4.8 4.6 1.1 6.6L12 18l-5.8 3 1.1-6.6-4.8-4.6 6.6-.8Z',
       download:'M12 3v12M7 10l5 5 5-5M4 16v5h16v-5',
       gear:'M3 6h7M15 6h6M3 17h13M20 17h1M10 3h5v6h-5ZM16 14h4v6h-4Z',
-      rotate:'M19 11a8 8 0 1 1-9-7l5 1M11 1l4 4-4 4'
+      rotate:'M19 11a8 8 0 1 1-9-7l5 1M11 1l4 4-4 4',
+      print:'M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7Z'
     }
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`
   }
@@ -37,6 +43,8 @@ function startStudio24() {
   const tag=(key,text,css='')=>btn('info',esc(text),'chip '+css,key)
   const allTags=(keys,css='')=>keys.map(k=>tag(k,k,css+(state.stars.includes(k)?' pinned':''))).join('')
   let state=book.fresh(),persisted=false,storageWarning=''
+  // Set while the device is a shared tablet at a clinic or a salon.
+  let counter=null,draft={mode:'sheet',no:''}
   try{
     const raw=localStorage.getItem(storeKey)
     if(raw!==null){
@@ -137,7 +145,7 @@ function startStudio24() {
     timer24=setTimeout(()=>t.hidden=true,3200)
   }
   function persist(){
-    if(!persisted)return
+    if(!persisted||counter)return
     try{
       if(!lib.validState(state))throw Error()
       localStorage.setItem(storeKey,JSON.stringify(state))
@@ -148,11 +156,12 @@ function startStudio24() {
     }
   }
   function storagePanel(){
+    if(counter)return ''
     return `<div class="saveBox">
       <label><input id="s24remember" type="checkbox" ${persisted?'checked':''}>この端末に記録を残す</label>
       <p class="meta">${storageWarning|| (persisted?'同じブラウザで次回も使えます。端末のデータを消すと失われます。':'今はこのページでのみ有効です。更新や終了で消えます。')}</p>
       <details><summary>保存するもの</summary>
-        <p>愛称、容器、照合した成分、未照合数、価格、日数、比較の記録とメモ、注目成分、肌の相談の回答、肌の記録、使ってみた評価を保存します。写真と読み取り原文は残しません。シミュレーターの棚・アルバムとは別の設定です。</p>
+        <p>愛称、容器、照合した成分、未照合数、価格、日数、比較の記録とメモ、注目成分、肌の相談の回答（いまの症状、妊娠・授乳、通院、年代、施術や診察の前に伝えることを含みます）、答え合わせの結果、肌の記録、使ってみた評価を保存します。写真と読み取り原文は残しません。シミュレーターの棚・アルバムとは別の設定です。</p>
       </details>
       <details><summary>控えの保存と復元（機種変更など）</summary>
         <p>比較ノートをファイルに書き出しておくと、別の端末や、データを消したあとでも元に戻せます。コスメの愛称やメモも含まれるので、保管場所にご注意ください。</p>
@@ -165,7 +174,7 @@ function startStudio24() {
   const countText=s=>'コスメ '+s.items.length+'本、記録 '+s.notes.length+'件'
   async function backup(){
     const now=new Date(),two=n=>String(n).padStart(2,'0')
-    const name='skin-lab-'+now.getFullYear()+two(now.getMonth()+1)+two(now.getDate())+'.json'
+    const name='skincare-backup-'+now.getFullYear()+two(now.getMonth()+1)+two(now.getDate())+'.json'
     const file=new File([lib.pack(state,now.getTime())],name,{type:'application/json'})
     // Phones offer their own save sheet. Everything else gets a normal download.
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
@@ -198,7 +207,7 @@ function startStudio24() {
   }
   // Another tab saved the notebook. Adopt it instead of overwriting it later.
   function followOtherTab(e){
-    if(e.key!==storeKey&&e.key!==null)return
+    if(counter||e.key!==storeKey&&e.key!==null)return
     if(!persisted&&e.newValue!==null)return
     if(e.newValue===null){
       persisted=false
@@ -221,7 +230,7 @@ function startStudio24() {
     toast(storageWarning||'別の画面での変更を反映しました。')
   }
   function openSheet(title,content){
-    sheet.innerHTML=`<div class="sheetHead"><h2 tabindex="-1" id="s24sheetTitle">${esc(title)}</h2>${btn('dismiss',icon('close'),'plain square','','aria-label="閉じる"')}</div><div class="sheetContents">${content}</div>`
+    sheet.innerHTML=joined(`<div class="sheetHead"><h2 tabindex="-1" id="s24sheetTitle">${esc(title)}</h2>${btn('dismiss',icon('close'),'plain square','','aria-label="閉じる"')}</div><div class="sheetContents">${content}</div>`)
     if(!sheet.open)sheet.showModal()
     sheet.scrollTop=0
     el('s24sheetTitle').focus({preventScroll:true})
@@ -232,50 +241,60 @@ function startStudio24() {
     sheet.querySelector('[data-do="confirm"]').onclick=()=>{dismiss();action()}
   }
   const readingList=()=>`<p class="meta">気になる成分を開くと、どんな人に何を試したか、どこまでわかったかを読めます。比較表からも成分名を押して確認できます。</p>
-       <h3>相談と提案に使った論文　${Object.keys(SkinProof.papers).length}件</h3><p class="meta">2026年12月23日に、PubMedで要旨を確認しました。</p><details class="fold28"><summary>論文を一覧で見る</summary>${SkinProof.all()}</details><h3>成分ごとの読み方</h3>
+       <h3>相談と提案に使った論文　${Object.keys(SkinProof.papers).length}件</h3><p class="meta">2026年12月23日から26日に、PubMedで要旨を確認しました。撤回された論文は入れていません。</p><p class="meta">${SkinProof.legend}</p><p class="meta">米国皮膚科学会・英国NHS・米国FDAなど、海外のページは英語です。</p><details class="fold28"><summary>論文を一覧で見る</summary>${SkinProof.all()}</details><h3>成分ごとの読み方</h3>
        <div class="reading25">${[...papers25].map(([k,[,topic]])=>`<details name="research25"><summary><b>${k}</b><span>${topic}</span></summary>${evidencePanel(k,dict.idByName.get(k),true)}</details>`).join('')}</div>`
   function initLanding(){
     const cover=el('cover'), hero=el('hero'),begin=el('begin'),trouble=el('trouble')
     cover.classList.add('landing')
-    cover.innerHTML=`<div class="launch24">
-      <div class="logo24">${mark(32)}<span>SKIN LAB</span><small>BASI Q WORKS</small><button id="help24">使い方</button></div>
-      <div class="still" aria-hidden="true"><img src="collection.webp" width="1402" height="1122" alt="" fetchpriority="high"></div>
-      <div class="invite24"><h1><em>肌の悩み</em>から、<br>スキンケアを選ぶ。</h1>
-        <p>絵を選びながら、じっくり聞きます。<br>使うもの、朝晩の手順、見直す習慣まで。</p>
-        <button class="launchPrimary" id="needs26"><i></i> <span aria-hidden="true">→</span></button>
-        <div class="compareRoute26"><button id="shop29">${icon('camera',21)}<span>買う前チェック（成分表を撮る）</span></button></div>
-        <div class="compareRoute26"><button id="diary28">${icon('note',21)}<span>肌の記録</span></button><button id="learn28">${icon('compare',21)}<span>合わない成分</span></button></div>
-        <small class="privacy24">アカウント不要　・　答えも写真も外部に送りません</small>
-        <details class="tools28"><summary>ほかの道具（比較・シミュレーター・論文）</summary>
-          <div class="compareRoute26"><button id="my24">${icon('camera',21)}<span></span></button><button id="example24">見本で試す</button></div>
-          <div class="more25"><span>根拠を読みたい方へ</span><button id="read24">${icon('note',16)}論文の一覧</button></div>
+    cover.innerHTML=`<div class="stage31" data-tone="dry">
+      <div class="logo24">${mark(34)}<span>SKIN LAB</span><button id="help24">使い方</button></div>
+      <div class="hero31"><div class="who31"><button type="button" id="poke31" aria-label="ほかの悩みを見る"><div data-drop="dry" data-smile="1"></div></button><p class="worry31" id="worry31"></p></div>
+      <div class="invite24"><h1>その肌の「なぜ<em>」</em>、<br>いっしょに解こう。</h1>
+        <p>絵を選びながら、肌タイプから確かめます。1つ直して、別の悩みを増やさないために。</p>
+        <button class="launchPrimary" id="needs26"><i></i><span aria-hidden="true">→</span></button>
+        <small class="privacy24">約8分・登録なし。答えも写真も外に送りません</small></div></div></div>
+      <div class="below31"><div class="tiles31">
+        <button id="shop29"><b>買う前チェック</b><small>成分表を撮ると、あなたの答えと照らし合わせます</small><img src="t-cream.webp" width="300" height="300" alt="" loading="lazy"></button>
+        <button id="diary28"><b>肌の記録</b><small>30・60・90日で見比べる</small><img src="t-gel.webp" width="300" height="300" alt="" loading="lazy"></button>
+        <button id="learn28"><b>合わない成分</b><small>合わなかったものから絞り込む</small><img src="t-serum.webp" width="300" height="300" alt="" loading="lazy"></button>
+        <button id="counter31"><b>クリニック・サロンの方へ</b><small>待ち時間に答えてもらい、1枚のシートに</small></button></div>
+        <div class="proof31"><b>${Object.keys(SkinProof.papers).length}<small>本</small></b><p>提案ごとに、もとになった研究や学会の案内を添えています。論文のページまで、その場で開けます。</p><button id="read24">論文の一覧を見る</button></div>
+        <details class="tools28"><summary>ほかの道具（コスメの比較・成分シミュレーター）</summary>
+          <div class="compareRoute26"><button id="my24"><span></span></button><button id="example24">見本で試す</button></div>
           <div class="route24"></div></details><div id="status24"></div>
         <nav class="legal26" aria-label="規約など">${plus.selling?'<button type="button" id="plus27">買い切り版</button><a href="tokushoho.html" target="_blank" rel="noopener">特商法の表示</a>':''}<a href="terms.html" target="_blank" rel="noopener">利用規約</a><a href="privacy.html" target="_blank" rel="noopener">プライバシー</a>${FEEDBACK?`<a href="${esc(FEEDBACK)}" target="_blank" rel="noopener noreferrer">感想を送る</a>`:''}</nav>
-      </div></div>`
-    el('help24').onclick=()=>openSheet('SKIN LAB の使い方',`<h3>肌の相談</h3><p>近い絵を選びながら21〜29問に答えると、朝と夜の手順、使うもの、見直す習慣が出ます。とばすこともできます。続けた場合の90日のイメージも見られます。</p>
+        <p class="made31">顔と肌の画像は、AIで作った架空のものです</p></div>`
+    el('help24').onclick=()=>openSheet('SKIN LAB の使い方',`<h3>肌の相談</h3><p>近い絵を選びながら25〜44問に答えると、肌タイプの見立て、朝と夜の手順、使うもの、見直す習慣が出ます。提案には、裏目に出たときの合図と、戻し方も付いています。とばすこともできます。続けた場合の90日のイメージも見られます。</p>
+       <h3>伝えるシート</h3><p>相談の答えが、皮膚科やサロンでそのまま見せられる1枚になります。印刷やPDFにもできます。受診の目安も、同じ所で確かめられます。</p>
        <h3>肌の記録</h3><p>始めるものを1つ決め、30・60・90日に同じ絵で答えると、始めたときと見比べられます。</p>
-       <h3>買う前チェック</h3><p>商品の成分表を撮るか貼り付けると、肌カルテと合わなかった成分の記録に照らして、見送る・確かめる・候補になる、を理由付きで示します。</p>
+       <h3>買う前チェック</h3><p>商品の成分表を撮るか貼り付けると、相談の答えと合わなかった成分の記録に照らして、見送る・確かめる・候補になる、を理由付きで示します。</p>
        <h3>合う成分・合わない成分</h3><p>合わなかったものと、問題なく使えたものを登録すると、疑わしい成分を絞り込みます。おすすめや商品の確認にも反映します。</p>
        <h3>コスメを比べる</h3><p>成分表の写真を撮るか、文字を入力。読めた名前を確認して、手持ちと候補を登録します。使い続ける美容液などは3本まで追加できます。</p>
        <h3>成分を組み合わせて試す</h3><p>架空の肌で2通りのケアを比べるシミュレーターです。頬や額のうるおいなどを調整したり、異なる成分の組み合わせを比べたりできます。実際の製品の効果や相性は予測できません。</p>
+       <h3>クリニック・サロンで使う</h3><p>「店頭モード」では、受付のタブレットで答えてもらい、1枚のシートにまとめます。答えは端末に残りません。<a href="pro.html" target="_blank" rel="noopener">くわしい説明</a></p>
        <h3>データについて</h3><p>成分表は端末内で読み取り、写真と読み取った原文は保存しません。比較ノートは、登録時や比較画面などで端末への保存をオンにすると、同じブラウザで開き直せます。</p>
        <h3>成分の研究</h3>${readingList()}
        <p class="meta">対応する表示名は${dict.keys.length}種。照合漏れもあるため、必ず現物の表示をご確認ください。診断・治療・アレルギー・商品の効果の判定には使えません。</p>
-       <p class="meta">SKIN LAB　β 0.26　／　BASI Q WORKS</p>
+       <p class="meta">SKIN LAB　β 0.30　／　BASI Q WORKS</p>
        ${btn('dismiss','閉じる','main24 full')}`)
     begin.innerHTML='<span><b>成分シミュレーター</b><small>成分を組み合わせて、90日間の変化を比較</small></span>'+icon('lab',23)
     begin.className='playRoute'
+    begin.hidden=false
     begin.prepend(hero)
     cover.querySelector('.route24').append(begin)
+    cover.querySelector('.tools28').addEventListener('toggle',needFace,{once:true})
     el('status24').append(trouble)
     if(el('plus27'))el('plus27').onclick=()=>openPlus()
     el('needs26').onclick=()=>openStudio('consult')
+    el('poke31').onclick=()=>greet(1)
     el('shop29').onclick=()=>openStudio('shop')
     el('diary28').onclick=()=>openStudio('diary')
     el('learn28').onclick=()=>openStudio('learn')
+    el('counter31').onclick=()=>openStudio('counter')
     el('my24').onclick=()=>openStudio('mine')
     el('example24').onclick=()=>openStudio('example')
     el('read24').onclick=()=>openSheet('成分の研究',readingList())
+    greet()
     updateLaunch()
     const launch=document.createElement('button')
     launch.id='notebook24'
@@ -304,37 +323,55 @@ function startStudio24() {
     cabButton.onclick=()=>{el('cab').close();openStudio('home')}
     el('cab').append(cabButton)
   }
+  // On the first page the drop takes the colour of one everyday worry at a time.
+  const worries=[['dry','洗うと、つっぱる'],['shine','昼には、もうテカる'],['pores','毛穴が、気になる'],['acne','同じ所に、くり返す'],['mark','跡が、なかなか消えない'],['spots','シミが、増えた気がする'],['dull','顔色が、くすんで見える'],['lines','目元の、小ジワ'],['sag','ほうれい線が、気になる'],['eyes','寝ても、クマが残る'],['red','すぐ、赤くなる']]
+  let worry=0
+  function greet(step=0){
+    const cover=el('cover'),stage=cover.querySelector('.stage31')
+    if(!stage)return
+    worry=(worry+step)%worries.length
+    const [tone,text]=worries[worry]
+    stage.dataset.tone=tone
+    el('worry31').innerHTML='<span>「'+text+'」</span>'
+    if(!cover.hidden&&!pop.open){SkinDrop.mount(stage,{tone,smile:1});if(step){SkinDrop.feed(tone);tint(SkinDrop.tones[tone].field)}}
+  }
+  // The strip above the page on a phone follows the page.
+  const tint=colour=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=colour}
+  setInterval(()=>{if(!document.hidden&&!pop.open&&!sheet.open&&!el('cover').hidden&&scrollY<innerHeight*.7&&!matchMedia('(prefers-reduced-motion:reduce)').matches)greet(1)},3400)
   function updateLaunch(){
-    el('needs26').firstElementChild.textContent=karte.done()?'肌カルテを見る':'肌の相談をはじめる'
+    el('needs26').firstElementChild.textContent=karte.done()?(karte.waiting().length?'答え合わせをする':'相談の結果を見る'):'肌の相談をはじめる'
+    document.querySelector('#cover .privacy24').textContent=(karte.done()?karte.waiting().length?'1分ほど・':'':'約8分・')+'登録なし。答えも写真も外に送りません'
     el('my24').querySelector('span').textContent=state.items.length?'自分の比較を開く':'コスメを比べる'
     if(el('plus27'))el('plus27').textContent=plus.active()?'購入済み':'買い切り版'
   }
-  const karte=SkinKarte.create({btn,icon,esc,bottle,state:()=>state,items:()=>state.items,engine:course26,paint,voice})
+  const karte=SkinKarte.create({btn,icon,esc,bottle,state:()=>state,items:()=>state.items,engine:course26,paint,voice,guest:()=>counter?.mode||''})
   const diary=SkinDiary.create({btn,icon,esc,state:()=>state,karte,date})
   const match=SkinMatch.create({btn,icon,esc,bottle,state:()=>state,items:()=>state.items,karte,voice})
   // Asked once, at the moment there is something worth keeping.
   function offerKeep(title){
-    if(persisted)return
+    if(persisted||counter)return
     openSheet(title,`<p>この端末に残すと、次に開いたときも続きから使えます。残さない場合は、ページを閉じると消えます。</p>
       <p class="meta">写真は保存しません。外部にも送りません。共有の端末では残さないでください。</p>${btn('keep28','この端末に残す','main24 full')}${btn('dismiss','今は残さない','link24 full')}`)
   }
   function keepHere(){
+    if(counter)return
     storageWarning='';persisted=true;persist();dismiss();refresh()
     navigator.storage?.persist?.().catch(()=>{})
     toast(storageWarning||'この端末に残しました。')
   }
   function saveCalendar(){
     const a=document.createElement('a'),url=URL.createObjectURL(new Blob([diary.ics()],{type:'text/calendar'}))
-    a.href=url;a.download='skin-lab.ics';document.body.append(a);a.click();a.remove()
+    a.href=url;a.download='skincare-record.ics';document.body.append(a);a.click();a.remove()
     setTimeout(()=>URL.revokeObjectURL(url),30000)
   }
-  function paintScenes(){
-    karte.paintAll(body)
-    if(!portrait.complete)portrait.addEventListener('load',()=>karte.paintAll(body),{once:true})
+  function paintChange(){
+    karte.drawChange(body)
+    if(!needFace())portrait.addEventListener('load',()=>karte.drawChange(body),{once:true})
   }
   function moveAsk(step){
     if(step==='full')toast('選べるのは3つまでです。外すと選び直せます。')
-    else if(step==='done'){persist();updateLaunch();screen='karte';render();offerKeep('答えを残しますか？')}
+    else if(step==='done'){persist();updateLaunch();screen=counter?.mode==='sheet'?'sheet':'karte';render();offerKeep('答えを残しますか？')}
+    else if(step==='alarm'){persist();go('urgent',true)}
     else if(step==='stay')refresh()
     else if(step==='offer'){
       persist();render()
@@ -343,6 +380,99 @@ function startStudio24() {
     else{persist();render()}
   }
   const path26=SkinPath26.create({btn,icon,esc,bottle,items:()=>state.items})
+  // ---- One page on paper or as a PDF. It is written only when it is asked for,
+  // and removed with the answers it was made from.
+  const pageTitle=document.title
+  function clearPrint(){
+    document.body.classList.remove('printing31')
+    el('print31')?.remove()
+    document.title=pageTitle
+  }
+  // A4 less its margins is 273 mm high. A long sheet is set a little smaller to stay on one.
+  function fitPage(page){
+    page.classList.add('fitting31')
+    for(let fit=1;fit>=.7;fit-=.03){
+      page.style.setProperty('--fit',fit.toFixed(2))
+      if(page.offsetHeight<=269/25.4*96)break
+    }
+    page.classList.remove('fitting31')
+  }
+  function printSheet(){
+    clearPrint()
+    const page=document.createElement('div')
+    page.id='print31'
+    page.innerHTML=joined(karte.sheetPage({no:counter?.no||'',name:'SKIN LAB'}))
+    document.body.append(page)
+    fitPage(page)
+    document.body.classList.add('printing31')
+    // The title becomes the suggested name of a PDF.
+    document.title='肌の相談シート'+(counter?.no?'_'+counter.no:'')
+    try{window.print()}catch{toast('印刷の画面を開けませんでした。ブラウザのメニューから印刷してください。')}
+  }
+  window.addEventListener('afterprint',()=>{touch();document.title=pageTitle})
+  // ---- A shared tablet. The owner's notebook is put aside untouched; a visitor's
+  // answers stay in memory only and are erased at the end, or when left alone.
+  // Only the mode and the reception number outlive a reload of this tab.
+  const counterKey='skinlab.counter'
+  const mind=x=>{try{if(x)sessionStorage.setItem(counterKey,JSON.stringify(x));else sessionStorage.removeItem(counterKey)}catch{}}
+  const typedNo=()=>SkinClinic.cleanNo(el('counterNo31')?.value)
+  const touch=()=>{if(counter)counter.last=Date.now()}
+  function takeCounter(mode){
+    counter={mode,no:'',live:false,lost:false,last:Date.now(),own:{state,persisted,isDemo,storageWarning},clock:setInterval(watchIdle,1000)}
+    blank()
+  }
+  function blank(){
+    clearPrint();dismiss();cleanPhoto()
+    state=book.fresh();persisted=false;isDemo=false;snapshot=null;storageWarning='';editor=null
+    karte.reset();path26.reset()
+  }
+  function beginVisit(){
+    const no=typedNo()
+    if(!counter)takeCounter(draft.mode)
+    else blank()
+    Object.assign(counter,{no,live:true,lost:false,last:Date.now()})
+    mind({mode:counter.mode,no,live:true})
+    karte.start(true);go('ask')
+  }
+  function endVisit(){
+    blank()
+    Object.assign(counter,{no:SkinClinic.nextNo(counter.no),live:false,lost:false})
+    mind({mode:counter.mode,no:counter.no,live:false})
+    go('counterEnd')
+  }
+  function leaveCounter(){
+    const own=counter.own
+    clearInterval(counter.clock);blank();counter=null;mind(null)
+    ;({state,persisted,isDemo,storageWarning}=own)
+    // The notebook may have been changed, or its copy removed, in another tab.
+    if(persisted)try{
+      const raw=localStorage.getItem(storeKey),kept=JSON.parse(raw)
+      if(raw===null)persisted=false
+      else if(lib.validState(kept))state=kept
+    }catch{}
+    closeStudio()
+  }
+  function askEnd(){
+    if(counter.live)confirmSheet('終了して、答えを消しますか？','いまの答えが、この端末からすべて消えます。シートの確認や印刷がまだのときは「戻る」を押してください。','終了して消す',endVisit)
+    else confirmSheet('店頭モードを終えますか？','スタッフの方へ。この端末の、元の画面に戻ります。','店頭モードを終える',leaveCounter)
+  }
+  function watchIdle(){
+    if(!counter?.live)return
+    const {ask,read,last}=SkinClinic.idle,limit=screen==='ask'?ask:read,quiet=Date.now()-counter.last,left=Math.ceil((limit+last-quiet)/1000),shown=el('left31')
+    if(left<=0)endVisit()
+    else if(quiet<limit){if(shown)dismiss()}
+    else if(shown)shown.textContent=left
+    else openSheet('続けますか？',`<p>しばらく操作がありません。あと <b id="left31">${left}</b> 秒で、答えを消して終わります。</p>${btn('counterStay31','続ける','main24 full')}`)
+  }
+  // A reload must not open the owner's notebook in front of a visitor.
+  function resumeCounter(){
+    let kept
+    try{kept=JSON.parse(sessionStorage.getItem(counterKey))}catch{}
+    if(!SkinClinic.modes.some(([mode])=>mode===kept?.mode))return
+    takeCounter(kept.mode)
+    Object.assign(counter,{no:SkinClinic.cleanNo(kept.no),lost:kept.live===true})
+    pop.showModal();go('counterEnd')
+  }
   function openStudio(which){
     from=el('cover').hidden?'home':'cover'
     pause()
@@ -355,6 +485,7 @@ function startStudio24() {
     scrollStack=[]
     if(!pop.open)pop.showModal()
     if(which==='goals'){path26.reset();go('goals')}
+    else if(which==='counter')go('counter')
     else if(which==='diary')go('diary')
     else if(which==='shop'){screen='goals';match.clear();go('shop',true)}
     else if(which==='learn'){screen='goals';go('learn',true)}
@@ -369,12 +500,14 @@ function startStudio24() {
   function closeStudio(){
     dismiss()
     cleanPhoto()
+    clearPrint()
     path26.reset()
     pop.close()
     updateLaunch()
+    greet()
   }
   function pageName(){
-    return {goals:'肌の相談',ask:'肌の相談',karte:'肌カルテ',change:'90日の変化',diary:'肌の記録',check:'今日の肌',learn:'合う・合わない成分',advice:path26.title(),checked:'成分の確認結果',shop:'買う前チェック',result:snapshot?'比較の記録':'買う前の比較',shelf:'マイ棚',history:'比較ノート',editor:editor?.id?'登録内容を編集':({a:'手持ちを登録',b:'購入候補を登録',extra:'継続する一本を登録',shelf:'一本を登録',check:'商品の成分を確認',shop:'買う前チェック',past:'使ったものを登録'})[editor?.slot],pick:'コスメを選ぶ',details:'成分の比較表'}[screen]
+    return {goals:'肌の相談',ask:'肌の相談',karte:'相談の結果',urgent:'急ぐ症状',sheet:'肌の相談シート',counter:'店頭で使う',counterEnd:'店頭モード',change:'90日の変化',diary:'肌の記録',check:'今日の肌',learn:'合う・合わない成分',advice:path26.title(),checked:'成分の確認結果',shop:'買う前チェック',result:snapshot?'比較の記録':'買う前の比較',shelf:'マイ棚',history:'比較ノート',editor:editor?.id?'登録内容を編集':({a:'手持ちを登録',b:'購入候補を登録',extra:'継続する一本を登録',shelf:'一本を登録',check:'商品の成分を確認',shop:'買う前チェック',past:'使ったものを登録'})[editor?.slot],pick:'コスメを選ぶ',details:'成分の比較表'}[screen]
   }
   function go(next,sub=false,top=0){
     if(sub)scrollStack.push({screen,top:body.scrollTop})
@@ -389,16 +522,22 @@ function startStudio24() {
   }
   function render(top=0){
     el('s24toast').hidden=true
-    const sub=scrollStack.length>0
+    const sub=scrollStack.length>0,drop=pop.dataset.screen===screen
+    pop.dataset.screen=screen
+    pop.dataset.tone=({shop:'shine',learn:'acne',diary:'pores',result:'lines',shelf:'lines',history:'lines',pick:'lines',details:'lines',editor:'shine',counter:'pores',counterEnd:'pores'})[screen]||(screen==='check'?diary.tone():karte.tone(screen))
     const titles=pageName()
     el('s24top').innerHTML=`<div class="cap24">${sub?btn('back',icon('back',23),'plain square','','aria-label="戻る"'):mark(28)}<h2 id="s24title" tabindex="-1">${titles}</h2>
     ${screen==='result'&&isDemo&&!snapshot?'<span class="sampleTag">見本</span>':''}
-    ${btn('close',icon('close',22),'plain square','','aria-label="閉じる"')}</div>`
-    body.innerHTML=({goals:()=>karte.home()+'<details class="more27 basics28"><summary>相談をせずに、悩みごとの基本を読む</summary>'+path26.goals()+'</details>',diary:()=>diary.view()+storagePanel(),check:diary.check,ask:karte.ask,karte:()=>karte.karte()+storagePanel(),change:karte.change,learn:()=>karte.learnView()+storagePanel(),advice:path26.advice,checked:()=>karte.notice(path26.item()?.keys||[])+path26.checked(),shop:match.view,result:resultView,shelf:shelfView,history:historyView,pick:pickView,editor:editorView,details:detailsView})[screen]()
-    el('s24tabs').hidden=sub||screen==='editor'
+    ${counter?.live?(counter.no?'<span class="sampleTag">No.'+counter.no+'</span>':'')+btn('close','終了','end31'):btn('close',icon('close',22),'plain square','','aria-label="閉じる"')}</div>`
+    body.innerHTML=joined(({urgent:karte.urgent,sheet:karte.sheet,counter:()=>SkinClinic.setup({btn,...draft,own:hasNotes()}),counterEnd:()=>SkinClinic.over({btn,no:counter.no,lost:counter.lost}),goals:()=>karte.home()+'<details class="more27 basics28"><summary>相談をせずに、悩みごとの基本を読む</summary>'+path26.goals()+'</details>',diary:()=>diary.view()+storagePanel(),check:diary.check,ask:karte.ask,karte:()=>karte.karte()+storagePanel(),change:karte.change,learn:()=>karte.learnView()+storagePanel(),advice:path26.advice,checked:()=>karte.notice(path26.item()?.keys||[])+path26.checked(),shop:match.view,result:resultView,shelf:shelfView,history:historyView,pick:pickView,editor:editorView,details:detailsView})[screen]())
+    el('s24tabs').hidden=sub||!!counter||['editor','counter'].includes(screen)
     el('s24tabs').innerHTML=[['goals','相談','drop'],['diary','肌の記録','note'],['shelf','コスメ','shelf'],['result','比較','compare']].map(([id,label,g])=>btn('tab',icon(g,22)+label,'tab24',id,'aria-pressed="'+(screen===id||id==='result'&&screen==='history')+'"')).join('')
     if(screen==='editor')bindEditor()
-    if(['ask','change','diary','check'].includes(screen))paintScenes()
+    if(screen==='change')paintChange()
+    const tone=pop.dataset.tone
+    tint(['ask','check','karte','urgent','sheet'].includes(screen)?SkinDrop.tones[tone].field:'#f4f3fb')
+    SkinDrop.mount(body,{tone})
+    if(screen==='ask'&&drop){if(top)SkinDrop.nod(.7);else SkinDrop.feed(tone)}
     el('s24title').focus({preventScroll:true})
     body.scrollTop=top
   }
@@ -601,7 +740,7 @@ function startStudio24() {
     const obj=[a,b,...extra].find(x=>x&&x.id===id)||pool().find(x=>x.id===id)
     if(!obj)return
     openSheet(obj.title,`<div class="profile24">${bottle(obj.kind,obj.tone)}
-    <div><b>${labels[obj.kind]}</b><p>${shortCost(RoutineLab.monthly(obj))}</p></div></div>
+    <div><b>${kindName(obj.kind)}</b><p>${shortCost(RoutineLab.monthly(obj))}</p></div></div>
     <h3>照合した成分　${obj.keys.length}種</h3><div class="tagList">${allTags(obj.keys)}</div>
     <p class="meta">${obj.omitted?'未照合の表記 '+obj.omitted+'件は含みません。':''}モデル内の役割は成分名を押して確認できます。</p>`)
   }
@@ -704,7 +843,7 @@ function startStudio24() {
   // demonstration bottles with the user's labels.
   let pickSlot='a', filterText=''
   const byId=id=>state.items.find(x=>x.id===id)
-  const flavor=b=>labels[b.kind]+' ・ '+b.keys.length+'種'
+  const flavor=b=>kindName(b.kind)+' ・ '+b.keys.length+'種'
   function shelfRow(b,action='manage',value=b.id){
     return btn(action,bottle(b.kind,b.tone)+'<span><b>'+esc(b.title)+'</b><small>'+flavor(b)+(b.omitted?' ・ 未照合 '+b.omitted+'件':'')+'</small></span><span class="rowPrice">'+shortCost(RoutineLab.monthly(b))+'</span>','bottleRow',value)
   }
@@ -725,7 +864,7 @@ function startStudio24() {
   function shelfView(){
     return `<div class="line24"><h3>登録したコスメ　${state.items.length} / ${plus.capacity()}</h3>${btn('new',icon('plus',18)+'登録','main24','shelf')}</div>
       <p class="meta">選んだ一本を比較に使ったり、あとで価格を編集したりできます。</p>
-      ${btn('shop29',icon('camera',20)+'買う前に、商品を確かめる','minor full')}
+      <div class="rowStack">${btn('shop29',icon('camera',20)+'買う前に、商品を確かめる','minor full')}</div>
       ${!state.items.length?'<div class="emptyShelf">'+bottle(0,2)+bottle(1,1)+bottle(2,0)+bottle(3,5)+'</div><p>最初の一本を登録してみましょう。ラベルの写真がなくても、成分名だけで始められます。</p>':''}
       ${state.items.length>3?'<input type="search" id="s24filter" aria-label="棚を検索" placeholder="愛称・成分で探す" value="'+esc(filterText)+'">':''}
       <div id="s24rows" class="rowStack">${shelfRows()}</div>
@@ -865,11 +1004,11 @@ function startStudio24() {
         <div class="editorCap">
           <div id="s24vial">${bottle(v.kind,v.tone)}</div>
           <div><label for="s24name">商品名やメモ用の呼び名（任意）</label>
-          <input id="s24name" autocomplete="off" maxlength="36" value="${esc(v.title)}" placeholder="${v.slot==='shop'?match.next():tones[v.tone]+'の'+labels[v.kind]}">
+          <input id="s24name" autocomplete="off" maxlength="36" value="${esc(v.title)}" placeholder="${v.slot==='shop'?match.next():tones[v.tone]+'の'+kindName(v.kind)}">
           <details><summary>ボトルの色を選ぶ</summary>
           <div class="tones24">${swatches.map((s,i)=>btn('tone','<i style="--tone:'+s[1]+'"></i>','tone24',i,'aria-label="'+tones[i]+'" aria-pressed="'+(i===v.tone)+'"')).join('')}</div></details></div>
         </div>
-        <div class="kind24" ${v.slot==='shop'?'hidden':''}>${labels.map((s,i)=>btn('kind',s,'kindKey',i,'aria-pressed="'+(v.kind===i)+'"')).join('')}</div>
+        <div class="kind24" ${v.slot==='shop'?'hidden':''}>${[0,1,2,3,4,5].map(i=>btn('kind',kindName(i),'kindKey',i,'aria-pressed="'+(v.kind===i)+'"')).join('')}</div>
       </div>
       <div class="panel24 price24" ${['check','shop','past'].includes(v.slot)?'hidden':''}>
         <h3>30日分の費用を比べる <small>任意</small></h3>
@@ -1002,7 +1141,7 @@ function startStudio24() {
   function freshVial(){
     editor.dirty=true
     el('s24vial').innerHTML=bottle(editor.kind,editor.tone)
-    el('s24name').placeholder=tones[editor.tone]+'の'+labels[editor.kind]
+    el('s24name').placeholder=tones[editor.tone]+'の'+kindName(editor.kind)
     for(const k of ['kind','tone'])body.querySelectorAll('[data-do="'+k+'"]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.value)===editor[k])))
   }
   function leaveEditor(){
@@ -1019,7 +1158,7 @@ function startStudio24() {
         ${btn('acceptPartial',checking(v.slot)?'未照合のまま結果を見る':'未照合のまま登録','link24 full')}`)
       return
     }
-    const title=v.title.trim()||(v.slot==='shop'?match.next():tones[v.tone]+'の'+labels[v.kind])
+    const title=v.title.trim()||(v.slot==='shop'?match.next():tones[v.tone]+'の'+kindName(v.kind))
     const item={id:v.id||book.id(),title,kind:v.kind,tone:v.tone,price,days,keys,omitted}
     if(!RoutineLab.validBottle(item,dict.keySet)){toast('入力内容をもう一度確認してください。');return}
     if(checking(v.slot)){
@@ -1152,8 +1291,8 @@ function startStudio24() {
     const stamp=el('drawing24'),W=900,H=1250
     const cv=document.createElement('canvas');cv.width=W;cv.height=H
     const ctx=cv.getContext('2d')
-    const line=(t,x,y,size,color='#173f38',weight=500,align='left',width=760)=>{
-      ctx.textAlign=align;ctx.font=weight+' '+size+'px system-ui,sans-serif'
+    const line=(t,x,y,size,color='#1b1840',weight=500,align='left',width=760)=>{
+      ctx.textAlign=align;ctx.font=weight>=600?size+'px "Shizuku Round",system-ui,sans-serif':weight+' '+size+'px system-ui,sans-serif'
       ctx.fillStyle=color;ctx.fillText(t,x,y,width)
     }
     const art=async obj=>{
@@ -1166,44 +1305,44 @@ function startStudio24() {
     }
     try{
       const images=await Promise.all([a,b].map(art))
+      await document.fonts.load('1em "Shizuku Round"')
       if(!stamp.isConnected||!sheet.open)return
-      const bg=ctx.createLinearGradient(0,0,W,650)
-      bg.addColorStop(0,'#f1eee2');bg.addColorStop(1,'#dceae0')
-      ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);ctx.fillStyle='#fffcf6';ctx.fillRect(0,542,W,H-542)
-      line('S K I N   L A B',58,78,30,'#16483f',650)
-      line(isDemo?'架空の見本':date(snapshot?.when||Date.now()),842,78,24,'#315f56',450,'right')
+      ctx.fillStyle='#dccffb';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(0,542,W,H,[64,64,0,0]);ctx.fill()
+      line('SKIN LAB',58,80,36,'#1b1840',650)
+      line(isDemo?'架空の見本':date(snapshot?.when||Date.now()),842,78,24,'#4e4b70',450,'right')
       ;[a,b].forEach((obj,i)=>{
         const x=[247,653][i]
         if(images[i])ctx.drawImage(images[i],x-101,103,202,294)
-        else line('＋',x,282,86,'#396553',400,'center')
-        line((i?'候補':'手持ち')+(obj?'の'+labels[obj.kind]:'なし'),x,419,31,'#1b493d',650,'center')
-        line(obj?shortCost(RoutineLab.monthly(obj)):'0円 / 30日',x,465,27,'#2f574f',450,'center')
+        else line('＋',x,282,86,'#8a86ad',400,'center')
+        line((i?'候補':'手持ち')+(obj?'の'+kindName(obj.kind):'なし'),x,419,31,'#1b1840',650,'center')
+        line(obj?shortCost(RoutineLab.monthly(obj)):'0円 / 30日',x,465,27,'#4e4b70',450,'center')
       })
       line('30日分の差額',60,629,29)
-      line(!a&&r.delta!==null?cash(r.delta)+'の追加':costChange(r.delta),840,633,46,'#215348',650,'right',490)
+      line(!a&&r.delta!==null?cash(r.delta)+'の追加':costChange(r.delta),840,633,46,'#1b1840',650,'right',490)
       const groups=Object.entries(RoutineLab.comparisonText(r).labels).map(([key,title])=>[title,r[key]])
       groups.forEach(([n,list],i)=>{
         const y=718+i*124
-        ctx.fillStyle='#d2dfd6';ctx.fillRect(60,y-45,780,2)
-        line(n+'　'+list.length+'種',60,y,29,'#245448',650)
+        ctx.fillStyle='#e1dff0';ctx.fillRect(60,y-45,780,2)
+        line(n+'　'+list.length+'種',60,y,29,'#1b1840',650)
         let examples=list.slice(0,3).join('、')||'該当なし'
         if(examples.length>27)examples=examples.slice(0,26)+'…'
-        line(examples+(list.length>3?' ほか':''),60,y+45,26,'#32534b',450)
+        line(examples+(list.length>3?' ほか':''),60,y+45,26,'#4e4b70',450)
       })
-      line(r.omissions?'未照合 '+r.omissions+'件 ・ 読み取りが不完全なため成分差は未確定です。':'使い続けるもの '+extra.length+'本を含む ・ 照合した表示名のみ',60,1098,25,r.omissions?'#853812':'#32534b',600)
-      line('登録した成分名を比較。濃度・効果・安全性は判断できません。',60,1142,23,'#47615b')
-      line('B A S I   Q   W O R K S',60,1205,20,'#5f746a',600)
+      line(r.omissions?'未照合 '+r.omissions+'件 ・ 読み取りが不完全なため成分差は未確定です。':'使い続けるもの '+extra.length+'本を含む ・ 照合した表示名のみ',60,1098,25,r.omissions?'#a8184a':'#4e4b70',600)
+      line('登録した成分名を比較。濃度・効果・安全性は判断できません。',60,1142,23,'#4e4b70')
+      line('B A S I   Q   W O R K S',60,1205,20,'#8a86ad',600)
       const url=cv.toDataURL('image/png')
       openSheet('比較カード',`<img id="cardImage24" src="${url}" alt="30日の差額と成分の比較カード">
         <p class="meta">写真・愛称・メモは含みません。保存できない場合は画像を長押ししてください。</p>
-        <a class="main24 full" href="${url}" download="skin-lab.png">画像を保存する</a>`)
+        <a class="main24 full" href="${url}" download="skincare-result.png">画像を保存する</a>`)
     }catch{if(stamp.isConnected)stamp.textContent='このブラウザでは画像を作成できませんでした。比較ノートへの記録をお試しください。'}
   }
-  async function copyMemo(text){
-    try{await navigator.clipboard.writeText(text);toast('買い物メモをコピーしました。メモ帳などに貼り付けられます。')}
-    catch{openSheet('買い物メモ',`<textarea rows="9" readonly aria-label="買い物メモ">${esc(text)}</textarea><p class="meta">長押しでコピーできます。</p>${btn('dismiss','閉じる','main24 full')}`)}
+  async function copyMemo(text,name='買い物メモ'){
+    try{await navigator.clipboard.writeText(text);toast(name+'をコピーしました。メモ帳などに貼り付けられます。')}
+    catch{openSheet(name,`<textarea rows="9" readonly aria-label="${name}">${esc(text)}</textarea><p class="meta">長押しでコピーできます。</p>${btn('dismiss','閉じる','main24 full')}`)}
   }
   function attemptLeave(close){
+    if(counter&&(close||!scrollStack.length)){askEnd();return}
     const leave=()=>{
       if(screen==='editor')leaveEditor()
       if(close)closeStudio()
@@ -1214,6 +1353,7 @@ function startStudio24() {
     }else leave()
   }
   function setRemember(input){
+    if(counter)return
     const warning=el('s24remember')?.closest('.saveBox')?.querySelector('.meta')
     function signal(t){
       if(warning)warning.textContent=t
@@ -1240,20 +1380,50 @@ function startStudio24() {
       case 'goal26':if(path26.choose(v))go('advice',true);break
       case 'ask27':karte.start();go('ask',true);break
       case 'again27':
-        if(screen==='karte')back()
-        karte.start(true);go('ask',true);break
+        if(screen==='karte'&&scrollStack.length)back()
+        karte.start(true);go('ask',!counter);break
       case 'fix28':
-        if(screen==='karte')back()
-        if(karte.jump(v))go('ask',true);break
+        if(screen==='karte'&&scrollStack.length)back()
+        if(karte.jump(v))go('ask',!counter);break
+      case 'turn33':openSheet('別の悩みが出たとき',karte.turnSheet(v));break
+      case 'check36':case 'back36':case 'not36':{
+        const t=act==='check36'?karte.check(v):(act==='back36'?karte.returned(v):karte.notDone(v))||{fresh:true};dismiss()
+        if(t.ask){if(screen==='karte'&&scrollStack.length)back();if(karte.jump(t.ask))go('ask',!counter)}
+        else if(t.turn)openSheet('別の悩みが出たとき',karte.turnSheet(t.turn))
+        else if(t.title)openSheet(t.title,t.html)
+        else if(t.fresh){persist();updateLaunch();render()}
+        break
+      }
+      case 'early36':openSheet('答え合わせ',karte.earlySheet(v));break
+      case 'turned33':{
+        const t=karte.turned(v);dismiss()
+        if(t.ask){if(scrollStack.length)back();if(karte.jump(t.ask))go('ask',!counter)}
+        else{
+          if(t.fresh){persist();updateLaunch();render()}
+          if(t.title)openSheet(t.title,t.html)
+          else if(t.fresh)toast('裏目に出たことを加えて、提案を組み直しました。')
+        }
+        break
+      }
       case 'ans27':moveAsk(karte.choose(v));break
       case 'next27':moveAsk(karte.forward());break
       case 'prev27':if(karte.backward())render();break
-      case 'karte27':go('karte',true);break
+      case 'karte27':karte.opened();go('karte',true);break
+      case 'part31':karte.setPart(body,v);break
       case 'change27':go('change',true);break
       case 'learn27':go('learn',true);break
+      case 'month34':karte.setMonth(body,Number(v));break
       case 'day27':karte.setDay(body,Number(v));break
       case 'zone27':karte.setZone(body,Number(v));break
       case 'memo27':copyMemo(karte.memo());break
+      case 'doctor31':copyMemo(karte.doctorMemo(),'伝えるメモ');break
+      case 'goOn31':scrollStack.pop();screen='ask';moveAsk(karte.forward());break
+      case 'pre31':karte.choosePre(v);persist();refresh();break
+      case 'print31':printSheet();break
+      case 'counterMode31':draft={mode:v,no:typedNo()};refresh();break
+      case 'counterGo31':beginVisit();break
+      case 'counterEnd31':case 'counterOff31':askEnd();break
+      case 'counterStay31':dismiss();break
       case 'forget27':
         confirmSheet('相談の回答を消しますか？','肌の記録も一緒に消えます。登録したコスメと評価は残ります。','回答を消す',()=>{karte.forget();persist();updateLaunch();go('goals')});break
       case 'rate27':openRating(v);break
@@ -1268,6 +1438,7 @@ function startStudio24() {
       case 'pick28':if(diary.pick(v)==='stay')refresh();else render();break
       case 'prev28':if(diary.previous())render();break
       case 'save28':if(diary.save()){persist();go('diary');toast(storageWarning||'今日の肌を記録しました。')}break
+      case 'lesson33':{const x=diary.learned();if(x){karte.remember(x);persist();go('karte',true);toast('裏目に出たことを加えて、提案を組み直しました。')}break}
       case 'drop28':confirmSheet('この日の記録を削除しますか？','元に戻せません。','削除する',()=>{diary.drop(Number(v));persist();refresh()});break
       case 'renew28':confirmSheet('新しく始め直しますか？','今の開始日と、これまでの肌の記録は消えます。相談の答えとコスメは残ります。','始め直す',()=>{diary.renew();persist();refresh()});break
       case 'ics28':saveCalendar();break
@@ -1432,15 +1603,19 @@ function startStudio24() {
   })
   pop.addEventListener('cancel',e=>{e.preventDefault();attemptLeave(false)})
   pop.addEventListener('close',()=>{if(!pop.open)cleanPhoto()})
+  for(const kind of ['click','keydown','input'])document.addEventListener(kind,touch,true)
+  body.addEventListener('scroll',touch,{passive:true})
   if(typeof SkinGuide26!=='undefined')SkinGuide26.connect({
     find:key=>state.items.filter(item=>item.keys.includes(key)).map(item=>item.title),
     canTry:canTryGuide,trial:setGuideTrial,sync:syncGuideTrial
   })
   initLanding()
+  resumeCounter()
   function followRoute(){
     // Never discard a photo, a draft or a running game on a fragment change.
-    if(sheet.open||el('care26')?.open||el('cover').hidden||screen==='editor'&&pop.open)return
+    if(counter||sheet.open||el('care26')?.open||el('cover').hidden||screen==='editor'&&pop.open)return
     if(location.hash==='#care'||location.hash==='#quiz')openStudio('goals')
+    else if(location.hash==='#counter')openStudio('counter')
     else if(location.hash==='#compare')openStudio('example')
     else if(location.hash==='#shelf')openStudio('mine')
     else if(location.hash==='#skin'){if(pop.open)closeStudio();choose10(false)}

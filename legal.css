@@ -1,9 +1,46 @@
-body{margin:0;background:#faf9f5;color:#203f3c;font:1rem/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic Medium",Meiryo,system-ui,sans-serif;overflow-wrap:anywhere}
-main{max-width:680px;margin:auto;padding:28px 20px 64px}
-h1{font-size:1.5rem;line-height:1.5;margin:18px 0 6px}
-h2{font-size:1.0625rem;margin:32px 0 6px;padding-top:18px;border-top:1px solid #d8e1d9}
-p,ul{margin:8px 0}
-ul{padding-left:1.3em}
-a{color:#16635c;text-underline-offset:4px}
-.date{color:#4c665d;font-size:.875rem}
-.back{display:inline-flex;align-items:center;min-height:44px}
+/* The pages around the app: rules, privacy, seller and the page for clinics. */
+@font-face{font-family:"Shizuku Round";src:url(round-2.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Shizuku Round";src:url(round.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20-7E,U+D7,U+2013-2014,U+2019,U+201C-201D,U+2026,U+2190-2193,U+25A1,U+25B3,U+25CB,U+25CF,U+25EF,U+2713,U+3000-3002,U+300C-300F,U+301C,U+3041-3096,U+30A1-30FE,U+4E00,U+4E0A-4E0B,U+4E7E,U+4ECA,U+4EE5,U+4F7F,U+5177,U+51FA,U+5206,U+524D,U+5408,U+5439,U+554F,U+57FA,U+5C0F,U+6210,U+6587,U+65B9,U+65E5,U+672C,U+6B21,U+6BD4,U+6BDB,U+6C17,U+6C41,U+6D17,U+71E5,U+7269,U+7279,U+72B6,U+75C7,U+75DB,U+76EE,U+76F8,U+77E5,U+7A74,U+7ACB,U+7D9A,U+7DDA,U+805E,U+808C,U+816B,U+898B,U+89A7,U+89E3,U+8A18,U+8AC7,U+8AD6,U+8CB7,U+8CEA,U+8D64,U+8DE1,U+8F03,U+9031,U+9053,U+9332,U+9593,U+FF01,U+FF05,U+FF08-FF09,U+FF0B,U+FF0D,U+FF1F}
+:root{--round:"Shizuku Round","Hiragino Maru Gothic ProN","Yu Gothic UI",system-ui,sans-serif;--ink:#1b1840;--quiet:#4e4b70;--paper:#f4f3fb;--field:#dccffb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(var(--field) 0 280px,var(--paper) 0) no-repeat,var(--paper);color:var(--ink);font:1rem/1.9 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",Meiryo,system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(64px + env(safe-area-inset-bottom))}
+.back{display:inline-flex;align-items:center;min-height:46px;padding:8px 22px;border-radius:99px;background:#fff;color:var(--ink);font:1rem/1.4 var(--round);text-decoration:none}
+h1{font:clamp(1.75rem,7.6vw,2.7rem)/1.36 var(--round);letter-spacing:-.01em;margin:30px 6px 8px;text-wrap:balance}
+.date{margin:0 6px 26px;color:var(--ink);font-size:.95rem}
+.doc{background:#fff;border-radius:34px;padding:8px 24px 30px}
+h2{font:1.22rem/1.5 var(--round);margin:34px 0 8px}
+:is(h2,h3,.steps b,.two b){text-wrap:balance;word-break:auto-phrase}
+.doc>:first-child{margin-top:22px}
+h3{font:1.06rem/1.55 var(--round);margin:22px 0 4px}
+p,ul,ol{margin:8px 0}
+ul{padding-left:1.35em}
+li{margin:5px 0}
+li::marker{color:#8a63e6}
+a{color:#4527a0;text-underline-offset:4px}
+:focus-visible{outline:3px solid #f5497a;outline-offset:3px}
+@media(min-width:700px){.doc{padding:16px 44px 44px}}
+
+/* For clinics and salons. */
+.lead{font-size:1.08rem;line-height:1.9;margin:0 6px 20px;max-width:32em}
+.go{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:99px;background:var(--ink);color:#fff;font:1.16rem/1.4 var(--round);text-decoration:none;margin:0 0 22px}
+.sheet{margin:0 0 14px;background:#fff;border-radius:34px;padding:20px}
+.sheet img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 0 #e1dff0,0 14px 34px #1b18401f}
+.sheet figcaption{margin:16px 4px 0;font-size:.92rem;line-height:1.75;color:var(--quiet)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:16px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;margin:0;padding:18px 20px 18px 76px;min-height:80px;border-radius:26px;background:var(--paper)}
+.steps li:before{content:counter(s);position:absolute;left:18px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;font:1.3rem/42px var(--round);text-align:center}
+.steps b,.two b{display:block;font:1.08rem/1.55 var(--round)}
+.two{display:grid;gap:10px;margin:14px 0}
+.two>div{border-radius:26px;padding:18px 20px;background:var(--paper)}
+.two>div:first-child{background:#c4f0cf}.two>div:last-child{background:#ffe07d}
+.two p{margin:6px 0 0;font-size:.97rem;line-height:1.8}
+.not{list-style:none;padding:0}
+.not li{position:relative;padding:12px 18px 12px 46px;margin:8px 0;border-radius:20px;background:#ffe6ec}
+.not li:before{content:"×";position:absolute;left:18px;top:11px;font:1.15rem/1.7 var(--round);color:#a8184a}
+.checks{list-style:none;padding:0}
+.checks li{position:relative;padding:12px 18px 12px 52px;margin:8px 0;border-radius:20px;background:var(--paper)}
+.checks li:before{content:"";position:absolute;left:18px;top:16px;width:20px;height:20px;border-radius:6px;border:2.5px solid var(--ink)}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}.sheet{padding:34px 60px}}
+@media print{body{background:#fff}.back,.go{display:none}.doc,.sheet{padding:0}}

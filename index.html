@@ -1,60 +1,60 @@
-<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SKIN LAB | 肌悩みから探すスキンケアと成分シミュレーター</title>
-<meta name="theme-color" content="#faf9f5">
-<meta name="description" content="乾燥やテカリなどの肌悩みから、ケアの始め方と商品表示の見方を確認。成分表の照合や費用の比較、架空の肌による90日間のシミュレーションもできます。">
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SKIN LAB | 絵を選んで進める肌の相談</title>
+<meta name="theme-color" content="#bfeef6">
+<meta name="description" content="絵を選びながら肌の悩みを伝えると、使うもの、朝晩の手順、やめてよいことを、もとになった研究といっしょに示します。答えは1枚のシートになり、皮膚科やサロンで見せられます。診断ではありません。">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="SKIN LAB">
-<link rel="preload" as="image" href="collection.webp">
+<link rel="preload" as="font" type="font/woff2" href="round.woff2" crossorigin>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#203f3c;font:15px/1.65 system-ui}main{max-width:800px;margin:auto;padding:20px 14px 60px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font:22px Georgia;letter-spacing:3px;border-bottom:1px solid #bacbc4;padding-bottom:13px}small,label{font:12px/1.6 system-ui;letter-spacing:.05em;color:#49625f}h1{font:normal 26px serif;margin:21px 0 8px}p{margin:8px 0 14px}button,select{background:white;color:inherit;border:1px solid #ccd8d0;border-radius:13px;font:inherit;padding:9px;cursor:pointer}button.on{background:#215952;color:white}button{flex:1}input{width:100%;accent-color:#24635c}section{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}article,details{background:white;border-radius:19px;padding:12px}canvas{display:block;width:100%;border-radius:12px;margin:8px 0;cursor:zoom-in}article button{display:block;width:100%;margin-top:6px;font-size:13px;padding:8px 1px}b{font-weight:550}strong{font:26px Georgia}summary{cursor:pointer}a{color:#16635c}details{margin-top:14px}#obs{border-left:3px solid #bd8063;padding-left:12px}em{color:#995336;font-style:normal}meter{width:100%;display:block;height:10px}aside{font-size:13px}h3{font-size:16px}select{max-width:52%}
+*{box-sizing:border-box}body{margin:0;background:#f5f4fb;color:#1c1941;font:15px/1.65 system-ui}main{max-width:800px;margin:auto;padding:20px 14px 60px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font:22px var(--round);letter-spacing:3px;border-bottom:1px solid #b7b3d2;padding-bottom:13px}small,label{font:12px/1.6 system-ui;letter-spacing:.05em;color:#424068}h1{font:normal 26px var(--round);margin:21px 0 8px}p{margin:8px 0 14px}button,select{background:white;color:inherit;border:1px solid #cbc6e8;border-radius:13px;font:inherit;padding:9px;cursor:pointer}button.on{background:#2f2d4a;color:white}button{flex:1}input{width:100%;accent-color:#343252}section{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}article,details{background:white;border-radius:19px;padding:12px}canvas{display:block;width:100%;border-radius:12px;margin:8px 0;cursor:zoom-in}article button{display:block;width:100%;margin-top:6px;font-size:13px;padding:8px 1px}b{font-weight:550}strong{font:26px var(--round)}summary{cursor:pointer}a{color:#2f2d4a}details{margin-top:14px}#obs{border-left:3px solid #f5497a;padding-left:12px}em{color:#b81c55;font-style:normal}meter{width:100%;display:block;height:10px}aside{font-size:13px}h3{font-size:16px}select{max-width:52%}
 
-canvas{aspect-ratio:1;touch-action:manipulation}article{box-shadow:0 4px 18px #46331c0a}#goal:not(:empty){padding:12px;background:#efe5d7;margin-top:12px;border-radius:14px}#quest{flex:2}#steps button{padding:8px 1px;font-size:13px}button.on{background:#245952}article button.on:before{content:"✓ "}#steps{gap:3px}section{gap:8px}article{min-width:0}button{font-size:14px} @media(max-width:480px){article{padding:7px}article button{font-size:12px}main{padding:14px 10px}header{font-size:19px}h1{font-size:22px;margin:12px 0 0}section{margin:9px 0}p{font-size:13px}}
+canvas{aspect-ratio:1;touch-action:manipulation}article{box-shadow:0 4px 18px #1b18400a}#goal:not(:empty){padding:12px;background:#eceaf6;margin-top:12px;border-radius:14px}#quest{flex:2}#steps button{padding:8px 1px;font-size:13px}button.on{background:#312f4c}article button.on:before{content:"✓ "}#steps{gap:3px}section{gap:8px}article{min-width:0}button{font-size:14px} @media(max-width:480px){article{padding:7px}article button{font-size:12px}main{padding:14px 10px}header{font-size:19px}h1{font-size:22px;margin:12px 0 0}section{margin:9px 0}p{font-size:13px}}
 </style><style>
-[hidden]{display:none!important}body{margin:0;background:#f7f5ef}body:has(dialog[open]){overflow:hidden}
-#cover,#choose{max-width:490px;margin:auto;padding:24px 22px 28px;text-align:center;min-height:100svh;background:radial-gradient(ellipse at 80% 40%,#f4d9c4,transparent 64%),#faf8f3}
-.kicker{letter-spacing:3px;font:11px system-ui;color:#6c6959;letter-spacing:3px}.brand{font:clamp(43px,12vw,68px) Georgia;margin:18px 0;letter-spacing:.07em}
-#cover img{width:90%;max-height:49svh;object-fit:cover;border-radius:50% 50% 5px 5px / 42% 42% 5px 5px;box-shadow:0 16px 32px #905c3519}
-#cover h2,#choose h2,#gloss h2,#cab h2{font:normal 23px serif;margin:18px 0 10px}
-#cover p,#choose p{font-size:13px}.primary{background:#214a43;color:white;border:none;padding:15px;width:100%;border-radius:32px;letter-spacing:2px;margin:8px 0}
-#choose img{width:125px;border-radius:50%;margin:22px 0 0}#profiles button{display:block;width:100%;text-align:left;background:#ffffffb0;margin:8px 0;padding:14px}#profiles button.on{border:1.5px solid #26564b;background:#deebe4;color:#214a43}#profiles small{display:block}
-#bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,740px);background:#fffcf8;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px #50361917;z-index:5}
-#bar button{font-size:11px;padding:6px 0;color:#28504a;background:none;border:none}#bar svg{display:block;margin:0 auto 4px;width:22px;height:22px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linejoin:round;stroke-linecap:round}
-main{padding-bottom:100px}#titleBack{flex:none;padding:0;border:none;font:21px Georgia;letter-spacing:3px;background:none}
-#chooseBack{border:none;background:none;padding:6px}#gloss,#cab,#mix,#diary{margin:auto;width:min(100%,550px);height:100dvh;max-height:100dvh;max-width:100%;border-radius:0;background:#faf8f3;overscroll-behavior:contain;padding:16px 16px calc(30px + env(safe-area-inset-bottom))}
-.top10{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.top10 button{flex:none}.top10 h2{font:normal 22px serif;margin:4px 0}
-#lookup{border:1px solid #dbd8ca;border-radius:12px;padding:12px;font-size:16px}#index10{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}#index10 button{text-align:left;font-size:13px;padding:10px 6px}#index10 button small{display:block;font-size:10px}#index10 .on small{color:white}
-#gloss #book,#cab #stock{padding:16px;margin:10px 0}#cab #saves>div{background:#f7f4ed;margin-top:10px;border-radius:18px;padding:10px;overflow:auto}#cab .btl{float:left;width:70px}#cab #saves button{padding:7px}
+[hidden]{display:none!important}body{margin:0;background:#f6f5fb}body:has(dialog[open]){overflow:hidden}
+#cover,#choose{max-width:490px;margin:auto;padding:24px 22px 28px;text-align:center;min-height:100svh}
+#cover:not(.landing){max-width:none;display:grid;align-content:center;justify-items:center;background:#bfeef6}#cover:not(.landing) #hero{display:none}#cover:not(.landing) p{max-width:22em}#cover:not(.landing) .primary{max-width:300px}
+.kicker{letter-spacing:3px;font:11px system-ui;color:#6c6959;letter-spacing:3px}.brand{font:clamp(43px,12vw,68px) var(--round);margin:18px 0;letter-spacing:.07em}
+#cover h2,#choose h2,#gloss h2,#cab h2{font:normal 23px var(--round);margin:18px 0 10px}
+#cover p,#choose p{font-size:13px}.primary{background:#1f1c4a;color:white;border:none;padding:15px;width:100%;border-radius:32px;letter-spacing:2px;margin:8px 0}
+#choose img{width:125px;border-radius:50%;margin:22px 0 0}#profiles button{display:block;width:100%;text-align:left;background:#ffffffb0;margin:8px 0;padding:14px}#profiles button.on{border:1.5px solid #302e4b;background:#e3e1f3;color:#1f1c4a}#profiles small{display:block}
+#bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,740px);background:#fff;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px #1b184017;z-index:5}
+#bar button{font-size:11px;padding:6px 0;color:#2f2d49;background:none;border:none}#bar svg{display:block;margin:0 auto 4px;width:22px;height:22px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linejoin:round;stroke-linecap:round}
+main{padding-bottom:100px}#titleBack{flex:none;padding:0;border:none;font:21px var(--round);letter-spacing:3px;background:none}
+#chooseBack{border:none;background:none;padding:6px}#gloss,#cab,#mix,#diary{margin:auto;width:min(100%,550px);height:100dvh;max-height:100dvh;max-width:100%;border-radius:0;background:#f6f5fb;overscroll-behavior:contain;padding:16px 16px calc(30px + env(safe-area-inset-bottom))}
+.top10{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.top10 button{flex:none}.top10 h2{font:normal 22px var(--round);margin:4px 0}
+#lookup{border:1px solid #d5d1ec;border-radius:12px;padding:12px;font-size:16px}#index10{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}#index10 button{text-align:left;font-size:13px;padding:10px 6px}#index10 button small{display:block;font-size:10px}#index10 .on small{color:white}
+#gloss #book,#cab #stock{padding:16px;margin:10px 0}#cab #saves>div{background:#f2f1fa;margin-top:10px;border-radius:18px;padding:10px;overflow:auto}#cab .btl{float:left;width:70px}#cab #saves button{padding:7px}
 #mix .top10{margin-bottom:5px}#mix #tray{top:-16px}#actions{bottom:-16px}
 </style>
-<div id=cover><div class=kicker>BASI Q WORKS　 /　 β 0.26</div><div class=brand>SKIN LAB</div><img id=hero alt="肌の観察モデル"><h2>肌の悩みから、スキンケアを選ぶ。</h2><p id=trouble role=status>起動準備中です。この表示が続く場合は、このページをChromeかSafariで開いてください。</p><button id=begin class=primary disabled>成分シミュレーター</button><small>架空の肌でケアを比較します。実際の肌の診断や予測には使えません。</small></div>
+<div id=cover><div class=brand>SKIN LAB</div><img id=hero alt="" width=56 height=56><p id=trouble role=status>開いています。この表示が続くときは、ChromeかSafariで開き直してください。</p><button id=begin class=primary disabled hidden>成分シミュレーター</button></div>
 <style>
 #choose{padding:16px;max-width:520px}
 #choose h2{margin:8px 0;font-size:21px}
 #preview15{width:min(100%,29svh);margin:0 auto 9px;position:relative}
 #preview15 canvas{border-radius:26px;margin:0;aspect-ratio:1}
-#preview15 small{position:absolute;bottom:9px;left:10px;padding:3px 10px;background:#fffdefdc;border-radius:20px;pointer-events:none}
+#preview15 small{position:absolute;bottom:9px;left:10px;padding:3px 10px;background:#ffffffdc;border-radius:20px;pointer-events:none}
 #profiles{display:flex;gap:6px}
 #profiles button{padding:9px 0;text-align:center;border-radius:14px;font-size:14px}
-#tune15{background:#fffcf8;padding:7px 12px;border-radius:18px}
-#tune15 label{display:grid;grid-template-columns:86px 1fr 42px;align-items:center;text-align:left;min-height:36px;letter-spacing:0;color:#24443f;font-size:13px}
+#tune15{background:#fff;padding:7px 12px;border-radius:18px}
+#tune15 label{display:grid;grid-template-columns:86px 1fr 42px;align-items:center;text-align:left;min-height:36px;letter-spacing:0;color:#1e1b48;font-size:13px}
 #tune15 output{text-align:right;font-variant-numeric:tabular-nums}
 
 #tune15 input{margin:0;min-width:0}
 #choose #enter10{padding:12px;margin:10px 0 0}
-#choose p{font-size:12px;color:#58665a;margin:6px 0}
-#profile15{border:none;padding:3px 0;font-size:12px;background:none;color:#276356;text-decoration:underline;text-underline-offset:4px;flex:none}
+#choose p{font-size:12px;color:#4f4e69;margin:6px 0}
+#profile15{border:none;padding:3px 0;font-size:12px;background:none;color:#363354;text-decoration:underline;text-underline-offset:4px;flex:none}
 </style>
 <div id=choose hidden><div id="visual26"><div class=kicker>SKIN LAB　／　90日間のシミュレーション</div><img hidden id=model alt=""><h2>モデルの肌を設定</h2><p id="aim26">タイプを選んで、比べたい条件を調整できます。</p>
 <style>
-#mirror19{position:sticky;top:0;z-index:5;background:linear-gradient(115deg,#faf8f3,#f8e6d6);margin:0 -16px 10px;padding:8px 16px;border-radius:0 0 22px 22px;box-shadow:0 5px 12px #60370e0c}
+#mirror19{position:sticky;top:0;z-index:5;background:#dccffb;margin:0 -16px 10px;padding:8px 16px;border-radius:0 0 22px 22px;box-shadow:0 5px 12px #1b18400c}
 #mirror19 #preview15{margin:auto;width:min(100%,30vh,30svh,300px)}
 #tune15 input{scroll-margin-top:calc(30svh + 30px)}
 @media(max-height:480px){#mirror19{padding:4px 16px}#preview15 small{display:none}}
 </style><div id=mirror19><div id=preview15><canvas width=600 height=600 id=sample15></canvas><small>タップで拡大</small></div></div>
-</div><div id="controls26"><div id="setup26"><div id=profiles role="group" aria-label="肌タイプの初期値"></div><style>#zones16{display:flex;gap:5px;margin:4px 0 9px}#zones16 button{font-size:13px;padding:7px 0}#tune15 label[hidden]{display:none!important}#zone16{display:block;text-align:center;margin:7px auto;font-size:12px;color:#795032}</style><div class="field26"><div id=zones16 role="group" aria-label="調整する部位"><button>頬・あご</button><button>額・鼻</button></div><div id=tune15></div>
+</div><div id="controls26"><div id="setup26"><div id=profiles role="group" aria-label="肌タイプの初期値"></div><style>#zones16{display:flex;gap:5px;margin:4px 0 9px}#zones16 button{font-size:13px;padding:7px 0}#tune15 label[hidden]{display:none!important}#zone16{display:block;text-align:center;margin:7px auto;font-size:12px;color:#4e4b70}</style><div class="field26"><div id=zones16 role="group" aria-label="調整する部位"><button>頬・あご</button><button>額・鼻</button></div><div id=tune15></div>
   <p class="scale26">0 は弱く、100 は強く感じる目安です。</p></div>
   <details id="look26"><summary>毛穴・吹き出物・目元の小ジワ</summary><div id="extra26"></div><p>顔全体の見た目を変えます。成分でこれらが改善するかは判定できません。</p></details>
 <p class="note26">数値は架空の肌の設定です。別のタイプを選ぶと初期値に戻ります。</p></div>
@@ -63,37 +63,37 @@ main{padding-bottom:100px}#titleBack{flex:none;padding:0;border:none;font:21px G
 <dialog id=gloss><div class=top10><h2>成分辞典</h2><button onclick="this.closest('dialog').close()">戻る</button></div><input id=lookup type=search placeholder="成分名・英語名で検索" aria-label="成分検索"><div id=readHere></div><div id=index10></div></dialog>
 <dialog id=cab><div class=top10><h2>コスメ棚</h2><button onclick="this.closest('dialog').close()">戻る</button></div><small>保存した容器の成分を、AかBにセットします。</small><div class=row id=targets><button>A に使う</button><button>B に使う</button></div><div id=placeShelf></div><button id=newJar class=primary>成分を選ぶ画面を開く</button></dialog>
 <nav id=bar hidden></nav>
-<main hidden><header><button id=titleBack>SKIN LAB</button><small>BASI Q WORKS　β 0.26</small></header>
+<main hidden><header><button id=titleBack>SKIN LAB</button><small>BASI Q WORKS　β 0.30</small></header>
 <div class="row intro"><button id=profile15 title="肌設定を編集">肌設定</button><button id=openDiary>肌のアルバム</button></div>
 <div class=row><select id=type aria-label=肌タイプ><option>乾燥肌</option><option>脂性肌</option><option>混合肌</option></select><select id=event aria-label=環境><option>穏やかな日々</option><option>10〜16日目に乾燥</option><option>10〜16日目に刺激</option><option>冬の90日間</option></select></div>
 <div class=row style="margin-top:12px"><button id=reset>最初の比較に戻す</button></div><style>#reset{font-size:13px;padding:10px 0}#book{background:white;border-radius:14px;padding:9px;margin:8px 0}#book select{max-width:100%;width:100%;margin:8px 0}#readout{font-size:14px}#readout p{margin:5px 0}</style><style>
-body{background:linear-gradient(150deg,#fdfaf5,#edece3);color:#24443f}main{max-width:740px}header{font-size:23px}header small{font-size:10px}.intro h1{font-size:21px;margin:12px 0}.intro small{font-size:11px}#pair article{position:relative;display:flex;flex-direction:column;padding:6px 6px 8px;box-shadow:0 3px 14px #543b1e0a}article b{position:absolute;top:12px;left:12px;background:#fffaf1e6;padding:2px 9px;border-radius:20px;font-size:11px;pointer-events:none}article canvas{margin:0 0 6px}article aside,article p{padding:0 5px}article p{flex:1}#pair .mixbtn{background:#245952;color:white}#pair .mixbtn:hover{background:#347266}#play{background:#ae5d40;color:white;flex:none;padding:8px 14px}#zoom{font-size:12px}#weather{font-size:13px;color:#854327;margin:7px 0}#track{background:white;border-radius:18px;padding:13px;margin:14px 0}#line{display:block;width:100%}#track select{padding:5px;font-size:13px}#branch{width:100%;margin-top:8px;background:#f7e9dc;color:#793f2a}#branch.on{background:#90472f;color:white}#track small{font-size:11px}#type,#event{font-size:14px}#event{max-width:65%}#day{font-size:21px}#time{margin:10px 0}#obs{font-size:13px}
+body{background:linear-gradient(150deg,#fff,#e5e2f4);color:#1e1b48}main{max-width:740px}header{font-size:23px}header small{font-size:10px}.intro h1{font-size:21px;margin:12px 0}.intro small{font-size:11px}#pair article{position:relative;display:flex;flex-direction:column;padding:6px 6px 8px;box-shadow:0 3px 14px #1b18400a}article b{position:absolute;top:12px;left:12px;background:#ffffffe6;padding:2px 9px;border-radius:20px;font-size:11px;pointer-events:none}article canvas{margin:0 0 6px}article aside,article p{padding:0 5px}article p{flex:1}#pair .mixbtn{background:#312f4c;color:white}#pair .mixbtn:hover{background:#403e65}#play{background:#b81c55;color:white;flex:none;padding:8px 14px}#zoom{font-size:12px}#weather{font-size:13px;color:#4e4b70;margin:7px 0}#track{background:white;border-radius:18px;padding:13px;margin:14px 0}#line{display:block;width:100%}#track select{padding:5px;font-size:13px}#branch{width:100%;margin-top:8px;background:#eceaf6;color:#1b1840}#branch.on{background:#b81c55;color:white}#track small{font-size:11px}#type,#event{font-size:14px}#event{max-width:65%}#day{font-size:21px}#time{margin:10px 0}#obs{font-size:13px}
 </style><button id=branch></button><style>
-body{background:#f8f6f1;color:#203f3c}main{max-width:620px;padding:16px 15px 125px}header{border:0;padding:0 0 8px}#titleBack{font-size:19px}.intro h1{font:normal 20px serif;margin:5px 0}#openDiary{font-size:12px;background:transparent;color:#275850;border:1px solid #adc3b7;padding:7px 12px}
-#tabs13{background:#e8ebe5;border-radius:16px;display:flex;padding:4px;margin:12px 0;gap:3px}
-#tabs13 button{border:none;background:transparent;font-size:13px;padding:9px 2px;color:#465853}
-#tabs13 .sel{background:#fff;color:#173f37;box-shadow:0 2px 4px #353d3012}
+body{background:#f6f5fb;color:#1c1941}main{max-width:620px;padding:16px 15px 125px}header{border:0;padding:0 0 8px}#titleBack{font-size:19px}.intro h1{font:normal 20px var(--round);margin:5px 0}#openDiary{font-size:12px;background:transparent;color:#312f4d;border:1px solid #aaa6ca;padding:7px 12px}
+#tabs13{background:#e8e6f5;border-radius:16px;display:flex;padding:4px;margin:12px 0;gap:3px}
+#tabs13 button{border:none;background:transparent;font-size:13px;padding:9px 2px;color:#3d3b60}
+#tabs13 .sel{background:#fff;color:#1a183f;box-shadow:0 2px 4px #201c4b12}
 #hero13{position:relative;overflow:hidden;aspect-ratio:1;width:min(100%,max(215px,calc(100svh - 530px)));margin:0 auto;border-radius:24px;touch-action:pan-y;cursor:ew-resize;isolation:isolate}
 #hero13 canvas{margin:0;position:absolute;inset:0;border-radius:0;pointer-events:none}
-#hero13 b{position:absolute;top:14px;border-radius:24px;padding:4px 10px;background:#fffdf1d9;font:14px Georgia;letter-spacing:1px}
+#hero13 b{position:absolute;top:14px;border-radius:24px;padding:4px 10px;background:#ffffffd9;font:14px var(--round);letter-spacing:1px}
 #rail13{position:absolute;top:0;height:100%;width:1.5px;background:white;left:50%}
-#rail13:after{content:'‹  ›';position:absolute;top:73%;left:-19px;width:39px;border-radius:50%;text-align:center;background:#fff;line-height:38px;font-size:20px;box-shadow:0 4px 10px #60201d30}
-#rail13:focus-visible{outline:3px solid #08534e}
-#lead13{text-align:center;font-size:12px;color:#526b61;margin:8px 0}
+#rail13:after{content:'‹  ›';position:absolute;top:73%;left:-19px;width:39px;border-radius:50%;text-align:center;background:#fff;line-height:38px;font-size:20px;box-shadow:0 4px 10px #1b184030}
+#rail13:focus-visible{outline:3px solid #1a183f}
+#lead13{text-align:center;font-size:12px;color:#4f4d68;margin:8px 0}
 #pulse13{display:flex;gap:6px;margin:10px 0}
-#pulse13 div{flex:1;background:#fff;border:1px solid #eeeae2;border-radius:15px;padding:8px 2px;text-align:center;font-size:12px}
-#pulse13 span{display:block;font:19px Georgia;letter-spacing:1px;margin-top:3px}
-#pulse13 i{font:14px Georgia;color:#928575}
-#pulse13 em{color:#975030;font-style:normal}
-#edit13 button{color:#fff;background:#234f47;padding:12px 4px;border:0}
-#edit13 button+button{background:#955137}
-#edit13 small{display:block;letter-spacing:0;color:#fffcf3;margin-top:3px;font-size:11px}
+#pulse13 div{flex:1;background:#fff;border:1px solid #e5e2f4;border-radius:15px;padding:8px 2px;text-align:center;font-size:12px}
+#pulse13 span{display:block;font:19px var(--round);letter-spacing:1px;margin-top:3px}
+#pulse13 i{font:14px var(--round);color:#6b688a}
+#pulse13 em{color:#b81c55;font-style:normal}
+#edit13 button{color:#fff;background:#211e4f;padding:12px 4px;border:0}
+#edit13 button+button{background:#b81c55}
+#edit13 small{display:block;letter-spacing:0;color:#fff;margin-top:3px;font-size:11px}
 #mode13{margin-bottom:10px}#mode13 select{font-size:14px}
 #timeline13{margin:12px 0;padding:10px 12px;border-radius:16px;background:#fff}
 #timeline13 #day{font-size:19px}#timeline13 #weather{font-size:12px;margin:0 0 6px}
-#timeline13 button{padding:8px 6px}#timeline13 #steps button{background:#f7f5f0;border:none}
-#timeline13 #steps .on{background:#28584f;color:white}
-#help13{border:1px solid #cddbd4;background:#eef3ee;margin:12px 0;padding:12px;border-radius:16px;font-size:13px}
+#timeline13 button{padding:8px 6px}#timeline13 #steps button{background:#f6f5fb;border:none}
+#timeline13 #steps .on{background:#32304e;color:white}
+#help13{border:1px solid #cdc9e9;background:#f3f2fa;margin:12px 0;padding:12px;border-radius:16px;font-size:13px}
 #help13 button{font-size:12px;padding:7px}#help13 p{margin:4px 0}
 #bar{max-width:620px}
 </style>
@@ -101,10 +101,10 @@ body{background:#f8f6f1;color:#203f3c}main{max-width:620px;padding:16px 15px 125
 <div id=mode13></div>
 <div id=focus13>
 <style>#zones14{display:flex;gap:3px;margin:0 0 9px}#zones14 button{font-size:12px;padding:9px 0;border-radius:18px;white-space:nowrap}#hero13{width:min(100%,max(206px,calc(100svh - 570px)),450px)}#lead13{font-size:11px}</style><div id=zones14><button>全体</button><button>左頬</button><button>右頬</button><button>額</button><button>鼻</button><button>あご</button></div><style>
-#compare17{display:flex;background:#eeeae2;border-radius:13px;padding:3px;margin:0 auto 9px;max-width:400px}
+#compare17{display:flex;background:#e5e2f4;border-radius:13px;padding:3px;margin:0 auto 9px;max-width:400px}
 #compare17 button{flex:1;font-size:12px;padding:10px 0;background:none;border:0;border-radius:11px;color:#645d55}
-#compare17 button[aria-pressed=true]{color:white;background:#244e47}
-#pulse13 strong{display:block;font-size:12px;margin-top:3px;color:#335c53;font-weight:500}
+#compare17 button[aria-pressed=true]{color:white;background:#211e4f}
+#pulse13 strong{display:block;font-size:12px;margin-top:3px;color:#373557;font-weight:500}
 #hero13 b{font-size:12px}
 </style><div id=compare17 role=group aria-label="比較方法"><button>A と B</button><button>A の前後</button><button>B の前後</button></div><div id=hero13><canvas width=600 height=600 id=b13></canvas><canvas width=600 height=600 id=a13></canvas>
 <b style="left:14px">A</b><b style="right:14px">B</b><div hidden id=spotPin23></div><div id=rail13 tabindex=0 role=slider aria-label="AとBの境界" aria-valuemin=0 aria-valuemax=100></div></div>
@@ -114,7 +114,7 @@ body{background:#f8f6f1;color:#203f3c}main{max-width:620px;padding:16px 15px 125
 </div>
 <small id=zone16></small><section id=pair></section>
 <div class=row><strong id=day></strong><button id=play>▶ 再生</button><button id=zoom style="flex:none">頬を拡大 4×</button></div><input type=range min=0 max=90 value=14 id=time aria-label=経過日数>
-<div id=weather></div><div id=steps class=row></div><style>#guide12,#explain12{background:#e2ede8;border-radius:14px;color:#234840;padding:12px;font-size:13px;margin:10px 0}#guide12 p{margin:4px 0}#herbs button:last-child{grid-column:1/-1}#msg:empty{display:none}</style><div id=guide12></div><small>左右は画面上の向きです。ふくらみと跡の数は、全体表示では顔全体、拡大時はその部位の数です。赤みの数値は肌の地色の変化を示し、吹き出物の数とは別です。吹き出物の経過は A・B で共通です。毛穴・吹き出物・小ジワは外見の設定です。</small><div id=track><div class=row><b>90日の推移</b><select id=metric aria-label="グラフの指標"><option>うるおい</option><option>テカリ</option><option>赤み</option></select></div><svg id=line viewBox="0 0 320 106" role=img aria-label="A・Bごとの変化"></svg><small>━ A　<span style="color:#b55735">┄ B</span>　色帯はイベント期間。グラフをタップして移動。</small></div><p id=obs aria-live=polite></p>
+<div id=weather></div><div id=steps class=row></div><style>#guide12,#explain12{background:#e7e5f4;border-radius:14px;color:#1f1c4a;padding:12px;font-size:13px;margin:10px 0}#guide12 p{margin:4px 0}#herbs button:last-child{grid-column:1/-1}#msg:empty{display:none}</style><div id=guide12></div><small>左右は画面上の向きです。ふくらみと跡の数は、全体表示では顔全体、拡大時はその部位の数です。赤みの数値は肌の地色の変化を示し、吹き出物の数とは別です。吹き出物の経過は A・B で共通です。毛穴・吹き出物・小ジワは外見の設定です。</small><div id=track><div class=row><b>90日の推移</b><select id=metric aria-label="グラフの指標"><option>うるおい</option><option>テカリ</option><option>赤み</option></select></div><svg id=line viewBox="0 0 320 106" role=img aria-label="A・Bごとの変化"></svg><small>━ A　<span style="color:#d0245e">┄ B</span>　色帯はイベント期間。グラフをタップして移動。</small></div><p id=obs aria-live=polite></p>
 <small>成分を変更すると、再計算します。「途中から変える」では、Bの成分を10日目から使います。切り替えると選んだ成分は最初の状態に戻ります。棚は残ります。肌の画像は生成した架空の人物に演出を重ねたものです。数値はモデル内の指数で、効果の確率や測定値ではありません。</small>
 <details><summary>成分ノート　／　研究とモデルの設定</summary>
 <h3>01　グリセリン</h3>角層の水分保持に関わる保湿成分。<a href="https://europepmc.org/article/MED/18510666">総説</a>をもとに、このモデルではうるおいの指標に反映。何日で何点上がるかは独自設定。
@@ -123,72 +123,72 @@ body{background:#f8f6f1;color:#203f3c}main{max-width:620px;padding:16px 15px 125
 <h3>保留　レチノール</h3><a href="https://europepmc.org/article/MED/17515510">24週間の試験</a>は平均87歳の36人の腕を対象とした。顔の90日後を予測する根拠には使わない。<a href="https://dermnetnz.org/topics/topical-retinoids">刺激に関する注意点</a>も別途考慮する。
 <h3>追加した5成分</h3>ヒアルロン酸Na、BG、尿素は保湿、ジメチコンとミネラルオイルは油膜として簡略化。係数は独自の設定。剤形・濃度・併用時の反応を再現しません。現物を混ぜる手順ではありません。<h3>コスメ棚の成分</h3>ベタイン・ソルビトール・パンテノール・PCA-Na・プロパンジオール・DPGは保湿、スクワラン・ホホバ種子油・シア脂は油膜というモデル内の役割に簡略化。セラミドNP・レチノール・アスコルビン酸は記録のみ。数値に影響しないのは効果の有無を示しません。<h3>モデルの限界</h3>各指標は0〜100の独自の値。両側で毛穴の配置、初期状態、環境を固定。乾燥と赤みの連動や回復速度は仮設定。頬・あごと額・鼻で別々の肌状態を使います。成分数で肌荒れを決めず、刺激イベントは成分と独立。濃度・剤形・体質差は未実装。<a href="https://europepmc.org/article/MED/28166390">湿疹の保湿剤レビュー</a>でも製品間の優劣を確定する証拠は限定的。実際の化粧品づくりや治療には使えません。</details></main>
 <style>
-dialog{border:0;border-radius:22px;padding:18px;width:min(480px,96%);color:inherit;background:#faf8f3;max-height:94dvh}dialog::backdrop{background:#15262399}#rack,#herbs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:12px 0}#rack{grid-template-columns:repeat(4,1fr)}#rack button{padding:8px 0;font-size:11px}#rack i{display:block;margin:8px auto;width:21px;height:34px;border-radius:5px;background:linear-gradient(100deg,#c8986d,#fff2d9,#ce9567);box-shadow:0 -6px 0 -2px #aa8f72}#rack button:nth-child(4) i{width:33px;height:21px;margin-top:21px}#rack button:nth-child(2) i{width:17px;border-radius:9px 9px 4px 4px}
-#herbs button{padding:8px 1px;font-size:13px}#herbs .on:before{content:"✓ "}#herbs span{display:block;font-size:11px;opacity:.82}#apply{width:100%;margin-top:8px}#msg{white-space:pre-line;font-size:13px;color:#8d412c}#clip{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:10px;box-sizing:border-box;font-size:16px}#scan{padding:12px;background:#eee9df}#scan button{font-size:13px}#rack .drop i{animation:drop .45s}@keyframes drop{50%{transform:translateY(4px);filter:brightness(1.4)}}article p{font-size:12px;margin:5px 0;overflow-wrap:anywhere}
+dialog{border:0;border-radius:22px;padding:18px;width:min(480px,96%);color:inherit;background:#f6f5fb;max-height:94dvh}dialog::backdrop{background:#1a183f99}#rack,#herbs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:12px 0}#rack{grid-template-columns:repeat(4,1fr)}#rack button{padding:8px 0;font-size:11px}#rack i{display:block;margin:8px auto;width:21px;height:34px;border-radius:5px;background:linear-gradient(100deg,#c8986d,#fff2d9,#ce9567);box-shadow:0 -6px 0 -2px #aa8f72}#rack button:nth-child(4) i{width:33px;height:21px;margin-top:21px}#rack button:nth-child(2) i{width:17px;border-radius:9px 9px 4px 4px}
+#herbs button{padding:8px 1px;font-size:13px}#herbs .on:before{content:"✓ "}#herbs span{display:block;font-size:11px;opacity:.82}#apply{width:100%;margin-top:8px}#msg{white-space:pre-line;font-size:13px;color:#a8184a}#clip{width:100%;padding:12px;border:1px solid #cbc6e8;border-radius:10px;box-sizing:border-box;font-size:16px}#scan{padding:12px;background:#e3e0f3}#scan button{font-size:13px}#rack .drop i{animation:drop .45s}@keyframes drop{50%{transform:translateY(4px);filter:brightness(1.4)}}article p{font-size:12px;margin:5px 0;overflow-wrap:anywhere}
 </style>
 <style>
-#rack button,.vials button{background:#f6f0e7;color:#5d4638;border:1px solid transparent;padding:5px 0 8px;border-radius:14px;font-size:12px}
-#rack button.on,.vials button.on{border-color:#38746a;color:#19453d;background:#e3eee8}
+#rack button,.vials button{background:#eeecf8;color:#1b1840;border:1px solid transparent;padding:5px 0 8px;border-radius:14px;font-size:12px}
+#rack button.on,.vials button.on{border-color:#434069;color:#1b1941;background:#e8e6f5}
 .vials{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}
-.btl{height:90px;display:block;position:relative;--tint:#92c4bf;--w:34px;--h:58px;--cap:21px}
+.btl{height:90px;display:block;position:relative;--tint:#9b95c1;--w:34px;--h:58px;--cap:21px}
 .btl:before{content:'';position:absolute;bottom:3px;left:14%;width:80%;height:8px;background:radial-gradient(ellipse,#58443544,transparent 68%);filter:blur(2px)}
 .btl span{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:var(--w);height:var(--h);background:linear-gradient(90deg,#2c17192b,#ffffffc9 17%,transparent 38%,#fff5 68%,#60452f33 94%,#fff8),linear-gradient(0deg,var(--tint) 70%,#fff9 72%,#ffffffa0);border-radius:9px 9px 5px 5px;box-shadow:inset 0 -4px 1px #fff7,0 1px 3px #58463455}
-.btl span:after{content:'S K';font:9px Georgia;letter-spacing:1px;display:block;text-align:center;margin-top:calc(var(--h)*.36);color:#493e32}
+.btl span:after{content:'';display:block;height:13px;margin-top:calc(var(--h)*.34);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 2 72 100'%3E%3Cpath fill='%231b1840' fill-opacity='.72' d='M50 6C44 22 18 44 18 66a32 32 0 0 0 64 0C82 44 56 22 50 6Z'/%3E%3C/svg%3E") center/contain no-repeat}
 .btl span:before{content:'';position:absolute;width:75%;bottom:99%;height:var(--cap);left:12.5%;background:linear-gradient(90deg,#886846,#ffe9bc 25%,#c59866 59%,#ffdfb1 84%,#a67a52);border-radius:3px 3px 1px 1px}
-.b1{--tint:#d69560;--w:38px;--h:44px;--cap:14px}.b1:after,.b2:after{content:'';position:absolute;bottom:65px;width:15px;height:19px;left:calc(50% - 7.5px);background:linear-gradient(90deg,#354841,#668276,#25433b);border-radius:10px 10px 2px 2px}
+.b1{--tint:#d69560;--w:38px;--h:44px;--cap:14px}.b1:after,.b2:after{content:'';position:absolute;bottom:65px;width:15px;height:19px;left:calc(50% - 7.5px);background:linear-gradient(90deg,#312f4c,#615f80,#1e1b48);border-radius:10px 10px 2px 2px}
 .b2{--tint:#f4debe;--w:36px;--h:53px;--cap:11px}.b2:after{bottom:71px;background:#bf986a;height:6px;width:29px;left:calc(50% - 6px);border-radius:3px;box-shadow:-2px 4px 0 -1px #ac8359}
 .b3{--w:56px;--h:29px;--cap:13px;--tint:#e6b3a9}.b3 span:before{left:0;width:100%;border-radius:5px}
 #pace{max-width:100%;margin:8px 0}
 </style>
 <style>
-#openDiary{flex:none;background:#244e47;color:white;padding:7px 13px;font-size:13px}#diary{width:min(96%,490px);padding:15px}#split{position:relative;touch-action:none;cursor:ew-resize;border-radius:18px;overflow:hidden;margin:10px auto;width:min(100%,45vh);aspect-ratio:1}#split canvas{position:absolute;margin:0;inset:0;border-radius:0;pointer-events:none}#split span{position:absolute;top:9px;background:#fffdf1dc;padding:3px 10px;border-radius:20px;font:12px Georgia}#divider{position:absolute;height:100%;width:2px;background:white;top:0;transform:translateX(-50%)}#divider:after{content:'‹ ›';position:absolute;top:67%;width:36px;height:36px;background:white;left:-17px;border-radius:100%;text-align:center;line-height:34px;color:#214d48;box-shadow:0 3px 10px #71382233}
-#stats{display:flex;gap:6px;margin:10px 0}#stats div{flex:1;border-radius:12px;background:#ebe6da;padding:7px;text-align:center;font-size:13px}#stats b{display:block;font:19px Georgia;margin-top:5px}#diary select{width:100%;max-width:none;margin:8px 0}#diary button{font-size:13px}#diary p{font-size:13px;margin:6px 0}#diary input[type=checkbox]{width:auto}#feedback{color:#944824}#diary details{padding:10px;margin-top:8px}
+#openDiary{flex:none;background:#211e4f;color:white;padding:7px 13px;font-size:13px}#diary{width:min(96%,490px);padding:15px}#split{position:relative;touch-action:none;cursor:ew-resize;border-radius:18px;overflow:hidden;margin:10px auto;width:min(100%,45vh);aspect-ratio:1}#split canvas{position:absolute;margin:0;inset:0;border-radius:0;pointer-events:none}#split span{position:absolute;top:9px;background:#ffffffdc;padding:3px 10px;border-radius:20px;font:12px var(--round)}#divider{position:absolute;height:100%;width:2px;background:white;top:0;transform:translateX(-50%)}#divider:after{content:'‹ ›';position:absolute;top:67%;width:36px;height:36px;background:white;left:-17px;border-radius:100%;text-align:center;line-height:34px;color:#201d4c;box-shadow:0 3px 10px #1b184033}
+#stats{display:flex;gap:6px;margin:10px 0}#stats div{flex:1;border-radius:12px;background:#eceaf6;padding:7px;text-align:center;font-size:13px}#stats b{display:block;font:19px var(--round);margin-top:5px}#diary select{width:100%;max-width:none;margin:8px 0}#diary button{font-size:13px}#diary p{font-size:13px;margin:6px 0}#diary input[type=checkbox]{width:auto}#feedback{color:#a8184a}#diary details{padding:10px;margin-top:8px}
 </style>
 <style>
-#follow23{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #dce5dc;background:#e9f0e8;color:#204e45;padding:8px 12px;border-radius:14px;min-height:44px;font-size:14px}
+#follow23{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #dedbf0;background:#edebf7;color:#201d4c;padding:8px 12px;border-radius:14px;min-height:44px;font-size:14px}
 #follow23 span{display:flex;align-items:center;gap:6px}
-#follow23 small{letter-spacing:0;color:#3c5d54;font-size:13px}
+#follow23 small{letter-spacing:0;color:#3b395d;font-size:13px}
 #follow23 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
-#follow23:hover{background:#ddeada}
-#diarySpots23{font-size:14px;color:#345448;margin:6px 0}
+#follow23:hover{background:#e0ddf1}
+#diarySpots23{font-size:14px;color:#353353;margin:6px 0}
 #spotPin23{position:absolute;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed white;pointer-events:none;filter:drop-shadow(0 1px 2px #45241180)}
-#study23{margin:auto;max-height:100dvh;width:min(100%,510px);max-width:100%;background:#faf8f4;color:#21473f;padding:0;border:none;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
-#study23 .head{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;position:sticky;top:0;z-index:3;background:#faf8f4}
-#study23 h2{font:normal 21px/1.45 serif;letter-spacing:.04em;margin:0;outline:0}
-#study23 button{min-height:42px;font-size:14px;border:1px solid #ccd8d1;flex:none}
-#study23 button:focus-visible,#follow23:focus-visible{outline:3px solid #a24d2b;outline-offset:2px}
+#study23{margin:auto;max-height:100dvh;width:min(100%,510px);max-width:100%;background:#f6f5fb;color:#1e1b48;padding:0;border:none;overscroll-behavior:contain;border-radius:24px;scrollbar-width:thin}
+#study23 .head{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;position:sticky;top:0;z-index:3;background:#f6f5fb}
+#study23 h2{font:normal 21px/1.45 var(--round);letter-spacing:.04em;margin:0;outline:0}
+#study23 button{min-height:42px;font-size:14px;border:1px solid #cbc6e8;flex:none}
+#study23 button:focus-visible,#follow23:focus-visible{outline:3px solid #f5497a;outline-offset:2px}
 #study23 .head button{padding:6px 13px;border-radius:25px;background:transparent}
 #study23 .body23{padding:0 16px calc(15px + env(safe-area-inset-bottom))}
-#areas23{display:grid;grid-template-columns:repeat(5,1fr);background:#e6ece5;border-radius:15px;padding:3px;gap:1px}
-#areas23 button{border:none;color:#39554c;background:none;padding:5px 0}
-#areas23 button[aria-pressed=true]{background:#245349;color:white}
+#areas23{display:grid;grid-template-columns:repeat(5,1fr);background:#e8e6f5;border-radius:15px;padding:3px;gap:1px}
+#areas23 button{border:none;color:#373556;background:none;padding:5px 0}
+#areas23 button[aria-pressed=true]{background:#2e2c48;color:white}
 #study23 .chapter{display:flex;align-items:center;justify-content:space-between;margin:3px 0;font-size:14px;gap:5px}
-#study23 #other23{border:0;padding:6px 2px;background:none;text-decoration:underline;text-underline-offset:4px;color:#34675b}
-#study23 .frame23{position:relative;isolation:isolate;background:#f4d6c0;border-radius:23px;overflow:hidden;width:min(100%,39vh,39svh,365px);aspect-ratio:1;margin:auto}
+#study23 #other23{border:0;padding:6px 2px;background:none;text-decoration:underline;text-underline-offset:4px;color:#3c3a5e}
+#study23 .frame23{position:relative;isolation:isolate;background:#eceaf6;border-radius:23px;overflow:hidden;width:min(100%,39vh,39svh,365px);aspect-ratio:1;margin:auto}
 #lens23{margin:0;cursor:pointer}
-#locator23{width:23%;height:23%;position:absolute;left:4%;top:4%;overflow:hidden;border-radius:50%;border:2px solid #fffcf5;box-shadow:0 2px 8px #60370e33;pointer-events:none}
+#locator23{width:23%;height:23%;position:absolute;left:4%;top:4%;overflow:hidden;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px #1b184033;pointer-events:none}
 #locator23 img{width:100%;display:block}
-#locator23 span{position:absolute;transform:translate(-50%,-50%);width:18%;height:18%;border:2px solid white;background:#245349ab;border-radius:50%}
+#locator23 span{position:absolute;transform:translate(-50%,-50%);width:18%;height:18%;border:2px solid white;background:#2e2c48ab;border-radius:50%}
 #pointer23{pointer-events:none;position:absolute;inset:36%;border-radius:50%;border:1.5px dashed #ffffffe6;filter:drop-shadow(0 1px 2px #4926106b)}
-#day23{position:absolute;top:5%;right:5%;padding:4px 11px;border-radius:20px;background:#fffaf0e8;font:16px/1.5 Georgia;color:#364b40;pointer-events:none}
+#day23{position:absolute;top:5%;right:5%;padding:4px 11px;border-radius:20px;background:#ffffffe8;font:16px/1.5 var(--round);color:#32304e;pointer-events:none}
 #study23 #mark23{position:absolute;right:4%;bottom:4%;color:white;background:#3c2c24ba;border:1px solid #fff5;border-radius:22px;padding:5px 11px;min-height:36px}
 #study23 .scrub{display:flex;align-items:center;gap:12px;margin:9px 0 6px}
-#play23{background:#245349;border-color:transparent;color:white;display:flex;align-items:center;justify-content:center;gap:5px;min-width:82px;padding:8px}
+#play23{background:#2e2c48;border-color:transparent;color:white;display:flex;align-items:center;justify-content:center;gap:5px;min-width:82px;padding:8px}
 #play23 svg{width:14px;height:14px;fill:currentColor}
 #scrub23{margin:0;min-width:0;height:38px;cursor:pointer}
 #study23 .phase23{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
-#stage23{font-size:18px;letter-spacing:.04em;color:#713e2c}
+#stage23{font-size:18px;letter-spacing:.04em;color:#a8184a}
 #study23 small{font-size:13px;letter-spacing:0}
 #desc23{font-size:16px;line-height:1.5;margin:4px 0 11px;min-height:3em}
 #film23{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:400px;margin:auto}
-#film23 button{padding:3px 3px 5px;border-radius:14px;border:2px solid transparent;background:white;min-width:0;line-height:1.5;color:#335348}
+#film23 button{padding:3px 3px 5px;border-radius:14px;border:2px solid transparent;background:white;min-width:0;line-height:1.5;color:#343251}
 #film23 canvas{margin:0 0 4px;border-radius:9px;cursor:pointer}
-#film23 span{display:block;font:14px/1.4 Georgia,serif;color:#77503c}
-#film23 button[aria-pressed=true]{border-color:#245349;background:#ecf3ea}
-#study23 .studyFoot{font-size:14px;color:#4b625b;margin:9px 0 0}
+#film23 span{display:block;font:14px/1.4 var(--round);color:#4e4b70}
+#film23 button[aria-pressed=true]{border-color:#2e2c48;background:#f0eff8}
+#study23 .studyFoot{font-size:14px;color:#434069;margin:9px 0 0}
 #study23 #return23{margin:10px 0 0}
 #study23 .primary{font-size:16px;min-height:46px;padding:11px 0;letter-spacing:.04em}
-#study23 details{font-size:14px;margin:6px 0;padding:8px 12px;background:#f0eee6}
+#study23 details{font-size:14px;margin:6px 0;padding:8px 12px;background:#e9e6f6}
 #study23 summary{font-weight:500}
 #study23 details p{font-size:14px}
 @media(max-width:520px){#study23{height:100dvh;border-radius:0}}
@@ -264,7 +264,7 @@ dialog{border:0;border-radius:22px;padding:18px;width:min(480px,96%);color:inher
       <div class="pane23">
         <div class="frame23">
           <canvas id="lens23" width="600" height="600" aria-label="観察中の肌を拡大"></canvas>
-          <div id="locator23" aria-hidden="true"><img alt="" src="face.webp"><span></span></div>
+          <div id="locator23" aria-hidden="true"><img alt="" src="face.webp" loading="lazy"><span></span></div>
           <div id="pointer23"></div><div id="day23"></div>
           <button type="button" id="mark23" aria-pressed="true">印を隠す</button>
         </div>
@@ -306,13 +306,13 @@ dialog{border:0;border-radius:22px;padding:18px;width:min(480px,96%);color:inher
 <details id=book><summary>成分辞典　32種</summary><select id=entry aria-label="成分を調べる"></select><div id=readout></div></details><details id=scan><summary>＋ 成分表を取り込む（600表記以上）</summary>
 <aside>成分欄だけを明るく正面から撮影してください。商品名や顔は写さず、日本語の横書き推奨。画像は端末内で一時処理します。</aside>
 <style>
-#scan .pick20{position:relative;display:grid;place-items:center;flex:1;min-height:48px;border-radius:14px;background:white;font-size:14px;color:#244e47;overflow:hidden;cursor:pointer}
-#scan .pick20:first-child,#scan #use20{background:#244e47;color:white}
-#scan .pick20:focus-within{outline:2px solid #a55331}
+#scan .pick20{position:relative;display:grid;place-items:center;flex:1;min-height:48px;border-radius:14px;background:white;font-size:14px;color:#211e4f;overflow:hidden;cursor:pointer}
+#scan .pick20:first-child,#scan #use20{background:#211e4f;color:white}
+#scan .pick20:focus-within{outline:2px solid #f5497a}
 #scan .pick20 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-#use20[hidden]+#skip20{display:none}#scan .row{margin:10px 0}#msg{overflow-wrap:anywhere;color:#22483e;background:#fffcf7;border-radius:12px;padding:10px}#msg:empty{display:none}
+#use20[hidden]+#skip20{display:none}#scan .row{margin:10px 0}#msg{overflow-wrap:anywhere;color:#1f1c49;background:#fff;border-radius:12px;padding:10px}#msg:empty{display:none}
 #snap20{width:100%;max-height:105px;object-fit:contain}
-#scan button{width:100%;margin:5px 0}#receipt20{background:#e4efe9;color:#214b40;padding:10px;border-radius:14px;font-size:13px;white-space:pre-line}
+#scan button{width:100%;margin:5px 0}#receipt20{background:#eae8f5;color:#1f1c4a;padding:10px;border-radius:14px;font-size:13px;white-space:pre-line}
 </style>
 <div class=row><label class=pick20>カメラで撮る<input type=file accept="image/*" capture="environment" id=cam20></label><label class=pick20>写真を選ぶ<input type=file accept="image/*" id=photo></label></div>
 <small>カメラが開かない場合は、スマホで先に撮影して「写真を選ぶ」から読み込めます。アプリ内で開けない場合は Safari・Chrome でお試しください。</small>
@@ -321,30 +321,35 @@ dialog{border:0;border-radius:22px;padding:18px;width:min(480px,96%);color:inher
 <label for=clip>読み取った文字・手入力</label>
 <textarea id=clip rows=3 autocomplete=off spellcheck=false placeholder="例　水、グリセリン、BG"></textarea><button id=parse>この文字で成分を照合</button></details>
 <style>
-#tray{display:flex;align-items:center;background:linear-gradient(115deg,#e1eee9,#f6ebdd);border-radius:18px;padding:6px 14px;margin:10px 0;gap:12px}#tray svg{width:78px;flex:none}#tray b{display:block;font:20px serif}#stock{margin-top:8px;padding:12px;background:white}#stock button{font-size:13px}#stock small{display:block;letter-spacing:0;margin:6px 0}#saves div{padding:10px 0;border-top:1px solid #eee}#saves button{margin:3px}#note{color:#854428;font-size:13px}#stock input{width:auto}#actions{position:sticky;bottom:-18px;background:#faf8f3;padding:6px 0 12px}#actions button{margin:0;padding:9px 2px}#herbs{grid-template-columns:repeat(2,minmax(0,1fr))}#herbs button{font-size:12px}#herbs span{font-size:10px}#mix{padding:14px}#tray{position:sticky;top:-14px;z-index:1}#actions{bottom:-14px;z-index:2}#tip{font-size:13px}#rack button{font-size:11px}
+#tray{display:flex;align-items:center;background:linear-gradient(115deg,#e7e5f4,#e7e4f5);border-radius:18px;padding:6px 14px;margin:10px 0;gap:12px}#tray svg{width:78px;flex:none}#tray b{display:block;font:20px var(--round)}#stock{margin-top:8px;padding:12px;background:white}#stock button{font-size:13px}#stock small{display:block;letter-spacing:0;margin:6px 0}#saves div{padding:10px 0;border-top:1px solid #efeef8}#saves button{margin:3px}#note{color:#a8184a;font-size:13px}#stock input{width:auto}#actions{position:sticky;bottom:-18px;background:#f6f5fb;padding:6px 0 12px}#actions button{margin:0;padding:9px 2px}#herbs{grid-template-columns:repeat(2,minmax(0,1fr))}#herbs button{font-size:12px}#herbs span{font-size:10px}#mix{padding:14px}#tray{position:sticky;top:-14px;z-index:1}#actions{bottom:-14px;z-index:2}#tip{font-size:13px}#rack button{font-size:11px}
 </style>
 <details id=stock><summary>コスメ棚　<span id=count></span></summary><small>保存するのは容器の種類と成分番号だけ。棚へ保存しても、比較にはまだ反映されません。</small><label><input id=keep type=checkbox> このブラウザに棚を残す</label><small id=mode></small><div id=saves></div></details>
-<div id=tray><svg viewBox="0 0 100 104" aria-hidden="true"><defs><linearGradient id=glass><stop stop-color="#ac7850"/><stop offset=".4" stop-color="#fff1ce"/><stop offset="1" stop-color="#be8051"/></linearGradient></defs><g transform="rotate(34 49 37)"><rect x="42" y="-4" width="14" height="23" rx="7" fill="#244d48"/><rect x="37" y="11" width="24" height="10" rx="3" fill="url(#glass)"/><path d="M45 21v11l4 6 4-6V21" fill="white" stroke="#71968c"/></g><path id=bead d="M49 38q-9 12 0 12q9 0 0-12" fill="#388e85"/><path d="M38 61h22v7q18 4 18 13v17H20V81q0-9 18-13z" fill="url(#glass)"/><rect id=fill x="23" y="89" width="52" height="7" rx="3" fill="#32726e"/><ellipse cx="49" cy="61" rx="12" ry="3" fill="#765441"/></svg><div><b id=jar></b><span id=tip>成分をタップして追加</span><br><small>濃度は扱いません。</small></div></div>
+<div id=tray><svg viewBox="0 0 100 104" aria-hidden="true"><defs><linearGradient id=glass><stop stop-color="#ac7850"/><stop offset=".4" stop-color="#fff1ce"/><stop offset="1" stop-color="#be8051"/></linearGradient></defs><g transform="rotate(34 49 37)"><rect x="42" y="-4" width="14" height="23" rx="7" fill="#1b1840"/><rect x="37" y="11" width="24" height="10" rx="3" fill="url(#glass)"/><path d="M45 21v11l4 6 4-6V21" fill="white" stroke="#8b86b5"/></g><path id=bead d="M49 38q-9 12 0 12q9 0 0-12" fill="#1fa7d2"/><path d="M38 61h22v7q18 4 18 13v17H20V81q0-9 18-13z" fill="url(#glass)"/><rect id=fill x="23" y="89" width="52" height="7" rx="3" fill="#1fa7d2"/><ellipse cx="49" cy="61" rx="12" ry="3" fill="#4e4b70"/></svg><div><b id=jar></b><span id=tip>成分をタップして追加</span><br><small>濃度は扱いません。</small></div></div>
 <div id=explain12></div><details id=notesBox21><summary>この容器の成分メモ（計算対象外）</summary><div id=memo21 style="overflow-wrap:anywhere"></div></details><div id=herbs></div>
 <aside id=summary></aside><small>写真との照合・修正後に確定。重複は1回分。濃度は不明で、実際の製品の効能や安全性は判定しません。</small>
 <div id=actions><div role=status id=note></div><div class=row><button id=save>この容器を保存</button><button class=on id=apply>確認して反映</button></div></div></dialog>
-<script src="care.js?v=aa1fc8385"></script>
+<script src="care.js?v=ff05b9a9c"></script>
 <script src="spots.js?v=c7ed4f1d4"></script>
-<link rel="stylesheet" href="studio.css?v=f56efaa37">
-<link rel="stylesheet" href="care.css?v=6a69af62e">
-<link rel="stylesheet" href="karte.css?v=1eb66e85c">
-<link rel="stylesheet" href="path.css?v=c03ea6feb">
-<script src="path.js?v=532e68e3e"></script>
-<script src="proof.js?v=ba540ba96"></script>
-<script src="karte.js?v=68d9e9cf0"></script>
-<script src="match.js?v=931d30f9d"></script>
-<script src="diary.js?v=224bad7a9"></script>
-<script src="routine.js?v=4f6a7fbd4"></script>
-<script src="glass.js?v=115ada42b"></script>
-<script src="notebook.js?v=71a57ced6"></script>
+<link rel="stylesheet" href="studio.css?v=5df43ed7a">
+<link rel="stylesheet" href="care.css?v=4c99dfdd9">
+<link rel="stylesheet" href="karte.css?v=dd0178732">
+<link rel="stylesheet" href="path.css?v=d4f645608">
+<script src="path.js?v=ccd5e09ed"></script>
+<script src="proof.js?v=309d53e9c"></script>
+<script src="type.js?v=f4ea4546f"></script>
+<script src="pick.js?v=53d03e20d"></script>
+<script src="insight.js?v=8531ac4ad"></script>
+<script src="clinic.js?v=932cabdcc"></script>
+<script src="drop.js?v=3cdaed347"></script>
+<script src="karte.js?v=5412d5cdf"></script>
+<script src="match.js?v=b8f3bc79a"></script>
+<script src="diary.js?v=b3595f7a7"></script>
+<script src="routine.js?v=329f3dec3"></script>
+<script src="glass.js?v=2fb9eebab"></script>
+<script src="notebook.js?v=8e34d19d8"></script>
 <script src="reader.js?v=50f47d47d"></script>
 <script src="plus.js?v=c34b031e8"></script>
-<script src="studio.js?v=d7241a44d"></script>
+<script src="studio.js?v=2415f68cd"></script>
 <script>
 const el=id=>document.getElementById(id),names=['グリセリン','ワセリン','ナイアシンアミド','ヒアルロン酸Na','BG','ジメチコン','ミネラルオイル','尿素'],sets=[[1,0,0],[1,1,0]],days=[0,1,7,14,30,90];let zoomed=false;
 
@@ -395,17 +400,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 function chart(t,series){
 let e=el('event').selectedIndex,m=el('metric').selectedIndex,x=i=>24+3.2*i,y=v=>84-.75*v
 let svg=''
-for(let i=1;i<=90;i++){let z=phase(i,e);if(z)svg+='<rect x="'+(x(i)-1.6)+'" y="6" width="3.25" height="78" fill="'+(z===1?'#efe4cc':'#f8d9d4')+'"/>'}
+for(let i=1;i<=90;i++){let z=phase(i,e);if(z)svg+='<rect x="'+(x(i)-1.6)+'" y="6" width="3.25" height="78" fill="'+(z===1?'#fff3c0':'#ffe6ec')+'"/>'}
 for(let v of [0,50,100])svg+='<path stroke="#dbded8" d="M24 '+y(v)+'h288"/><text x="0" y="'+(y(v)+3)+'" font-size="10" fill="#60706d">'+v+'</text>'
 for(let i of [0,15,30,45,60,75,90])svg+='<text text-anchor="middle" x="'+x(i)+'" y="100" font-size="10" fill="#60706d">'+i+'</text>'
-svg+='<path stroke="#736559" d="M'+x(t)+' 4v82"/>'
-series.forEach((a,j)=>{let color=j?'#b55735':'#245952';svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(j?'5 3':'none')+'" points="'+a.map((v,i)=>x(i)+','+y(v[m])).join(' ')+'"/><circle cx="'+x(t)+'" cy="'+y(a[t][m])+'" r="3" fill="'+color+'"/>'})
+svg+='<path stroke="#4e4b70" d="M'+x(t)+' 4v82"/>'
+series.forEach((a,j)=>{let color=j?'#d0245e':'#1b1840';svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(j?'5 3':'none')+'" points="'+a.map((v,i)=>x(i)+','+y(v[m])).join(' ')+'"/><circle cx="'+x(t)+'" cy="'+y(a[t][m])+'" r="3" fill="'+color+'"/>'})
 el('line').innerHTML=svg
 el('branch').className=branching?'on':''
 el('branch').textContent=branching?'初日からの比較に戻す':'冬の90日間で、10日目からケアを変える'
 el('weather').textContent=(branching?(t<10?'両方ともAを使用中。10日目にBへ分岐。':'10日目から別々のケア。'):'')+['穏やかな日','乾燥が続く日','刺激イベント中'][phase(t,e)]
 }
 let portrait=new Image(),side=1
+// 240 KB that only the simulator and the 90-day picture need, so it waits for them.
+function needFace(){if(!portrait.getAttribute('src'))portrait.src='face.webp';return portrait.complete&&portrait.naturalWidth>0}
 const regions14=[[202,339,51,39,1,.7],[400,339,51,39,1,.7],[302,143,72,39,.62,1.1],[302,322,25,22,.37,1.35],[300,471,39,22,.74,.82]]
 let region14=1
 function focus14(i){
@@ -529,7 +536,7 @@ let now=branching&&t<10?0:mode17===1?0:1,idx12=sets[now],due=t>0&&(t-(branching&
 el('guide12').innerHTML='<b>観察メモ　／　'+(now?'B':branching&&t<10?'分岐前のA':'A')+'</b><p>'+(idx12[20]?(due?'今日は仕上げを使用。光沢の見え方だけが変わります。':'仕上げはケア当日だけ有効です。'):'')+(idx12[2]?'ナイアシンアミドは日数をかけて光沢に作用する設定です。':'')+(formula(idx12)[1]?'油膜は乾燥を和らげ、使用日はツヤも増えます。':'')+'</p><small>モデル内のルールです。現実の製品の効果や相性を予測しません。</small>'
 let compareSide=mode17===1?0:1,actual=visible[compareSide],baseline=journey(compareSide,useT,true)[t]
 let diff=(i)=>{let v=actual[i]-baseline[i];return v>0?'+'+v:String(v)}
-el('guide12').innerHTML='<b>肌との相性　'+(compareSide?'B':'A')+' ／ '+(useT?'額・鼻':'頬・あご')+'</b><p>'+insight22(sets[branching&&t<10?0:compareSide],useT)+'</p><p>肌状態による補正を外した場合との差<br>うるおい '+diff(0)+'　テカリ '+diff(1)+'　赤み '+diff(2)+'</p><small>同じ成分・日数で比較。丸めや上限で差が出ない場合があります。</small><hr>'+el('guide12').innerHTML
+el('guide12').innerHTML='<b>架空の肌での計算　'+(compareSide?'B':'A')+' ／ '+(useT?'額・鼻':'頬・あご')+'</b><p>'+insight22(sets[branching&&t<10?0:compareSide],useT)+'</p><p>肌状態による補正を外した場合との差<br>うるおい '+diff(0)+'　テカリ '+diff(1)+'　赤み '+diff(2)+'</p><small>同じ成分・日数で比較。丸めや上限で差が出ない場合があります。</small><hr>'+el('guide12').innerHTML
 compare13(visible,t,series[0][0],fore[0][0],useT);el('obs').textContent=t?'Aに対するBの差　'+visible[1].map((x,i)=>{let d=x-visible[0][i];return ['うるおい','テカリ','赤み'][i]+(d>0?'+':' ')+d}).join(' ／ '):'同じ初期状態からスタート。日数を進めてみよう。'}
 function toggle(){region14=1;zoomed=!zoomed;el('zoom').textContent=zoomed?'全体に戻す':'頬を拡大 4×';draw()}
 el('zoom').onclick=toggle;for(let i of ['time','type','event'])el(i).oninput=()=>{pause();if(i!=='time'){if(i==='type'){kind15=el('type').selectedIndex;personal15=preset15(kind15)}else el('type').selectedIndex=kind15;branching=false}draw()}
@@ -784,7 +791,7 @@ persist9()
 
 let selected10=0,target10=1,returnHome=false
 const home10=document.querySelector('main')
-function show10(id){pause();for(let k of ['cover','choose'])el(k).hidden=k!==id
+function show10(id){pause();if(id!=='cover')needFace();for(let k of ['cover','choose'])el(k).hidden=k!==id
 home10.hidden=el('bar').hidden=id!=='home';scrollTo(0,0)}
 // Leave the former first slot empty. Albums from older versions keep their original arrays.
 const terms15=[null,'うるおい','テカリ','赤み','毛穴の目立ち','吹き出物','目元の小ジワ','うるおい','テカリ','赤み']
@@ -872,7 +879,7 @@ Array.from(el('compare17').children).forEach((btn,i)=>btn.onclick=()=>{
   pause();mode17=i;slide13(50);draw()
 })
 function compare13(states,t,baseCheek,baseT,useT){
-Array.from(el("quick17").children).forEach((b,i)=>{let on=t===[0,7,14,30,60,90][i];b.setAttribute("aria-pressed",on);b.style.background=on?"#244e47":"white";b.style.color=on?"white":"#244e47"})
+Array.from(el("quick17").children).forEach((b,i)=>{let on=t===[0,7,14,30,60,90][i];b.setAttribute("aria-pressed",on);b.style.background=on?"#1b1840":"white";b.style.color=on?"white":"#1b1840"})
 Array.from(el('compare17').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',i===mode17))
 let labels=mode17?['DAY 0',(mode17===1?'A':'B')+' · DAY '+t]:['A','B']
 el('hero13').querySelectorAll('b').forEach((b,i)=>b.textContent=labels[i])
@@ -909,22 +916,25 @@ studyView23?.refreshPortrait()
 if(typeof SkinGuide26!=='undefined')SkinGuide26.refresh()}
 portrait.onerror=()=>{el('hero').hidden=el('model').hidden=true;notice10('顔画像を読み込めません。簡易表示で進めます。');draw()}
 boot10()
-try{
- if(routineDict24&&typeof startStudio24==='function')startStudio24()
- if(typeof SkinGuide26!=='undefined')SkinGuide26.install()
-}catch(error){
- console.error('コスメ比較を開けませんでした。',error)
- notice10('コスメ比較の準備中です。成分シミュレーターは引き続き使えます。')
+{let failed=!routineDict24||typeof startStudio24!=='function'
+ try{
+  if(!failed)startStudio24()
+  if(typeof SkinGuide26!=='undefined')SkinGuide26.install()
+ }catch(error){failed=true;console.error('肌の相談を開けませんでした。',error)}
+ if(failed){
+  el('begin').hidden=false
+  notice10('肌の相談を開けませんでした。ページを開き直してください。成分シミュレーターは使えます。')
+ }
 }
-portrait.src='face.webp'
 // Open the observation demo directly without changing the ordinary launch flow.
 if(location.hash==='#spots'&&studyView23){
   el('enter10').click()
   el('follow23').click()
 }
 // Offline copy of the app itself. It never sees notes, photos or label text.
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
-</script><details><summary>OCR ライセンス</summary>Tesseract.js-core 5.1.1 / Tesseract OCR / tessdata_fast Japanese · Apache 2.0 · 組み込み用に連結・辞書を符号化<pre style="white-space:pre-wrap">
+// The rest of the headings' letters are taken from it, before a heading needs them.
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.fonts.load('1em "Shizuku Round"')).catch(()=>{}))
+</script><details><summary>使っているソフトの許諾</summary><p>見出しの書体　Noto Sans JP を加工 · SIL Open Font License 1.1（<a href="./font-license.txt">全文</a>）</p>Tesseract.js-core 5.1.1 / Tesseract OCR / tessdata_fast Japanese · Apache 2.0 · 組み込み用に連結・辞書を符号化<pre style="white-space:pre-wrap">
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/

@@ -22,7 +22,7 @@ const SkinPath26=(()=>{
   // Kept in step with the pages listed above. No product or brand is recommended.
   const wash=(pick,look,use='朝と夜、ぬるま湯で。こすらずに洗い、タオルで押さえるように拭きます。')=>({kind:'洗顔料',pick,look,use})
   const cream=(pick,look,use='朝と夜、洗顔後の肌が少し湿っているうちに塗ります。')=>({kind:'保湿剤',pick,look,use})
-  const block=(look=[],use='朝の保湿のあと、外出前に塗ります。')=>({kind:'日焼け止め',pick:'毎日使い続けやすい質感のもの',look:['SPF30以上','PA',...look],use})
+  const block=(look=[],use='朝の保湿のあと、外出前に塗ります。')=>({kind:'日焼け止め',pick:'毎日使い続けやすい質感のもの',look:['SPF30以上','PA+++以上',...look],use})
   const water=['グリセリン','ヒアルロン酸Na'],surface=['ジメチコン','ワセリン']
   const purposes={
     'グリセリン':'水分を保つ成分',
@@ -92,8 +92,10 @@ const SkinPath26=(()=>{
       keys:[],limit:'「防ぐ」は、今あるシミが消えるという意味ではありません。形や色、大きさが変わるシミは、化粧品を試す前に皮膚科に相談してください。',refs:['fade','quasi','sun']},
     uv:{name:'日焼け対策',sub:'外出時の紫外線が気になる',symbol:'sun',lead:'使う場面に合わせて日焼け止めを選ぶ',
       first:'普段の外出か、水に入る日かを考えます。日焼け止めは、個々の成分名よりも製品として測った紫外線防止の表示を見比べましょう。',
-      products:[{kind:'日焼け止め（ふだん用）',pick:'毎日使い続けやすい質感のもの',look:['SPF30以上','PA'],use:'朝、外出前に。屋外にいる日は2時間ごとを目安に塗り直します。'},
-        {kind:'日焼け止め（水や汗の日用）',pick:'水に強いもの',look:['UV耐水性','SPF・PA'],use:'水遊びや運動の日に。水や汗のあとは塗り直します。'}],
+      // From measured sunlight at Tsukuba. In Okinawa no month is weak; in Hokkaido October to March are.
+      products:[{kind:'日焼け止め（日差しの弱い11〜1月）',pick:'軽くて、落としやすいもの。SPFとPAの表示がある、日中用の乳液でも',look:['SPF15〜30','PA++以上'],use:'朝、外出前に。北海道では10〜3月が目安です。沖縄には、弱い時期がありません。'},
+        {kind:'日焼け止め（日差しの強い2〜10月）',pick:'必要な量を塗りやすい、乳液やジェル',look:['SPF30以上','PA+++以上'],use:'朝、外出前に2回に分けて。屋外にいる日は、2〜3時間おきに塗り直します。'},
+        {kind:'日焼け止め（海・山・スポーツの日）',pick:'水に強いもの',look:['SPF50以上','PA++++','UV耐水性★★'],use:'水や汗のあとは塗り直します。夜は、オイルなどのメイク落としで落とします。'}],
       skip:'使い切れない数をそろえること。水に入る予定がなければ、ふだん用の1本からで十分です。',
       keys:[],limit:'成分名からSPF・PAや耐水性を計算することはできません。塗り直すタイミングは製品の説明も確認してください。',refs:['sun','simple','fade']},
     start:{name:'何から始めればいい？',sub:'スキンケアの基本を知る',symbol:'leaf',lead:'洗う・保湿する・日差しから守る',

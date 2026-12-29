@@ -9,15 +9,15 @@ const LabGlass=(()=>{
     ['#fff2ed','#edbcb2','#bd705b','#853f34'],
     ['#f7f3ff','#c8bdd8','#8370a3','#564774']
   ]
-  const legend=['LOTION','SERUM','MILK','CREAM']
-  const mark=(size=28)=>`<svg width="${size}" height="${size}" viewBox="0 0 40 40" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 3C18 10 6 17 6 25a14 14 0 0 0 28 0C34 17 22 10 20 3Z"/><path d="M13 29c0-7 7-10 7-17 0 7 7 10 7 17M12 29q8-9 16 0"/></g></svg>`
+  const legend=['LOTION','SERUM','MILK','CREAM','WASH','SUN']
+  const mark=(size=28)=>`<svg width="${size}" height="${size}" viewBox="0 0 40 40" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 3C18 10 6 17 6 25a14 14 0 0 0 28 0C34 17 22 10 20 3Z"/><path d="M16.6 28.6q3.4 3 6.8 0"/></g><g fill="currentColor"><ellipse cx="14.6" cy="24" rx="1.7" ry="2.3"/><ellipse cx="25.4" cy="24" rx="1.7" ry="2.3"/></g></svg>`
   function bottle(kind,tone) {
     const id='gl'+(++seq),[pale,soft,deep,ink]=swatches[tone]
     const u=n=>'url(#'+id+n+')'
     const gradient=(n,values,vertical=false)=>`<linearGradient id="${id+n}" ${vertical?'x2="0%" y2="100%"':''}>${values.map(([offset,color,opacity=1])=>`<stop offset="${offset}%" stop-color="${color}" stop-opacity="${opacity}"/>`).join('')}</linearGradient>`
-    const [w,top,r,cap]=[[96,72,15,69],[108,115,22,72],[106,85,28,57],[151,157,16,146]][kind]
+    const [w,top,r,cap]=[[96,72,15,69],[108,115,22,72],[106,85,28,57],[151,157,16,146],[122,92,34,50],[80,96,24,58]][kind]
     const x=90-w/2,base=237,h=base-top, neck=90-cap/2
-    const capY=[15,70,47,116][kind]
+    const capY=[15,70,47,116,52,48][kind]
     const pill=kind===1
     const gls=gradient('g',[[0,ink,.77],[2,deep],[5,pale],[11,soft],[19,pale,.98],[28,pale,.95],[55,soft,.85],[76,soft],[90,deep,.84],[95,soft],[99,deep],[100,ink,.8]])
     const rim=gradient('r',[[0,deep,.8],[10,pale],[23,'#fff'],[56,soft],[87,deep],[97,pale],[100,ink]])
@@ -27,7 +27,7 @@ const LabGlass=(()=>{
     const cork=gradient('c',[[0,'#978e7d'],[5,'#d3cbbb'],[12,'#f6f0df'],[26,'#fffef7'],[57,'#f2eede'],[84,'#c6bda9'],[96,'#a69f8d'],[100,'#d6cdbe']])
     const labelY=top+h*(kind===3?.53:.57)
     const labelH=kind===3?52:kind===1?78:94
-    const lidH=top-capY-3
+    const lidH=top-capY-3, seal=kind===3?.16:.21
     const glass=`<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="${r}"/>`
     return `<svg xmlns="http://www.w3.org/2000/svg" class="slBottle" aria-hidden="true" viewBox="0 0 180 262">
     <defs>${gls+rim+lvl+light+brass+cork}
@@ -49,7 +49,7 @@ const LabGlass=(()=>{
       <rect x="${x+7}" y="${top+6}" width="${w*.25}" height="${h-20}" rx="9" fill="${u('h')}" opacity=".55"/>
       <rect x="${x+w-8}" y="${top+9}" width="2" height="${h-25}" rx="2" fill="#fff" opacity=".67"/>
       <g fill="${ink}" text-anchor="middle" font-family="Georgia,serif">
-        <text x="90" y="${labelY+(kind===3?0:-5)}" font-size="${kind===3?19:24}" letter-spacing="1">SL</text>
+        <path transform="translate(${90-50*seal} ${labelY+(kind===3?0:-5)-98*seal}) scale(${seal})" d="M50 6C44 22 18 44 18 66a32 32 0 0 0 64 0C82 44 56 22 50 6Z"/>
         <path d="M79 ${labelY+(kind===3?5:3)} h22" stroke="${ink}" stroke-width=".6"/>
         <text x="91" y="${labelY+16}" font-family="sans-serif" font-size="7" letter-spacing="2.2">${legend[kind]}</text>
       </g>

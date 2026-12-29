@@ -30,10 +30,15 @@ const LabNotebook=(()=>{
     const code=v=>typeof v==='string'&&/^[a-zA-Z0-9]{1,16}$/.test(v)
     const plain=o=>!!o&&typeof o==='object'&&!Array.isArray(o)
     const time=t=>Number.isSafeInteger(t)&&t>0&&t<9e12
-    const levels=o=>plain(o)&&Object.keys(o).length<=7&&Object.entries(o).every(([q,v])=>code(q)&&/^[0-3]$/.test(v)&&typeof v==='string')
+    const levels=o=>plain(o)&&Object.keys(o).length<=11&&Object.entries(o).every(([q,v])=>code(q)&&/^[0-3]$/.test(v)&&typeof v==='string')
+    // What was checked, one line each: which suggestion, for which concern, when, and what came of it.
+    const name=v=>typeof v==='string'&&/^[a-z]+(-[a-z]+)+$/.test(v)&&v.length<=24
+    const check=x=>only(x,['id','of','act','at','r','d'])&&name(x.id)&&code(x.of)&&code(x.act)&&time(x.at)&&['good','same','no','pass','back','turn','off'].includes(x.r)&&Number.isInteger(x.d)&&x.d>=0&&x.d<=400
     function validSkin(k,ids){
-      return only(k,['answers','verdicts','ng','plan','log'])&&plain(k.answers)&&plain(k.verdicts)&&
-        Object.keys(k.answers).length<=60&&Object.entries(k.answers).every(([q,v])=>code(q)&&(code(v)||unique(v)&&v.length<=12&&v.every(code)))&&
+      return only(k,['answers','verdicts','ng','plan','log','asked','checks','runs','walked'])&&['asked','walked'].every(t=>k[t]===undefined||time(k[t]))&&
+        (k.checks===undefined||Array.isArray(k.checks)&&k.checks.length<=40&&k.checks.every(check))&&
+        (k.runs===undefined||plain(k.runs)&&Object.keys(k.runs).length<=40&&Object.entries(k.runs).every(([id,t])=>name(id)&&time(t)))&&plain(k.answers)&&plain(k.verdicts)&&
+        Object.keys(k.answers).length<=90&&Object.entries(k.answers).every(([q,v])=>code(q)&&(code(v)||unique(v)&&v.length<=12&&v.every(code)))&&
         Object.entries(k.verdicts).every(([id,v])=>ids.includes(id)&&only(v,['v','r'])&&['good','ok','bad'].includes(v.v)&&unique(v.r)&&v.r.length<=12&&v.r.every(code))&&
         unique(k.ng)&&k.ng.length<=30&&k.ng.every(x=>dict.keySet.has(x))&&
         (k.plan===undefined?k.log===undefined:only(k.plan,['at','what','lv'])&&time(k.plan.at)&&code(k.plan.what)&&levels(k.plan.lv)&&Object.keys(k.plan.lv).length>0&&
@@ -89,6 +94,8 @@ const LabNotebook=(()=>{
       for(const b of items.filter(Boolean))for(const k of b.keys){
         const code=dict.idByName.get(k)
         const target=(code===undefined?memo:ids)[b.kind]
+        // A cleanser is rinsed off and a sunscreen is chosen by its label: neither is drawn.
+        if(!target)continue
         const value=code===undefined?k:code
         if(!target.includes(value))target.push(value)
       }

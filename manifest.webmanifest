@@ -1,14 +1,14 @@
 {
   "name": "SKIN LAB",
   "short_name": "SKIN LAB",
-  "description": "肌悩みからスキンケアの手がかりを探し、手持ちと購入候補の成分名・費用を比べる",
+  "description": "近い絵を選んで進める肌の相談。朝と夜の手順、見直す習慣、皮膚科やサロンで見せるシートまで",
   "lang": "ja",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#faf9f5",
-  "theme_color": "#faf9f5",
+  "background_color": "#bfeef6",
+  "theme_color": "#bfeef6",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},

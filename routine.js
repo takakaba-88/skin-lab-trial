@@ -8,6 +8,8 @@ const RoutineLab = (() => {
       const label = typeof value === 'number' ? names[value] : value
       if(label && value!==20) byLabel.set(k,label)
     }
+    // Names with a comma inside, swapped for the short one before a list is split.
+    const chains=[]
     // Common display names on international and Japanese ingredient lists.
     // Deliberately keep different salts, vitamin derivatives and ceramides apart.
     for(const [jp,en] of [
@@ -37,10 +39,38 @@ const RoutineLab = (() => {
       ['フェノキシエタノール','phenoxyethanol'],['メチルパラベン','methylparaben'],
       ['プロピルパラベン','propylparaben'],['エチルパラベン','ethylparaben'],
       ['リモネン','limonene'],['リナロール','linalool'],['ゲラニオール','geraniol'],
-      ['水','water|aqua|water (aqua)|aqua (water)|water/aqua|精製水']
+      ['水','water|aqua|water (aqua)|aqua (water)|water/aqua|精製水'],
+      // Sunscreen filters. The long names are those of the Japanese cosmetics standard,
+      // as printed on quasi-drugs.
+      ['メトキシケイヒ酸エチルヘキシル','ethylhexyl methoxycinnamate|octinoxate|メトキシケイヒ酸オクチル|パラメトキシケイ皮酸2-エチルヘキシル'],
+      ['オクトクリレン','octocrylene|2-シアノ-3,3-ジフェニルプロパ-2-エン酸2-エチルヘキシルエステル'],
+      ['t-ブチルメトキシジベンゾイルメタン',"butyl methoxydibenzoylmethane|avobenzone|4-tert-ブチル-4'-メトキシジベンゾイルメタン"],
+      ['エチルヘキシルトリアゾン','ethylhexyl triazone|2,4,6-トリス[4-(2-エチルヘキシルオキシカルボニル)アニリノ]-1,3,5-トリアジン'],
+      ['ジエチルアミノヒドロキシベンゾイル安息香酸ヘキシル','diethylamino hydroxybenzoyl hexyl benzoate|2-[4-(ジエチルアミノ)-2-ヒドロキシベンゾイル]安息香酸ヘキシルエステル'],
+      ['ビスエチルヘキシルオキシフェノールメトキシフェニルトリアジン','bis-ethylhexyloxyphenol methoxyphenyl triazine|2,4-ビス-[{4-(2-エチルヘキシルオキシ)-2-ヒドロキシ}-フェニル]-6-(4-メトキシフェニル)-1,3,5-トリアジン'],
+      ['メチレンビスベンゾトリアゾリルテトラメチルブチルフェノール',"methylene bis-benzotriazolyl tetramethylbutylphenol|2,2'-メチレンビス(6-(2H-ベンゾトリアゾール-2-イル)-4-(1,1,3,3-テトラメチルブチル)フェノール)|2,2'-メチレンビス(6-(2Hベンゾトリアゾール-2-イル)-4-(1,1,3,3-テトラメチルブチル)フェノール)"],
+      ['ポリシリコーン-15','polysilicone-15|ジメチコジエチルベンザルマロネート'],['トリスビフェニルトリアジン','tris-biphenyl triazine'],
+      ['サリチル酸エチルヘキシル','ethylhexyl salicylate|octisalate|サリチル酸オクチル'],['ホモサレート','homosalate|サリチル酸ホモメンチル'],
+      ['オキシベンゾン-3','benzophenone-3|oxybenzone|オキシベンゾン|2-ヒドロキシ-4-メトキシベンゾフェノン'],
+      ['オキシベンゾン-1','benzophenone-1'],['オキシベンゾン-4','benzophenone-4'],['オキシベンゾン-5','benzophenone-5'],['オキシベンゾン-9','benzophenone-9'],
+      ['フェニルベンズイミダゾールスルホン酸','phenylbenzimidazole sulfonic acid'],['テレフタリリデンジカンフルスルホン酸','terephthalylidene dicamphor sulfonic acid'],
+      ['ドロメトリゾールトリシロキサン','drometrizole trisiloxane'],['ジメチルPABAエチルヘキシル','ethylhexyl dimethyl paba|パラジメチルアミノ安息香酸2-エチルヘキシル'],
+      ['ジメトキシベンジリデンジオキソイミダゾリジンプロピオン酸エチルヘキシル','ethylhexyl dimethoxybenzylidene dioxoimidazolidine propionate|ジメトキシベンジリデンジオキソイミダゾリジンプロピオン酸2-エチルヘキシル'],
+      ['酸化亜鉛','微粒子酸化亜鉛|低温焼成酸化亜鉛'],['酸化チタン','titanium dioxide|微粒子酸化チタン'],['酸化鉄','iron oxides|黄酸化鉄|ベンガラ|黒酸化鉄'],
+      // What a cleanser washes with
+      ['石ケン素地','薬用石ケン素地'],['カリ石ケン素地','薬用カリ石ケン素地'],['カリ含有石ケン素地','カリウム含有石ケン素地'],['ヤシ脂肪酸K','potassium cocoate'],
+      ['ラウリン酸K','potassium laurate'],['ミリスチン酸K','potassium myristate'],['パルミチン酸K','potassium palmitate'],['ステアリン酸K','potassium stearate'],
+      ['ラウリン酸','lauric acid'],['ミリスチン酸','myristic acid'],['パルミチン酸','palmitic acid'],['水酸化K','potassium hydroxide'],
+      ['ココイルグリシンK','potassium cocoyl glycinate'],['ココイルグリシンNa','sodium cocoyl glycinate'],['ココイルグルタミン酸Na','sodium cocoyl glutamate'],
+      ['ココイルグルタミン酸2Na','disodium cocoyl glutamate'],['ココイルグルタミン酸K','potassium cocoyl glutamate'],['ココイルグルタミン酸TEA','tea-cocoyl glutamate'],
+      ['ラウロイルグルタミン酸Na','sodium lauroyl glutamate'],['ラウロイルメチルアラニンNa','sodium lauroyl methylaminopropionate'],['ラウロイルアスパラギン酸Na','sodium lauroyl aspartate'],
+      ['ココイルメチルタウリンNa','sodium methyl cocoyl taurate'],['コカミドプロピルベタイン','cocamidopropyl betaine'],['ラウリル硫酸Na','sodium lauryl sulfate'],['オレフィン(C14-16)スルホン酸Na','sodium c14-16 olefin sulfonate']
     ]){
       const canonical = byLabel.get(normalize(jp)) || jp
-      for(const a of [jp,...en.split('|')]) byLabel.set(normalize(a),canonical)
+      for(const a of [jp,...en.split('|')]){
+        byLabel.set(normalize(a),canonical)
+        if(a.includes(','))chains.push([new RegExp(a.replace(/[^\w\s]/g,c=>c.charCodeAt()<128?'\\'+c:c),'gi'),canonical])
+      }
     }
     const keys=unique([...byLabel.values()])
     const idByName = new Map(names.map((n,i)=>[n,i]).filter(([,i])=>i!==20))
@@ -85,7 +115,8 @@ const RoutineLab = (() => {
         }
         remember(item,key,null)
       }
-      const source=String(text).slice(0,12000).normalize('NFKC')
+      const whole=String(text).slice(0,12000).normalize('NFKC').replace(/[−‒‐–]/g,'-')
+      const source=chains.reduce((t,[long,short])=>t.replace(long,()=>short),whole)
         .replace(/(?:^|[【\[\n、,;])\s*(?:その他の成分|有効成分|全成分|配合成分|成分|ingredients)\s*[:】\]]?/gi,'、')
         .replace(/[−‒‐–]/g,'-')
         .replace(/\b1,\s*(?=[234]\s*-)|N,\s*(?=N-)|C13,\s*(?=14\))/gi,m=>m.split(',')[0]+'，')
@@ -192,7 +223,7 @@ const RoutineLab = (() => {
     return !!x && Object.keys(x).every(k=>['id','title','kind','tone','price','days','omitted','keys'].includes(k)) &&
       typeof x.id==='string' && /^[a-zA-Z0-9_-]{1,40}$/.test(x.id) &&
       typeof x.title==='string' && x.title.trim().length>0 && x.title.length<=36 &&
-      Number.isInteger(x.kind) && x.kind>=0 && x.kind<=3 &&
+      Number.isInteger(x.kind) && x.kind>=0 && x.kind<=5 &&
       Number.isInteger(x.tone) && x.tone>=0 && x.tone<=5 &&
       (x.price===null || Number.isInteger(x.price)&&x.price>=0&&x.price<=9999999) &&
       (x.days===null || Number.isInteger(x.days)&&x.days>=1&&x.days<=3650) &&
