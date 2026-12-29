@@ -2,7 +2,7 @@
 // Only a confirmed comparison can temporarily replace the simulator's ingredients.
 // Address of the feedback form. tools/trial-build.cjs fills it in for the trial;
 // while it is empty no feedback link appears.
-const FEEDBACK=''
+const FEEDBACK='https://docs.google.com/forms/d/e/1FAIpQLSccLPKuZqym0SMWQ5rBjvBOsCzQ-99FfQYdrhBzpXB0K-WX7A/viewform'
 function startStudio24() {
   const dict=routineDict24, book=LabNotebook, lib=book.make(dict)
   const {bottle,mark,swatches}=LabGlass
