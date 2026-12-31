@@ -104,17 +104,19 @@ const SkinDiary=(()=>{
     }
     function check(){
       const keys=order(),n=draft.step,total=keys.length+2,say=n===0?'おかえりなさい。今日の肌を、見せてください。':n<keys.length?'ありがとうございます。次はこちら。':n===keys.length?'続けてみて、どうでしたか？':'最後の質問です。'
-      const open_=`<div class="ask27"><div class="talk31"><div data-drop="${tone()}" data-smile=".8"></div><p class="say31" role="status">${say}</p></div><div class="card31"><p class="chapter28"><b>今日の肌</b><span>${n+1} / ${total}</span></p><div class="bar27"><progress max="${total}" value="${n+1}" aria-label="記録の進み具合"></progress></div>`
-      const prev='<div class="foot31">'+(n?btn('prev28','前の質問','link24'):'')+'</div></div></div>'
+      const open_=`<div class="ask27"><div class="talk31"><div data-drop="${tone()}" data-smile=".8"></div><p class="say31" role="status">${say}</p></div><div class="card31"><p class="chapter28"><b>今日の肌</b><span>${n+1} / ${total}</span></p><div class="bar27"><progress max="${total}" value="${n+1}" aria-label="記録の進み具合"></progress></div><div class="step31" data-q="${n}">`
+      const prev='</div><div class="foot31">'+(n?btn('prev28','前の質問','link24'):'')+'</div></div></div>'
       if(n<keys.length){
         const k=keys[n]
-        return `${open_}<h3>${names[k]}は、今どのくらい？</h3><p class="meta">いちばん近い絵を選んでください。始めたときの答えは、記録した後に見比べられます。</p>
+        return `${open_}<h3 tabindex="-1">${names[k]}は、今どのくらい？</h3><p class="meta">いちばん近い絵を選んでください。始めたときの答えは、記録した後に見比べられます。</p>
           <div class="pics27">${[zero,...SkinKarte.questions[k+'L'].o].map(([v,t])=>btn('pick28',picture(k,v)+'<span>'+t+'</span>','pic27',v,'aria-pressed="'+(draft.lv[k]===v)+'"')).join('')}</div>${prev}`
       }
-      if(n===keys.length)return `${open_}<h3>「${starts[skin().plan.what]}」は続けられましたか？</h3><div class="opts27">${uses.map(([v,t])=>btn('pick28',t,'opt27',v,'aria-pressed="'+(draft.use===v)+'"')).join('')}</div>${prev}`
-      return `${open_}<h3>困ったことはありましたか？</h3><div class="opts27">${troubles.map(([v,t])=>btn('pick28',t,'opt27',v,'aria-pressed="'+draft.bad.includes(v)+'"')).join('')}</div>
-        <div class="go31">${btn('save28','記録する','main24 full','',draft.bad.length?'':'disabled')}</div>${prev}`
+      if(n===keys.length)return `${open_}<h3 tabindex="-1">「${starts[skin().plan.what]}」は続けられましたか？</h3><div class="opts27">${uses.map(([v,t])=>btn('pick28',t,'opt27',v,'aria-pressed="'+(draft.use===v)+'"')).join('')}</div>${prev}`
+      return `${open_}<h3 tabindex="-1">困ったことはありましたか？</h3><div class="opts27">${troubles.map(([v,t])=>btn('pick28',t,'opt27',v,'aria-pressed="'+draft.bad.includes(v)+'"')).join('')}</div>
+        </div><div class="go31">${btn('save28','記録する','main24 full','',draft.bad.length?'':'disabled')}</div>${prev.slice(6)}`
     }
+    // The pictures of the next pages, so that they are at hand when their turn comes.
+    const ahead=()=>skin().plan?order().slice(draft?draft.step+1:0).flatMap(k=>['0','1','2','3'].map(v=>SkinKarte.pictureFile(k+'L',v))):[]
     const tone=()=>draft?order()[draft.step]||'pores':'pores'
     // The day the first suggestion is to be checked, while it is still ahead.
     const checkDay=()=>{const at=karte.checkAt();return at>now()?at:0}
@@ -144,7 +146,7 @@ const SkinDiary=(()=>{
         ${mark&&mark>day?btn('ics28',icon('download',18)+'30・60・90日をカレンダーに入れる','minor full'):''}
         ${btn('renew28','新しく始め直す','link24 full')}</div>`
     }
-    return {view,check,tone,open,pick,previous,save,begin,learned,drafting:()=>!!draft,forget:()=>{draft=null},
+    return {view,check,ahead,tone,open,pick,previous,save,begin,learned,drafting:()=>!!draft,forget:()=>{draft=null},
       drop:at=>{state().skin.log=log().filter(x=>x.at!==at)},renew:()=>{delete state().skin.plan;delete state().skin.log},ics:()=>calendar(skin().plan,checkDay())}
   }
   return {dayOf,judge,nextMark,calendar,starts,troubles,sides,lesson,create}

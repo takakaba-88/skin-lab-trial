@@ -649,7 +649,8 @@ const SkinKarte=(()=>{
     const k=id.slice(0,-1)
     return id==='care'?(v==='none'?'cheek-0':v+'-2'):id.endsWith('W')?v+'-0':!id.endsWith('L')?(v==='red'?'bump':v):v==='0'?(plain[k]||'cheek')+'-0':k+'-'+v
   }
-  const picture=(id,v)=>`<img src="p-${pictureName(id,v)}.webp" width="340" height="340" alt="" decoding="async">`
+  const pictureFile=(id,v)=>'p-'+pictureName(id,v)+'.webp'
+  const picture=(id,v)=>`<img src="${pictureFile(id,v)}" width="340" height="340" alt="" decoding="sync">`
   const seats=[[.5,.47],[.3,.35],[.7,.6],[.36,.68],[.68,.3],[.2,.55],[.55,.78],[.82,.45],[.45,.2],[.17,.22],[.85,.77],[.27,.85],[.62,.45],[.4,.52],[.76,.17],[.12,.72],[.9,.3],[.55,.32],[.33,.2],[.48,.64],[.7,.86],[.23,.44],[.6,.12],[.8,.62],[.1,.4],[.42,.9],[.92,.6],[.35,.08],[.63,.7],[.25,.67]]
   function dab(c,x,y,rx,ry,color,alpha,hard=0){
     c.save();c.translate(x,y);c.scale(rx,ry)
@@ -806,16 +807,18 @@ const SkinKarte=(()=>{
       const known=ch===2&&opening&&guest()!=='sheet'&&!SkinClinic.sore(answers())?SkinType.line(SkinType.read(answers())):''
       const say=mode==='one'?'ここだけ、直しましょう。':opening?(ch===1?(lost?'わかりました。':easy(answers())?'困りごとは、ないのですね。':names+'ですね。')+'次は、あなたの肌タイプを確かめます。':ch===2?(known||'ありがとうございます。')+'次は、きっかけと普段の習慣を教えてください。':ch===3?'ありがとうございます。次は、日差しのことを。'+(guest()==='sheet'?'':'日焼け止めを、数値と種類まで選びます。'):'あと少しです。最後に、合うもの・合わないものを確かめます。'):spoken?.text||(at?'つづきから聞かせてください。':'こんにちは。今日の肌のこと、聞かせてください。')
       return `<div class="ask27"><div class="talk31"><div data-drop="${tone('ask')}" data-smile="${id==='alarm'?0:at?.7:1}"></div><p class="say31" role="status">${say}${!opening&&spoken?.change?'<small><b>手順に反映</b>'+spoken.change+'</small>':''}</p></div>
-        <div class="card31"><p class="chapter28"><b>${ch+1} / ${chapters.length}　${chapters[ch][0]}</b><span>${picked(answers()).length?at+1+' / '+all.length:at+1+'問目'}</span></p>
+        <div class="card31"><p class="chapter28"><b>${ch+1} / ${chapters.length}　${chapters[ch][0]}</b><span>${at&&picked(answers()).length?at+1+' / '+all.length:at+1+'問目'}</span></p>
         <div class="bar27"><progress max="${all.length}" value="${at+1}" aria-label="質問の進み具合"></progress></div>
-        ${guest()&&!at?'<p class="meta told31">答えるのは自由です。答えは、この端末の中だけで1枚のシートにまとめ、終わると消します。外へは送りません。</p>':''}<h3 tabindex="-1">${title}</h3>${note?'<p class="meta">'+note+'</p>':''}
+        <div class="step31" data-q="${id+(fold?'-':'')}">${guest()&&!at?'<p class="meta told31">答えるのは自由です。答えは、この端末の中だけで1枚のシートにまとめ、終わると消します。外へは送りません。</p>':''}<h3 tabindex="-1">${title}</h3>${note?'<p class="meta">'+note+'</p>':''}
         <div class="${q.pic?'pics27':'opts27'}" role="group" aria-label="${title}">${rows.map(([v,label])=>
           btn('ans27',(q.pic?picture(id,v)+'<span>'+label.replace(/・/g,'・<wbr>'):'<span>'+label)+'</span>'+order(v),q.pic?'pic27':'opt27',v,'aria-pressed="'+now.includes(v)+'"')).join('')}${below.map(last).join('')}</div>
         ${id==='care'&&lost?'<div class="near53"><p>もしかして、この言い方なら近いですか？</p><div>'+byWord.map(([t,k])=>btn('ans27','<span>'+t.replace(/・/g,'・<wbr>')+'</span><small>'+concerns[k].name.replace('・','・<wbr>')+'へ</small>','chip',k)).join('')+'</div><p class="meta">どれも違うときは、このまま「次へ」。手がかりから、一緒に探します。</p></div>':''}
-        ${q.pic?'<p class="art31">AIで作った架空の肌です。近いものを選ぶための目安で、診断ではありません。</p>':''}
+        ${q.pic?'<p class="art31">AIで作った架空の肌です。近いものを選ぶための目安で、診断ではありません。</p>':''}</div>
         ${q.multi&&!fold?'<div class="go31">'+btn('next27',mode==='one'?'決定':now.length||firm?'次へ':'選ばずに次へ','main24 full','',now.length||!firm?'':'disabled')+'</div>':''}
         <div class="foot31">${at&&mode!=='one'?btn('prev27','前の質問','link24'):'<span></span>'}${!firm&&!q.multi&&(mode==='one'||now.length||!q.pass||passed(answers(),id))?btn('next27',mode==='one'?'変えずに戻る':now.length||passed(answers(),id)?'次の質問':id==='age'?'答えない・とばす':q.o.some(([,t])=>/わからない/.test(t))?'この質問をとばす':'わからない・とばす','link24'):''}</div></div></div>`
     }
+    // The pictures of the next questions, so that they are at hand when their turn comes.
+    const ahead=(from=at+1)=>steps().slice(from).filter(id=>questions[id].pic).slice(0,3).flatMap(id=>questions[id].o.filter(([v])=>v!=='other'&&!retired(id,v)).map(([v])=>pictureFile(id,v)))
     const left=()=>steps().filter(id=>unsaid(answers(),id)).length
     function home(){
       const l=learn(items(),skin()),any=l.rated.length||l.ng.length,r=has_()?result():null,today=r?due(r):[],lead=today[0]||r?.insight?.lead
@@ -1167,10 +1170,10 @@ const SkinKarte=(()=>{
     }
     // Back on the first page the reply has been read. On the day of a check the reading opens first.
     const waiting=()=>has_()?due(result()).map(x=>x.id):[],opened=()=>{reply=null;if(waiting().length)part='read'}
-    return {result,jump,turnSheet,turned,remember,knows,checkAt,check,earlySheet,notDone,returned,opened,waiting,home,ask,karte,sheet,sheetPage,urgent:()=>SkinClinic.urgent(answers(),{btn,guest:!!guest()}),tone,setPart,change,learnView,rateSheet,notice,memo,doctorMemo,start,choose,forward,backward,setVerdict,react,setDay,setMonth,setZone,drawChange,done:has_,
+    return {result,jump,turnSheet,turned,remember,knows,checkAt,check,earlySheet,notDone,returned,opened,waiting,home,ask,ahead,karte,sheet,sheetPage,urgent:()=>SkinClinic.urgent(answers(),{btn,guest:!!guest()}),tone,setPart,change,learnView,rateSheet,notice,memo,doctorMemo,start,choose,forward,backward,setVerdict,react,setDay,setMonth,setZone,drawChange,done:has_,
       choosePre:v=>edit(s=>s.answers=answer(s.answers,'pre',v)),reset:()=>{at=0;mode='walk';part='read';spoken=null;warned=false;anew=false;held=null;reply=null;day=90;zone=0},
       addNg:k=>edit(s=>{if(!s.ng.includes(k)&&s.ng.length<30)s.ng.push(k)}),dropNg:k=>edit(s=>s.ng=s.ng.filter(x=>x!==k)),
       forget:()=>{edit(s=>{s.answers={};for(const k of ['plan','log','asked','checks','runs','walked'])delete s[k]});at=0;part='read';spoken=null;anew=false;held=null;reply=null},sync:()=>{at=Math.min(at,steps().length-1)}}
   }
-  return {early,places,concerns,questions,chapters,effects,reactions,verdictNames,flow,answer,done,learn,clue,risk,read,summary,labelOf,toProfile,forecast,pictureName,picture,create}
+  return {early,places,concerns,questions,chapters,effects,reactions,verdictNames,flow,answer,done,learn,clue,risk,read,summary,labelOf,toProfile,forecast,pictureName,pictureFile,picture,create}
 })()

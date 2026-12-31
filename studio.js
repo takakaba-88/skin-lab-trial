@@ -229,8 +229,10 @@ function startStudio24() {
     else return
     toast(storageWarning||'別の画面での変更を反映しました。')
   }
-  function openSheet(title,content){
-    sheet.innerHTML=joined(`<div class="sheetHead"><h2 tabindex="-1" id="s24sheetTitle">${esc(title)}</h2>${btn('dismiss',icon('close'),'plain square','','aria-label="閉じる"')}</div><div class="sheetContents">${content}</div>`)
+  function openSheet(title,content,stay=false){
+    stay=stay&&sheet.open
+    draw(sheet,joined(`<div class="sheetHead"><h2 tabindex="-1" id="s24sheetTitle">${esc(title)}</h2>${btn('dismiss',icon('close'),'plain square','','aria-label="閉じる"')}</div><div class="sheetContents">${content}</div>`),stay)
+    if(stay)return
     if(!sheet.open)sheet.showModal()
     sheet.scrollTop=0
     el('s24sheetTitle').focus({preventScroll:true})
@@ -296,6 +298,10 @@ function startStudio24() {
     el('read24').onclick=()=>openSheet('成分の研究',readingList())
     greet()
     updateLaunch()
+    // The pictures of the first question come from the offline copy, once there is one: nothing more to load.
+    const copied=navigator.serviceWorker,early=()=>setTimeout(()=>{if(!karte.done())warm(karte.ahead(0))},400)
+    if(copied?.controller)early()
+    else copied?.addEventListener('controllerchange',early,{once:true})
     const launch=document.createElement('button')
     launch.id='notebook24'
     launch.innerHTML=icon('compare',17)+'コスメ比較'
@@ -348,6 +354,13 @@ function startStudio24() {
   const diary=SkinDiary.create({btn,icon,esc,state:()=>state,karte,date})
   const match=SkinMatch.create({btn,icon,esc,bottle,state:()=>state,items:()=>state.items,karte,voice})
   // Asked once, at the moment there is something worth keeping.
+  // The result is seen before it is asked about. The question waits while something else is open,
+  // and is still put when the visitor has already gone on: answers that are not kept are lost.
+  let offering=0
+  function offerLater(title){
+    clearTimeout(offering)
+    offering=setTimeout(()=>{if(sheet.open||['ask','editor'].includes(screen))offerLater(title);else offerKeep(title)},1600)
+  }
   function offerKeep(title){
     if(persisted||counter)return
     openSheet(title,`<p>この端末に残すと、次に開いたときも続きから使えます。残さない場合は、ページを閉じると消えます。</p>
@@ -370,12 +383,15 @@ function startStudio24() {
   }
   function moveAsk(step){
     if(step==='full')toast('選べるのは3つまでです。外すと選び直せます。')
-    else if(step==='done'){persist();updateLaunch();screen=counter?.mode==='sheet'?'sheet':'karte';render();offerKeep('答えを残しますか？')}
+    else if(step==='done'){persist();updateLaunch();screen=counter?.mode==='sheet'?'sheet':'karte';render();offerLater('答えを残しますか？')}
     else if(step==='alarm'){persist();go('urgent',true)}
     else if(step==='stay'){
       // Other words for a concern open below the line just pressed: they are brought into sight.
+      // Once one of them is taken they close, and the picture it stands for is shown.
       const open=body.querySelector('.near53');refresh()
-      if(!open)body.querySelector('.near53')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+      const near=body.querySelector('.near53'),taken=open&&!near&&body.querySelector('.pic27[aria-pressed=true]')
+      taken?.focus({preventScroll:true})
+      if(taken||near&&!open)(taken||near).scrollIntoView({block:taken?'center':'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
     }
     else if(step==='offer'){
       persist();render()
@@ -475,8 +491,10 @@ function startStudio24() {
     if(!SkinClinic.modes.some(([mode])=>mode===kept?.mode))return
     takeCounter(kept.mode)
     Object.assign(counter,{no:SkinClinic.cleanNo(kept.no),lost:kept.live===true})
-    pop.showModal();go('counterEnd')
+    unveil();go('counterEnd')
   }
+  // The window opens in the colour of its page at once. Fading in from white is a flash.
+  function unveil(){pop.classList.add('opening31');pop.showModal()}
   function openStudio(which){
     from=el('cover').hidden?'home':'cover'
     pause()
@@ -487,7 +505,7 @@ function startStudio24() {
     }
     activeList='added'
     scrollStack=[]
-    if(!pop.open)pop.showModal()
+    if(!pop.open)unveil()
     if(which==='goals'){path26.reset();go('goals')}
     else if(which==='counter')go('counter')
     else if(which==='diary')go('diary')
@@ -524,28 +542,61 @@ function startStudio24() {
     if(prev){screen=prev.screen;render(prev.top)}
     else closeStudio()
   }
-  function render(top=0){
+  // Drawing in place. What has not changed stays on the page, so no picture blinks, nothing slides
+  // in again, and the pressed button keeps the focus. A part named by data-q is new for a new question.
+  const alike=(x,y)=>x.nodeType===y.nodeType&&x.nodeName===y.nodeName&&(x.nodeType!==1||x.classList[0]===y.classList[0]&&['id','src','data-q','data-do','data-value'].every(k=>x.getAttribute(k)===y.getAttribute(k)))
+  function patch(old,fresh){
+    let at=old.firstChild
+    const cut=until=>{while(at!==until){const gone=at;at=at.nextSibling;gone.remove()}}
+    for(const want of [...fresh.childNodes]){
+      let hit=at
+      if(want.nodeType===1)while(hit&&!alike(hit,want))hit=hit.nextSibling
+      else if(hit&&!alike(hit,want))hit=null
+      if(!hit){old.insertBefore(want,at);continue}
+      cut(hit);at=hit.nextSibling
+      if(hit.nodeType!==1){if(hit.data!==want.data)hit.data=want.data;continue}
+      for(const {name,value} of [...want.attributes])if(hit.getAttribute(name)!==value)hit.setAttribute(name,value)
+      // What the visitor has opened stays open.
+      for(const {name} of [...hit.attributes])if(!want.hasAttribute(name)&&!(name==='open'&&hit.nodeName==='DETAILS'))hit.removeAttribute(name)
+      if(hit.hasAttribute('data-drop'))continue
+      patch(hit,want)
+      if(['INPUT','TEXTAREA'].includes(hit.nodeName)){if(hit.value!==want.value)hit.value=want.value;if(hit.checked!==want.checked)hit.checked=want.checked}
+    }
+    cut(null)
+  }
+  function draw(box,html,stay){
+    if(!stay){box.innerHTML=html;return}
+    const page=document.createElement('template');page.innerHTML=html;patch(box,page.content)
+  }
+  // Pictures are read before their question comes. A late one leaves a hole and then jumps in.
+  const atHand=new Map()
+  const warm=files=>{for(const file of files)if(!atHand.has(file)){const image=new Image();atHand.set(file,image);image.src=file;image.decode().catch(()=>atHand.delete(file))}}
+  // still: the same screen after a choice on it. Otherwise a new screen, or the next question on the same card.
+  function render(top=0,still=false){
     el('s24toast').hidden=true
-    const sub=scrollStack.length>0,drop=pop.dataset.screen===screen
+    const sub=scrollStack.length>0,same=pop.dataset.screen===screen&&screen!=='editor',stay=still&&same,step=!still&&same&&['ask','check'].includes(screen),kept=stay||step,was=document.activeElement
     pop.dataset.screen=screen
-    pop.dataset.tone=({shop:'shine',learn:'acne',diary:'pores',result:'lines',shelf:'lines',history:'lines',pick:'lines',details:'lines',editor:'shine',counter:'pores',counterEnd:'pores'})[screen]||(screen==='check'?diary.tone():karte.tone(screen))
+    // The colour of the page waits for the next question, so nothing large changes while a visitor is choosing.
+    if(!(stay&&screen==='ask'))pop.dataset.tone=({shop:'shine',learn:'acne',diary:'pores',result:'lines',shelf:'lines',history:'lines',pick:'lines',details:'lines',editor:'shine',counter:'pores',counterEnd:'pores'})[screen]||(screen==='check'?diary.tone():karte.tone(screen))
     const titles=pageName()
-    el('s24top').innerHTML=`<div class="cap24">${sub?btn('back',icon('back',23),'plain square','','aria-label="戻る"'):mark(28)}<h2 id="s24title" tabindex="-1">${titles}</h2>
+    draw(el('s24top'),`<div class="cap24">${sub?btn('back',icon('back',23),'plain square','','aria-label="戻る"'):mark(28)}<h2 id="s24title" tabindex="-1">${titles}</h2>
     ${screen==='result'&&isDemo&&!snapshot?'<span class="sampleTag">見本</span>':''}
-    ${counter?.live?(counter.no?'<span class="sampleTag">No.'+counter.no+'</span>':'')+btn('close','終了','end31'):btn('close',icon('close',22),'plain square','','aria-label="閉じる"')}</div>`
-    body.innerHTML=joined(({urgent:karte.urgent,sheet:karte.sheet,counter:()=>SkinClinic.setup({btn,...draft,own:hasNotes()}),counterEnd:()=>SkinClinic.over({btn,no:counter.no,lost:counter.lost}),goals:()=>karte.home()+'<details class="more27 basics28"><summary>相談をせずに、悩みごとの基本を読む</summary>'+path26.goals()+'</details>',diary:()=>diary.view()+storagePanel(),check:diary.check,ask:karte.ask,karte:()=>karte.karte()+storagePanel(),change:karte.change,learn:()=>karte.learnView()+storagePanel(),advice:path26.advice,checked:()=>karte.notice(path26.item()?.keys||[])+path26.checked(),shop:match.view,result:resultView,shelf:shelfView,history:historyView,pick:pickView,editor:editorView,details:detailsView})[screen]())
+    ${counter?.live?(counter.no?'<span class="sampleTag">No.'+counter.no+'</span>':'')+btn('close','終了','end31'):btn('close',icon('close',22),'plain square','','aria-label="閉じる"')}</div>`,kept)
+    draw(body,joined(({urgent:karte.urgent,sheet:karte.sheet,counter:()=>SkinClinic.setup({btn,...draft,own:hasNotes()}),counterEnd:()=>SkinClinic.over({btn,no:counter.no,lost:counter.lost}),goals:()=>karte.home()+'<details class="more27 basics28"><summary>相談をせずに、悩みごとの基本を読む</summary>'+path26.goals()+'</details>',diary:()=>diary.view()+storagePanel(),check:diary.check,ask:karte.ask,karte:()=>karte.karte()+storagePanel(),change:karte.change,learn:()=>karte.learnView()+storagePanel(),advice:path26.advice,checked:()=>karte.notice(path26.item()?.keys||[])+path26.checked(),shop:match.view,result:resultView,shelf:shelfView,history:historyView,pick:pickView,editor:editorView,details:detailsView})[screen]()),kept)
     el('s24tabs').hidden=sub||!!counter||['editor','counter'].includes(screen)
-    el('s24tabs').innerHTML=[['goals','相談','drop'],['diary','肌の記録','note'],['shelf','コスメ','shelf'],['result','比較','compare']].map(([id,label,g])=>btn('tab',icon(g,22)+label,'tab24',id,'aria-pressed="'+(screen===id||id==='result'&&screen==='history')+'"')).join('')
+    draw(el('s24tabs'),[['goals','相談','drop'],['diary','肌の記録','note'],['shelf','コスメ','shelf'],['result','比較','compare']].map(([id,label,g])=>btn('tab',icon(g,22)+label,'tab24',id,'aria-pressed="'+(screen===id||id==='result'&&screen==='history')+'"')).join(''),kept)
     if(screen==='editor')bindEditor()
     if(screen==='change')paintChange()
     const tone=pop.dataset.tone
     tint(['ask','check','karte','urgent','sheet'].includes(screen)?SkinDrop.tones[tone].field:'#f4f3fb')
     SkinDrop.mount(body,{tone})
-    if(screen==='ask'&&drop){if(top)SkinDrop.nod(.7);else SkinDrop.feed(tone)}
-    el('s24title').focus({preventScroll:true})
+    warm(screen==='ask'?karte.ahead():screen==='goals'&&!karte.done()?karte.ahead(0):['diary','check'].includes(screen)?diary.ahead():[])
+    if(screen==='ask'&&same){if(stay)SkinDrop.nod(.7);else SkinDrop.feed(tone)}
+    if(!stay||was!==document.body&&!was?.isConnected)(step&&body.querySelector('.card31 h3')||el('s24title')).focus({preventScroll:true})
     body.scrollTop=top
+    if(pop.classList.contains('opening31')){void getComputedStyle(pop).backgroundColor;pop.classList.remove('opening31')}
   }
-  function refresh(){render(body.scrollTop)}
+  function refresh(){render(body.scrollTop,true)}
   // The large bottles are the controls. The first read is always about labels,
   // and the optional simulation stays below the factual comparison.
   function bottleCard(b,slot){
@@ -851,7 +902,7 @@ function startStudio24() {
   function shelfRow(b,action='manage',value=b.id){
     return btn(action,bottle(b.kind,b.tone)+'<span><b>'+esc(b.title)+'</b><small>'+flavor(b)+(b.omitted?' ・ 未照合 '+b.omitted+'件':'')+'</small></span><span class="rowPrice">'+shortCost(RoutineLab.monthly(b))+'</span>','bottleRow',value)
   }
-  const openRating=id=>openSheet(byId(id).title,karte.rateSheet(id))
+  const openRating=(id,stay)=>openSheet(byId(id).title,karte.rateSheet(id),stay)
   function openManager(id){
     const x=byId(id)
     if(!x)return
@@ -1137,6 +1188,7 @@ function startStudio24() {
       const found=dict.search(e.target.value).filter(k=>!v.checked.all.includes(k))
       el('s24match').innerHTML=!e.target.value?'':found.length?found.slice(0,12).map(k=>btn('append',icon('plus',14)+esc(k),'chip',k)).join(''):'<span class="meta">未追加の候補はありません。</span>'
     }
+    cleanPhoto()
     reader=LabReader.attach(body,{getText:()=>v.raw,onBusy:value=>{v.busy=value;if(v.checked)showSummary()},onText:t=>{
       setRaw(t);el('s24readerMsg').scrollIntoView({block:'start',behavior:'instant'})
     }})
@@ -1431,8 +1483,8 @@ function startStudio24() {
       case 'forget27':
         confirmSheet('相談の回答を消しますか？','肌の記録も一緒に消えます。登録したコスメと評価は残ります。','回答を消す',()=>{karte.forget();persist();updateLaunch();go('goals')});break
       case 'rate27':openRating(v);break
-      case 'verdict27':{const [id,x]=v.split(' ');karte.setVerdict(id,x);persist();openRating(id);break}
-      case 'react27':{const [id,x]=v.split(' ');karte.react(id,x);persist();openRating(id);break}
+      case 'verdict27':{const [id,x]=v.split(' ');karte.setVerdict(id,x);persist();openRating(id,true);break}
+      case 'react27':{const [id,x]=v.split(' ');karte.react(id,x);persist();openRating(id,true);break}
       case 'rated27':dismiss();refresh();break
       case 'addNg27':karte.addNg(v);persist();refresh();break
       case 'unng27':karte.dropNg(v);persist();refresh();break

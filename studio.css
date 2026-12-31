@@ -23,7 +23,7 @@ body:has(#cover.landing:not([hidden])){background:var(--paper)}
 #cover.landing,#studio24,#s24sheet,#s24return {color:var(--sl-ink);font:400 1rem/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic Medium",Meiryo,system-ui,sans-serif;letter-spacing:.01em;text-rendering:optimizeLegibility;overflow-wrap:anywhere;word-break:auto-phrase;line-break:strict}
 :is(#studio24,#s24sheet,#cover.landing,#s24return) :is(button,input,textarea,summary,a,label){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :is(#studio24,#s24sheet,#cover.landing,#s24return) :is(button,a,summary,input,textarea):focus-visible{outline:3px solid #6a43e8;outline-offset:3px}
-:is(#studio24,#s24sheet,#cover.landing,#s24return) :is(button,a){transition:background-color .14s,box-shadow .18s,transform .16s}
+:is(#studio24,#s24sheet,#cover.landing,#s24return) :is(button,a){transition:background-color .16s,color .16s,box-shadow .18s,transform .16s}
 :where(#studio24,#s24sheet,#cover.landing,#s24return) button:active:not(:disabled){transform:scale(.985)}
 :where(#studio24,#s24sheet,#cover.landing,#s24return) button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:0;gap:7px;padding:9px 13px;color:inherit;border-radius:14px;font:.95rem/1.5 var(--round);background:#fff;letter-spacing:.01em}
 :is(#studio24,#s24sheet,#cover.landing,#s24return) button svg:not(.slBottle){flex:none}
@@ -62,6 +62,7 @@ body>details:last-of-type pre{text-align:left;overflow-wrap:anywhere}
 #studio24,#s24sheet{padding:0;margin:auto;border:0;background:var(--paper);color:var(--ink);overscroll-behavior:contain;box-shadow:0 32px 100px #1b184040;max-width:100vw}
 /* It fills every screen; on a tablet or a desk the text keeps one readable column. */
 #studio24{inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none;overflow:hidden;--pad:max(clamp(14px,4.5vw,30px),calc(50vw - 340px));transition:background-color .5s}
+#studio24.opening31{transition:none}
 #studio24::backdrop,#s24sheet::backdrop{background:rgba(27,24,64,.5)}
 #studio24 .spire{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;width:100%;position:relative}
 #s24top,.sheetHead{padding:calc(10px + env(safe-area-inset-top)) var(--pad) 8px}
@@ -79,8 +80,11 @@ body>details:last-of-type pre{text-align:left;overflow-wrap:anywhere}
 #s24sheet .sheetHead .plain{background:var(--paper)}
 #s24sheet .sheetContents{padding:10px var(--pad) calc(24px + env(safe-area-inset-bottom))}
 #s24sheet .sheetContents>p:first-child,#s24body>p:first-child{margin-top:0}
-@media(max-width:700px){#s24sheet{width:100%;margin:auto 0 0;border-radius:34px 34px 0 0}#s24sheet[open]{animation:rise31 .32s cubic-bezier(.2,.8,.3,1)}}
-@keyframes rise31{from{transform:translateY(60px);opacity:0}}
+@media(max-width:700px){#s24sheet{width:100%;margin:auto 0 0;border-radius:34px 34px 0 0}#s24sheet[open]{animation:rise31 .34s cubic-bezier(.2,.8,.3,1)}}
+@keyframes rise31{from{transform:translateY(100%)}}
+/* The page behind a sheet darkens gently, not at a stroke. */
+#s24sheet[open]::backdrop{animation:veil31 .24s ease-out}
+@keyframes veil31{from{opacity:0}}
 #studio24 .headline24{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
 #studio24 .headline24 h3{font:600 1.16rem/1.4 var(--round);letter-spacing:.04em}
 #studio24 .labStage{background:radial-gradient(ellipse at 21% 34%,#ffffff8c,transparent 55%),#dccffb;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px;overflow:hidden;isolation:isolate;position:relative}
@@ -283,6 +287,7 @@ main #openDiary{min-height:44px;font-size:.875rem}
 }
 @media(prefers-reduced-motion:reduce){
  :is(#studio24,#s24sheet,#cover.landing,#s24return) *{transition:none!important;animation:none!important}
+ #studio24,#s24sheet[open],#s24sheet[open]::backdrop{transition:none;animation:none}
 }
 
 /* One display name per row, even if it occurs in several bottles. */

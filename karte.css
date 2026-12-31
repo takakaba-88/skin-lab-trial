@@ -29,7 +29,7 @@
 #studio24 .guidePath26 .opt27{background:#fff}
 #studio24 .pics27{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin:20px 0}
 #studio24 .pic27{position:relative;display:block;padding:0;margin:0;border:0;border-radius:28px;background:none;color:var(--ink);font:1rem/1.45 var(--round);text-align:center}
-#studio24 .pic27 img{display:block;width:100%;height:auto;aspect-ratio:1.06;object-fit:cover;border-radius:28px;margin:0 0 9px;pointer-events:none;transition:transform .25s cubic-bezier(.2,1.5,.4,1)}
+#studio24 .pic27 img{display:block;width:100%;height:auto;aspect-ratio:1.06;object-fit:cover;border-radius:28px;margin:0 0 9px;pointer-events:none;background:#cd9c84;transition:transform .16s ease-out}
 #studio24 .pic27 span{display:block;padding:0 2px 2px}
 #studio24 .pic27[aria-pressed=true] img{transform:scale(.93);outline:4px solid var(--ink);outline-offset:4px}
 #studio24 .pic27[aria-pressed=true]:not(:has(.rank27)):before,#studio24 .rank27{position:absolute;z-index:1;top:-3px;left:-3px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font:1.15rem/38px var(--round);text-align:center}
@@ -50,7 +50,10 @@
 #studio24 .art31{margin:0 0 4px;font-size:.84rem;color:var(--quiet);line-height:1.6}
 @keyframes slide31{from{transform:translateY(46px);opacity:.2}}
 @keyframes pop31{from{transform:scale(.7) translateX(-16px);opacity:0}}
-#studio24 .still31 *{animation:none!important}
+/* From one question to the next the card, the bar and the button stay where they are.
+   Only what is asked comes in, and it does not fade: a card that goes dark and white again tires the eyes. */
+#studio24 .step31{animation:step31 .22s backwards ease-out}
+@keyframes step31{from{transform:translateY(12px)}}
 
 /* ---- The result opens like a cover, in the colour of the first concern. */
 #studio24[data-screen=karte] #s24body{padding-top:0;background:linear-gradient(var(--field) 0 360px,var(--paper) 360px) local}
@@ -59,16 +62,17 @@
 .hold31{display:inline-block}
 #studio24 .cover31 .who31 span{display:inline-block}
 #studio24 .cover31 .who31{margin:0 0 8px;font:1rem/1.5 var(--round);color:var(--tink)}
-#studio24 .guidePath26 .cover31 h3{font-size:clamp(1.62rem,7.2vw,2.5rem);line-height:1.36;margin:0;letter-spacing:-.01em;animation:slide31 .5s .22s both cubic-bezier(.2,.9,.25,1)}
+#studio24 .guidePath26 .cover31 h3{font-size:clamp(1.62rem,7.2vw,2.5rem);line-height:1.36;margin:0;letter-spacing:-.01em;animation:title31 .42s .18s both ease-out}
 #studio24 .cover31 .care27{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;list-style:none;margin:16px 0 0;padding:0}
 #studio24 .care27 li{background:#fff;border-radius:22px;padding:8px 16px;font:.95rem/1.45 var(--round);color:var(--ink)}
 #studio24 .care27 small{display:block;font:.82rem/1.5 system-ui,"Yu Gothic UI",sans-serif;color:var(--quiet)}
 #studio24 .cover31 .meta{margin:10px 0 0;color:var(--ink)}
+@keyframes title31{from{transform:translateY(12px);opacity:0}}
 @keyframes born31{from{transform:scale(.2) translateY(-60px);opacity:0}}
 #studio24 .parts31{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:3px;margin:18px 0 6px;padding:5px;background:#fff;border-radius:99px;box-shadow:0 6px 22px #1b18401f}
 #studio24 .parts31 button{border:0;background:none;border-radius:99px;min-height:46px;padding:6px 2px;font-size:.98rem;color:var(--quiet)}
 #studio24 .parts31 [aria-pressed=true]{background:var(--ink);color:#fff}
-#studio24 .part31{animation:slide31 .34s both cubic-bezier(.2,.9,.25,1)}
+#studio24 .part31{animation:step31 .22s backwards ease-out}
 #studio24 .guidePath26{max-width:680px;margin:0 auto 12px;text-align:left}
 #studio24 .guidePath26 p{font-size:1rem;line-height:1.85;color:var(--ink);margin:8px 0 12px;text-wrap:pretty}
 #studio24 .guidePath26 p.meta{font-size:.9rem;line-height:1.75;color:var(--quiet);margin:8px 0 12px}
