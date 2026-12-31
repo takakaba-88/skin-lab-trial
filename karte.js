@@ -22,8 +22,10 @@ const SkinKarte=(()=>{
   Object.defineProperty(concerns,'base',{value:{name:'基本の手入れ',theme:'start'},enumerable:false})
   const places={brow:'額',nose:'鼻・小鼻',cheek:'頬',chin:'あご・口まわり',eye:'目元'}
   const questions={
-    now:{q:'いま、肌にこんな症状はありますか？',note:'ある場合は、新しい化粧品をすすめる前に大切なことをお伝えします。',multi:true,
-      o:[none,['pain','ヒリヒリ・痛い'],['itch','かゆい'],['swell','腫れ・ただれ・汁が出る'],['long','赤みが2週間以上続く']]},
+    // Two answers are enough for most people. The list opens only for those who say there is something.
+    now:{q:'いま、肌は落ち着いていますか？',note:'くわしく聞く前の、念のための確認です。',multi:true,
+      fold:['はい、落ち着いている','ヒリヒリ・かゆみ・腫れ・<span class="hold31">長引く赤みがある</span>'],more:'近いものは、どれですか？',
+      o:[['none','つらい症状はない'],['pain','ヒリヒリ・痛い'],['itch','かゆい'],['swell','腫れ・ただれ・汁が出る'],['long','赤みが2週間以上続く']]},
     care:{q:'気になるのはどれですか？',note:'気になる順に3つまで。困っていることがなければ、最後の1つを。',multi:true,max:3,pic:true,o:[...Object.entries(concerns).map(([k,c])=>[k,c.name]),['none','特にない。基本を知りたい']]},
     feel:{q:'洗顔後、何も塗らずに30分たつと？',o:[['tight','顔全体がつっぱる'],['part','頬だけつっぱる'],['fine','特に変わらない'],['oily','ベタついてくる']]},
     oil:{q:'昼すぎ、顔のあぶらが出るのは？',note:'何も塗り足さない日の、15時ごろを思い出してください。',o:[['tzone','額と鼻だけ'],['all','顔全体'],['little','ほとんど出ない']]},
@@ -80,7 +82,7 @@ const SkinKarte=(()=>{
   const easy=a=>picked(a)[0]==='base'
   // Nothing is asked that the record does not use. The number of questions follows
   // the answers. Each chapter opens with what was understood.
-  const chapters=[['今の肌',['now','alarm','care']],['あなたの肌タイプ',['feel','oil','sting']],['きっかけと習慣',['since','tried','best','back','trig','foam','habw','habl']],['日差しと日焼け止め',['tan','area','outside','screen','itchy']],['合うもの・合わないもの',['goal','past','poor','avoid','age','cond','have','spf','make','time','tex','cost']]]
+  const chapters=[['今の肌',['care','now','alarm']],['あなたの肌タイプ',['feel','oil','sting']],['きっかけと習慣',['since','tried','best','back','trig','foam','habw','habl']],['日差しと日焼け止め',['tan','area','outside','screen','itchy']],['合うもの・合わないもの',['goal','past','poor','avoid','age','cond','have','spf','make','time','tex','cost']]]
   const inflamed=a=>['red','pus','deep'].includes(a.acneT)
   // Where the shine shows was already said beside the concern itself.
   const oilTold=a=>picked(a).includes('shine')&&['tzone','all'].includes(a.shineT)
@@ -90,7 +92,7 @@ const SkinKarte=(()=>{
   const opened={oil:a=>!oilTold(a),itchy:a=>has(a,'screen','itch'),spf:a=>has(a,'have','sun'),since:a=>!easy(a),tried:a=>!easy(a),trig:a=>!easy(a)}
   // A mark is asked about once: beside pimples the question about marks stands for both.
   const follow=(k,a)=>({spots:[...(a.spotsT==='haze'?['spotsB']:[]),'spotsC'],acne:picked(a).includes('mark')?[]:['acneS'],mark:picked(a).includes('acne')?[]:['markN'],eyes:['eyesR']}[k]||[])
-  const flow=(a,short=false)=>['now',...(SkinClinic.sore(a)?['alarm']:[]),'care',...picked(a).flatMap(k=>k==='base'?[]:[k+'L',k+'T',...(k==='acne'&&inflamed(a)?['acneN']:[]),...(questions[k+'W']?[k+'W']:[]),...follow(k,a)]),
+  const flow=(a,short=false)=>['care','now',...(SkinClinic.sore(a)?['alarm']:[]),...picked(a).flatMap(k=>k==='base'?[]:[k+'L',k+'T',...(k==='acne'&&inflamed(a)?['acneN']:[]),...(questions[k+'W']?[k+'W']:[]),...follow(k,a)]),
     ...chapters.slice(1).flatMap(([,ids])=>ids).filter(id=>(!opened[id]||opened[id](a))&&!(short&&unshown.includes(id)))]
   const chapterOf=id=>Math.max(0,chapters.findIndex(([,ids])=>ids.includes(id)))
   // Large headlines turn between phrases, never in the middle of 「かもしれません」 or of a quoted word.
@@ -651,7 +653,7 @@ const SkinKarte=(()=>{
     const result=()=>read(answers(),items(),skin(),now())
     // walk: every question. gaps: only unanswered ones. one: a single correction.
     // anew: every answer is given again. held: what was under way before a correction.
-    let at=0,mode='walk',day=90,zone=0,part='read',spoken=null,warned=false,anew=false,held=null,reply=null
+    let at=0,mode='walk',day=90,zone=0,part='read',spoken=null,warned=false,anew=false,held=null,reply=null,unfolded=''
     const DAY=864e5,midnight=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
     // Dates count from the day the questions were finished, not from today.
     const from=()=>skin().asked||now()
@@ -681,9 +683,9 @@ const SkinKarte=(()=>{
     function start(again=false){
       const first=steps().findIndex(id=>answers()[id]===undefined)
       at=again||first<0?0:first
-      mode=again||first<1?'walk':'gaps';spoken=null;anew=again;held=again?null:running()
+      mode=again||first<1?'walk':'gaps';spoken=null;unfolded='';anew=again;held=again?null:running()
     }
-    function jump(id){const i=steps().indexOf(id);if(i<0)return false;held=running();anew=false;at=i;mode='one';spoken=null;return true}
+    function jump(id){const i=steps().indexOf(id);if(i<0)return false;held=running();anew=false;at=i;mode='one';spoken=null;unfolded='';return true}
     // The reply repeats the answer in the visitor's own words, and shows the change
     // it makes to the plan only when it really makes one.
     const closers=['ですね。','、わかりました。','なんですね。']
@@ -694,7 +696,7 @@ const SkinKarte=(()=>{
       tan:q=>q+'のですね。日焼け止めの使い方に生かします。',area:q=>q+'ですね。その地域の日差しで考えます。',outside:q=>q+'ですね。塗り直す間隔も、合わせます。',screen:q=>q+'。起きにくいものを探しますね。',itchy:q=>q+'だったのですね。大事な手がかりです。',spf:q=>q+'ですね。今の日差しに足りるか、確かめます。',age:q=>q+'ですね。',poor:q=>q+'は、おすすめから外しますね。',
       have:q=>q+'をお使いなんですね。',time:q=>'朝も夜も、'+q+'に収まる手順にしますね。',tex:q=>q+'塗り心地で探しますね。',cost:q=>q+'で考えますね。'
     }
-    const calm={care:'困っていることがないのは、いいことです。基本だけ、確かめましょう。',best:'これから、一緒に見つけていきましょう。',back:'別の悩みは、出ていないのですね。','oil little':'あぶらは、あまり出ないのですね。','foam both':'朝も夜も、洗顔料を使うのですね。','foam night':'朝は、水かぬるま湯なのですね。','foam rare':'洗顔料は、ほとんど使わないのですね。',now:'つらい症状がなくて、よかったです。',alarm:'急ぐ症状がなくて、よかったです。','acneS no':'いまは、跡はないのですね。','markN yes':'まだ、できているのですね。そちらを先に考えます。','markN no':'新しいものは、止まっているのですね。','spotsB yes':'左右に、同じように出るのですね。大事な手がかりです。','spotsB no':'左右で、違うのですね。','spotsB unk':'わからなくても大丈夫です。あとで、鏡で見てみてください。','eyesR no':'こすらないのは、いいことです。','eyesT unk':'まだで大丈夫です。あとで、見分け方をお渡しします。','dullT pale':'だるさや息切れもあるのですね。体のことも、あとでお伝えします。',tried:'まだ何も試していないのですね。はじめの一歩から考えましょう。',trig:'思い当たらなくても大丈夫です。',habw:'肌にやさしい洗い方ができています。',habl:'いい習慣です。そのまま続けましょう。',
+    const calm={care:'困っていることがないのは、いいことです。基本だけ、確かめましょう。',best:'これから、一緒に見つけていきましょう。',back:'別の悩みは、出ていないのですね。','oil little':'あぶらは、あまり出ないのですね。','foam both':'朝も夜も、洗顔料を使うのですね。','foam night':'朝は、水かぬるま湯なのですね。','foam rare':'洗顔料は、ほとんど使わないのですね。',now:'落ち着いているのですね。よかったです。',alarm:'急ぐ症状がなくて、よかったです。','acneS no':'いまは、跡はないのですね。','markN yes':'まだ、できているのですね。そちらを先に考えます。','markN no':'新しいものは、止まっているのですね。','spotsB yes':'左右に、同じように出るのですね。大事な手がかりです。','spotsB no':'左右で、違うのですね。','spotsB unk':'わからなくても大丈夫です。あとで、鏡で見てみてください。','eyesR no':'こすらないのは、いいことです。','eyesT unk':'まだで大丈夫です。あとで、見分け方をお渡しします。','dullT pale':'だるさや息切れもあるのですね。体のことも、あとでお伝えします。',tried:'まだ何も試していないのですね。はじめの一歩から考えましょう。',trig:'思い当たらなくても大丈夫です。',habw:'肌にやさしい洗い方ができています。',habl:'いい習慣です。そのまま続けましょう。',
       screen:'困ったことは、ないのですね。使い心地を優先して選びます。','itchy unk':'わからなくても大丈夫です。どちらでもよいように選びます。','spf unk':'大丈夫です。見分け方を、あとでお渡しします。',past:'合わなかったものは、ないのですね。',poor:'わかりました。候補は広く考えます。',avoid:'わかりました。候補は広く考えます。',have:'いまは何も使っていないのですね。3つから始めましょう。',
       'tex any':'塗り心地は、おまかせですね。','cost any':'予算は、これから考えましょう。','feel fine':'つっぱりもベタつきもないのですね。','sting rare':'しみにくい肌なのは、心強いです。','sting often':'しみやすい肌なのですね。刺激の少なさを優先します。','make no':'夜の落とすケアは、省けそうです。','past lost':'思い出せなくても大丈夫です。次に使うものから、記録していきましょう。'}
     function listen(id){
@@ -706,19 +708,23 @@ const SkinKarte=(()=>{
       const change=done(a)&&read(a,items(),skin()).notes.find(n=>n.id===id)?.to||''
       spoken={text,change:change.length<=46?change:''}
     }
+    // Whoever has named a symptom sees the whole list again.
+    const folded=id=>!!questions[id].fold&&unfolded!==id&&!list(answers()[id]).some(v=>v!=='none')
     function choose(v){
-      const id=steps()[at],q=questions[id],before=answers()
-      const next=answer(before,id,v)
+      const id=steps()[at],q=questions[id],before=answers(),quick=v==='none'&&folded(id)
+      if(q.fold)unfolded=id
+      if(v==='some'&&q.fold){spoken={text:'教えてくださって、ありがとうございます。',change:''};return 'next'}
+      const next=quick?tidy({...before,[id]:[v]},id):answer(before,id,v)
       if(next===before)return q.max?'full':'same'
       edit(s=>s.answers=next)
       if(id==='alarm')warned=false
-      if(q.multi)return 'stay'
+      if(q.multi&&!quick)return 'stay'
       const step=forward()
       return id==='past'&&['one','many'].includes(v)&&step==='next'&&!guest()?'offer':step
     }
     function forward(){
       const id=steps()[at]
-      listen(id)
+      listen(id);unfolded=''
       // An urgent sign comes before the next question, once for each answer.
       // Trouble breathing is never passed over while it stays chosen.
       const urgent=id==='alarm'?SkinClinic.signs(answers()):[]
@@ -735,7 +741,7 @@ const SkinKarte=(()=>{
       if(at>=steps().length-1)return finish()
       at++;return 'next'
     }
-    const backward=()=>at>0?(at--,mode='walk',spoken=null,true):false
+    const backward=()=>{if(unfolded&&!answers()[unfolded]){unfolded='';spoken=null;return true}if(at<1)return false;at--;mode='walk';spoken=null;unfolded='';return true}
     // The page takes the colour of what is being talked about.
     function tone(screen='karte'){
       const a=answers(),top=easy(a)?'dry':picked(a)[0]||'dry'
@@ -746,8 +752,11 @@ const SkinKarte=(()=>{
     }
     const placeText=k=>list(answers()[k+'W']).map(x=>places[x]).filter(Boolean).join('・')
     function ask(){
-      const all=steps(),id=all[at],q=questions[id],now=list(answers()[id]),must=['now','alarm','care'].includes(id),note=id==='past'&&guest()?'商品の名前は、あとでスタッフに伝えてください。':q.note
-      const top=concerns[picked(answers())[0]]?.name,title=id==='since'&&top?'「'+top+'」が気になり始めたのは？':id==='tried'&&top?'「'+top+'」のために、試したことは？':q.q
+      const all=steps(),id=all[at],q=questions[id],now=list(answers()[id]),must=['now','alarm','care'].includes(id),fold=folded(id)
+      // The redness of pimples is asked about on its own, so it does not count as a symptom here.
+      const note=id==='past'&&guest()?'商品の名前は、あとでスタッフに伝えてください。':!q.fold?q.note:(fold?q.note:'いくつでも。新しい化粧品をすすめる前に、大切なことをお伝えします。')+(picked(answers()).some(k=>['acne','mark'].includes(k))?'ニキビの赤みは、このあと聞きます。':'')
+      const rows=fold?[['none',q.fold[0]],['some',q.fold[1]]]:q.fold?[...q.o.slice(1),q.o[0]]:q.o.filter(([v])=>!retired(id,v)||now.includes(v))
+      const top=concerns[picked(answers())[0]]?.name,title=id==='since'&&top?'「'+top+'」が気になり始めたのは？':id==='tried'&&top?'「'+top+'」のために、試したことは？':q.fold&&!fold?q.more:q.q
       const order=v=>q.max&&v!=='none'&&now.includes(v)?'<i class="rank27">'+(now.indexOf(v)+1)+'</i>':''
       // The first question of a chapter that is really asked.
       const ch=chapterOf(id),opening=ch>0&&chapterOf(all[at-1])<ch
@@ -759,10 +768,10 @@ const SkinKarte=(()=>{
         <div class="card31"><p class="chapter28"><b>${ch+1} / ${chapters.length}　${chapters[ch][0]}</b><span>${picked(answers()).length?at+1+' / '+all.length:at+1+'問目'}</span></p>
         <div class="bar27"><progress max="${all.length}" value="${at+1}" aria-label="質問の進み具合"></progress></div>
         ${guest()&&!at?'<p class="meta told31">答えるのは自由です。答えは、この端末の中だけで1枚のシートにまとめ、終わると消します。外へは送りません。</p>':''}<h3 tabindex="-1">${title}</h3>${note?'<p class="meta">'+note+'</p>':''}
-        <div class="${q.pic?'pics27':'opts27'}" role="group" aria-label="${title}">${q.o.filter(([v])=>!retired(id,v)||now.includes(v)).map(([v,label])=>
+        <div class="${q.pic?'pics27':'opts27'}" role="group" aria-label="${title}">${rows.map(([v,label])=>
           btn('ans27',(q.pic?picture(id,v):'')+'<span>'+label+'</span>'+order(v),q.pic?'pic27':'opt27',v,'aria-pressed="'+now.includes(v)+'"')).join('')}</div>
         ${q.pic?'<p class="art31">AIで作った架空の肌です。近いものを選ぶための目安で、診断ではありません。</p>':''}
-        ${q.multi?'<div class="go31">'+btn('next27',mode==='one'?'決定':'次へ','main24 full','',now.length||!must?'':'disabled')+'</div>':''}
+        ${q.multi&&!fold?'<div class="go31">'+btn('next27',mode==='one'?'決定':'次へ','main24 full','',now.length||!must?'':'disabled')+'</div>':''}
         <div class="foot31">${at&&mode!=='one'?btn('prev27','前の質問','link24'):'<span></span>'}${!must&&!q.multi?btn('next27',mode==='one'?'変えずに戻る':now.length?'次の質問':'わからない・とばす','link24'):''}</div></div></div>`
     }
     const left=()=>steps().filter(id=>answers()[id]===undefined).length
