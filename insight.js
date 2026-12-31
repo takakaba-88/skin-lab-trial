@@ -43,7 +43,7 @@ const SkinInsight=(()=>{
   // something light. Where nothing is put on the cheeks, "as it is now" would leave them bare.
   const slick=c=>c.t.oil==='all'&&!c.t.tight&&!c.care('dry'),heavy=c=>slick(c)&&c.h('back','moist'),bareCheeks=c=>c.lacks('cream')||c.owns('none')||c.h('habw','nocream')
   const unfed=c=>bareCheeks(c)&&!c.past.some(x=>x.live&&['moist','nia'].includes(x.act))
-  const harsh=c=>c.h('habw','rub','hot','wash3'),times=c=>c.h('habw','wash3')?'':'洗う回数は変えない。',asnow=c=>harsh(c)?'頬を洗う回数は、増やさない。':'頬は、今の洗い方のまま変えない。'
+  const harsh=c=>c.h('habw','rub','hot','wash3'),times=c=>c.h('habw','wash3')||c.h('foam','am')?'':'洗う回数は変えない。',asnow=c=>harsh(c)?'頬を洗う回数は、増やさない。':'頬は、今の洗い方のまま変えない。'
   // Dry cheeks that already have their cream, and an oily brow: less there, more here. Not where the cheeks clog.
   const thirst=c=>c.care('dry')&&c.h('back','moist')&&!c.h('back','gentle')&&!slick(c)&&!bareCheeks(c)&&!(acne(c)&&c.h('acneW','cheek'))&&!(c.care('pores')&&c.h('poresW','cheek'))
   const apart=c=>{
@@ -95,7 +95,7 @@ const SkinInsight=(()=>{
   // Dark dots stay on healthy noses too, so none at all is no aim.
   const dots=c=>c.h('poresT','plug')&&!cheekOnly(c)?'黒い点は健康な人の鼻にも普通にあるので、ゼロは目指しません。':''
   // The next step for a rough nose, once the places are kept apart.
-  const nose=c=>droop(c)?'詰まりより、ハリの影響かもしれません。毎日の日焼け止めを優先します。':c.t.night&&!c.h('back','gentle')?'次は朝も、鼻だけ洗顔料で洗って比べます。頬は変えません。':c.can('サリチル酸')?'鼻だけ、サリチル酸の入った洗顔料に替えて、4週間比べます。頬には使いません。':quiet(c)?'取り除こうとするのは、いったん休みます。':'化粧品で追いかけるのは、いったん休みます。角栓には、皮膚科の塗り薬という選択肢もあります。'
+  const nose=c=>droop(c)?'詰まりより、ハリの影響かもしれません。毎日の日焼け止めを優先します。':c.t.night&&!c.h('foam','am')&&!c.h('back','gentle')?'次は朝も、鼻だけ洗顔料で洗って比べます。頬は変えません。':c.can('サリチル酸')?'鼻だけ、サリチル酸の入った洗顔料に替えて、4週間比べます。頬には使いません。':quiet(c)?'取り除こうとするのは、いったん休みます。':'化粧品で追いかけるのは、いったん休みます。角栓には、皮膚科の塗り薬という選択肢もあります。'
   // Said to those who are expecting or nursing: such colour often fades by itself.
   const EXPECT='妊娠がきっかけの色なら、産後も残ったのは、多い報告でも30%ほどでした。何年も残ることはありますが、いま急いで消さなくてよい色かもしれません。',EXPECTING={pregmelasma:c=>c.h('cond','preg'),melcause:c=>c.h('cond','preg'),pregcare:c=>c.h('cond','preg')}
   const tinted=c=>c.owns('sun')?'今のものの裏面に「酸化鉄」があるなら、買わずにそのまま。':''
@@ -218,14 +218,14 @@ const SkinInsight=(()=>{
     days:14,look:tight,
     yes:'軽くなったら｜夜も、やさしい洗顔料に替える価値があります。',no:c=>'変わらなければ｜'+(c.for==='shine'?'洗顔料ではなさそうです。次は、テカリのほうを確かめます。'+niaOnly(c,'ナイアシンアミドを、額と鼻だけに。','昼に、ティッシュで押さえるケアを決めます。'):c.tried('dry-rich','dry-age','dry-season')?'濃さでも、洗顔料でもなさそうです。化粧品で確かめるのは、ここまでにします。':'洗顔料ではなさそうです。'+(c.t.greasy?'頬だけ、':'')+'保湿剤を濃いものに替えて比べます。'),
     papers:['surfactant','towel'],pages:['dry']},
-  {id:'dry-amount',act:'moist',of:'dry',w:5,when:c=>c.h('dryT','noon'),seen:[['dryT','noon'],['tried','more'],['since','year']],
+  {id:'dry-amount',act:'moist',of:'dry',w:5,when:c=>c.h('dryT','noon','always'),seen:[['dryT','noon','always'],['tried','more'],['since','year']],
     title:c=>c.h('dryT','noon')?'昼に乾くのは、朝の量が足りないからかもしれません':'いつも乾くのは、種類より、量が足りないからかもしれません',
     why:c=>(c.h('dryT','noon')?'朝はよくて昼から':'時間に関係なく')+'乾くなら、種類より先に、量を確かめる価値があります。塗り薬の研究では、顔と首を塗るのに、平均で指先2.5本分が必要でした（人差し指の先から第一関節までで1本）。',
     todo:c=>(c.owns('cream')?'明日の朝、今の保湿剤を、':'保湿剤を1つ決めて、')+(c.t.greasy||c.care('acne','shine')?dryAt(c)+'に多めに。目安は、顔と首で指先2本半。'+cream(c):'顔と首に指先2本半。一度に塗りにくければ、2回に分ける。'),quit:'量を確かめる前の買い替え',
     days:7,look:'昼の同じ時刻に、頬を触ったときのつっぱり。',
     yes:'もつようになったら｜足りなかったのは、量だったようです。買い替えずに、今のものを使い切ります。',no:'増やしても乾くなら｜量ではなさそうです。クリームのような濃いものに替えて比べます。',
     papers:['fingertip'],pages:['dry']},
-  {id:'dry-age',rich:true,act:'moist',at:c=>cheeky(c)?'C':'F',buy:'保湿剤',of:'dry',w:7.5,when:c=>c.h('age','t50')&&c.h('dryT','noon','flake')&&(c.h('feel','tight','part')||c.h('oil','little'))&&!acne(c),seen:[['age','t50'],['dryT'],['feel','tight','part'],['oil','little'],['past','many']],
+  {id:'dry-age',rich:true,act:'moist',at:c=>cheeky(c)?'C':'F',buy:'保湿剤',of:'dry',w:7.5,when:c=>c.h('age','t50')&&c.h('dryT','noon','flake','always')&&(c.h('feel','tight','part')||c.h('oil','little'))&&!acne(c),seen:[['age','t50'],['dryT'],['feel','tight','part'],['oil','little'],['past','many']],
     title:'年齢とともに減るのは、水分より“あぶら”のほうかもしれません',
     why:'18〜80歳の女性150人を測った研究では、年齢とともにはっきり減っていたのは皮脂でした。角質の水分の変化は、わずかです。化粧水を増やしてもすぐ乾くのは、ふたになるものが足りないからかもしれません。女性では閉経のあと、皮脂の出方が少しずつ減り、男性では80歳ごろまで大きく変わらなかった、という測定もあります。乾いた肌に、ほてり、寝汗、眠りにくさも重なるなら、更年期の変化のこともあるので、婦人科で相談できます。',
     todo:c=>'2週間、化粧水は増やさず、最後に油分のあるクリームを1つ。'+(c.h('back','moist')?'塗るのは頬と口もとだけ。額と鼻は変えない。':c.t.greasy?'塗るのは頬から。'+cream(c):'乾く所には、夜だけもう一度重ねる。')+(c.owns('cream')?'今のものがクリームなら、買わずに、重ねる回数だけを増やす。':''),quit:'化粧水を何度も重ねること。若いころと同じ、さっぱり用のもの',
@@ -243,7 +243,7 @@ const SkinInsight=(()=>{
     title:'いつ乾くかが分かると、変える所は1つに絞れます',
     why:'洗ってすぐ乾くなら洗い方、昼から乾くなら塗る量、冬だけなら空気。同じ乾燥でも、変える所が違います。',
     todo:'明日1日だけ、洗顔から30分後・昼・寝る前の3回、頬のつっぱりを確かめる。',quit:'いつ乾くか分からないまま、保湿剤を買い足すこと',
-    days:1,look:'いちばんつっぱったのは、いつか。',yes:again('乾燥を感じるのは？'),no:'1日中同じなら｜塗る量を、指先2本半に増やすところから始めます。',
+    days:1,look:'いちばんつっぱったのは、いつか。',yes:again('いちばん近い乾き方は？'),no:'1日中同じなら｜塗る量を、指先2本半に増やすところから始めます。',
     papers:['fingertip','surfactant'],pages:['dry']},
 
   // ---- テカリ
@@ -308,7 +308,7 @@ const SkinInsight=(()=>{
     title:'どこがテカるかで、買うものが変わります',
     why:'自分で思う肌質と、測った皮脂の量は、合わないことが多いと報告されています。感覚で選ぶ前に、1回だけ確かめてみましょう。ティッシュがあれば足ります。',
     todo:'明日の15時、額・鼻・頬に、ティッシュを1枚ずつ5秒あてる。',quit:'確かめる前に、脂性肌用でそろえること',
-    days:1,look:'どこのティッシュが透けたか。',yes:again('テカるのはどこ？'),no:'どこも透けないなら｜気になっているのは皮脂ではなく、肌のツヤかもしれません。減らすケアは要りません。',
+    days:1,look:'どこのティッシュが透けたか。',yes:again('テカリ方は、どれに近い？'),no:'どこも透けないなら｜気になっているのは皮脂ではなく、肌のツヤかもしれません。減らすケアは要りません。',
     papers:['skintype','siteoil'],pages:['oil']},
 
   // ---- 毛穴
@@ -321,13 +321,13 @@ const SkinInsight=(()=>{
     days:14,look:c=>(slick(c)?'15時のテカリと、頬の毛穴。同じ照明の写真で、今日と比べます。':'鼻のざらつきと、頬のつっぱり。2つを別々に、今日と比べます。')+dots(c),
     yes:c=>slick(c)?'テカリが軽くなり、つっぱらなければ｜油分を減らすほうが合っていた見込みです。この塗り方を続けます。':'鼻が軽くなり、頬がつっぱらなければ｜場所を分けるのが合っていた見込みです。この分け方を続けます。',no:c=>slick(c)||cheekOnly(c)?'変わらなければ｜'+niaOnly(c,'保湿剤を、ナイアシンアミドの入ったものに入れ替えて、4週間比べます。','昼に1回、鼻と頬の皮脂をティッシュで押さえて比べます。'):'ざらつきが変わらなければ｜'+nose(c),
     papers:['facemap','plugwash','creamdose','poresize','filament'],pages:['pick','pores'],cite:{filament:c=>!!dots(c)}},
-  {id:'pores-foam',buy:'洗顔料',of:'pores',w:7.6,when:c=>c.h('foam','night','rare')&&!c.is('dry','calm')&&!c.h('back','strong')&&!c.h('poresT','droop')&&(!cheekOnly(c)||c.h('oil','all')),seen:[['foam','night','rare'],['oil'],['poresT']],act:'foam',at:c=>acne(c)||cheekOnly(c)?'F':'T',dial:c=>cheekOnly(c)?{T:{wash:3},C:{wash:2}}:{T:{wash:3}},
-    title:c=>c.h('foam','rare')?'足りないのは毛穴用の化粧品ではなく、“いつもの洗顔料”かもしれません':'足りないのは毛穴用の化粧品ではなく、“朝の洗顔料”かもしれません',
-    why:c=>'夜に洗っても、寝ている間に皮脂は出ます。ニキビのある人の試験では、朝と夜の洗顔で、赤くない詰まりが減りました（男性34人・4週間）。米国皮膚科学会も、毛穴が気になるときは、1日2回の洗顔をすすめています。'+(c.h('poresT','plug')&&!cheekOnly(c)?'黒い点は健康な人の鼻にも普通に見られるので、目指すのはゼロではなく、目立ちにくくすることです。':'')+'やさしさは大切ですが、'+(cheekOnly(c)?'朝を抜くと、頬にも皮脂が残りやすいのかもしれません。':'額と鼻まで抜くと、皮脂が残りやすいのかもしれません。'),
-    todo:c=>cheekOnly(c)||acne(c)?'2週間、朝も夜も洗顔料で洗う。泡は額と鼻から先に、頬は最後に短く。':'2週間、'+(c.h('foam','rare')?'朝も夜も':'朝も')+'、'+ONLY+'だけは洗顔料で洗う。泡で、こすらずに。'+asnow(c),
-    quit:'額と鼻を水だけにしたまま、毛穴パックや、毛穴用の美容液を足すこと',
+  {id:'pores-foam',buy:'洗顔料',of:'pores',w:7.6,when:c=>c.h('foam','night','am','rare')&&!c.is('dry','calm')&&!c.h('back','strong')&&!c.h('poresT','droop')&&(!cheekOnly(c)||c.h('oil','all')),seen:[['foam','night','am','rare'],['oil'],['poresT']],act:'foam',at:c=>acne(c)||cheekOnly(c)?'F':'T',dial:c=>cheekOnly(c)?{T:{wash:3},C:{wash:2}}:{T:{wash:3}},
+    title:c=>c.h('foam','rare')?'足りないのは毛穴用の化粧品ではなく、“いつもの洗顔料”かもしれません':'足りないのは毛穴用の化粧品ではなく、“'+(c.h('foam','am')?'夜':'朝')+'の洗顔料”かもしれません',
+    why:c=>(c.h('foam','am')?'朝に洗っても、昼のあいだに、皮脂と日焼け止めがまた重なります。':'夜に洗っても、寝ている間に皮脂は出ます。')+'ニキビのある人の試験では、朝と夜の洗顔で、赤くない詰まりが減りました（男性34人・4週間）。米国皮膚科学会も、毛穴が気になるときは、1日2回の洗顔をすすめています。'+(c.h('poresT','plug')&&!cheekOnly(c)?'黒い点は健康な人の鼻にも普通に見られるので、目指すのはゼロではなく、目立ちにくくすることです。':'')+'やさしさは大切ですが、'+(c.h('foam','am')?'夜を抜くと、その日の分が、朝まで残りやすいのかもしれません。':cheekOnly(c)?'朝を抜くと、頬にも皮脂が残りやすいのかもしれません。':'額と鼻まで抜くと、皮脂が残りやすいのかもしれません。'),
+    todo:c=>cheekOnly(c)||acne(c)?'2週間、朝も夜も洗顔料で洗う。泡は額と鼻から先に、頬は最後に短く。':c.h('foam','am')?'2週間、夜は、顔全体を洗顔料で洗う。朝は、'+ONLY+'だけ。どちらも泡で、こすらずに。':'2週間、'+(c.h('foam','rare')?'朝も夜も':'朝も')+'、'+ONLY+'だけは洗顔料で洗う。泡で、こすらずに。'+asnow(c),
+    quit:c=>c.h('foam','am')?'夜に洗わないまま、毛穴パックや、毛穴用の美容液を足すこと':'額と鼻を水だけにしたまま、毛穴パックや、毛穴用の美容液を足すこと',
     days:14,look:c=>cheekOnly(c)?'15時の、頬のテカリと毛穴。同じ照明の写真で、今日と比べます。':'起きて、洗う前の鼻のざらつき。指の腹でそっと触って、今日と比べます。',
-    yes:c=>cheekOnly(c)?'頬のテカリが減ったら｜朝の洗顔料が要るようです。このまま続けます。':'ざらつきが減ったら｜額と鼻には、朝の洗顔料が要るようです。頬は、今のやさしさのまま続けます。',no:c=>'変わらなければ｜'+(cheekOnly(c)?'洗い残しではなさそうです。'+(c.may('ナイアシンアミド')?'保湿剤を、ナイアシンアミドの入ったものに入れ替えて比べます。':'昼に1回、頬の皮脂をティッシュで押さえて比べます。'):droop(c)?'詰まりより、ハリの影響かもしれません。毎日の日焼け止めを優先します。':c.can('サリチル酸')?'鼻だけ、サリチル酸の入った洗顔料に替えて、4週間比べます。頬には使いません。':'洗い残しではなさそうです。保湿剤を、鼻にだけ塗らずに比べます。'),
+    yes:c=>c.h('foam','am')?(cheekOnly(c)?'頬のテカリが減ったら':'ざらつきが減ったら')+'｜夜の洗顔料が要るようです。このまま続けます。':cheekOnly(c)?'頬のテカリが減ったら｜朝の洗顔料が要るようです。このまま続けます。':'ざらつきが減ったら｜額と鼻には、朝の洗顔料が要るようです。頬は、今のやさしさのまま続けます。',no:c=>'変わらなければ｜'+(cheekOnly(c)?'洗い残しではなさそうです。'+(c.may('ナイアシンアミド')?'保湿剤を、ナイアシンアミドの入ったものに入れ替えて比べます。':'昼に1回、頬の皮脂をティッシュで押さえて比べます。'):droop(c)?'詰まりより、ハリの影響かもしれません。毎日の日焼け止めを優先します。':c.can('サリチル酸')?'鼻だけ、サリチル酸の入った洗顔料に替えて、4週間比べます。頬には使いません。':'洗い残しではなさそうです。保湿剤を、鼻にだけ塗らずに比べます。'),
     papers:['plugwash','washing','filament'],pages:['pores','facewash'],cite:{filament:c=>c.h('poresT','plug')&&!cheekOnly(c)}},
   {id:'pores-strong',of:'pores',w:7.2,when:c=>c.h('back','strong','peel'),seen:[['back','strong','peel'],['poresT'],['habw','rub','hot']],act:'gentle',
     title:c=>c.h('back','strong')?'毛穴を追いかけるほど、“別の悩み”が増えていたのかもしれません':'はがすケアのあとの赤みは、毛穴を“目立たせる側”かもしれません',
@@ -383,7 +383,7 @@ const SkinInsight=(()=>{
     title:'毛穴は、見え方で打つ手が変わります',
     why:'目立つ毛穴に主に関わるのは、皮脂、まわりの弾力の低下、毛穴そのものの大きさの3つとまとめられています。黒い点なら詰まり、丸ければ皮脂、縦長ならハリから考えます。',
     todo:'今夜、明るい所で鏡に近づき、鼻と頬の毛穴が、黒い点・丸・縦長のどれに近いかを見る。',quit:'見分ける前に、毛穴用と書かれたものを買うこと',
-    days:1,look:'いちばん数が多いのは、どの見え方か。',yes:again('近い見え方は？'),no:'混ざっているなら｜数が多いほうを選んでください。',
+    days:1,look:'いちばん数が多いのは、どの見え方か。',yes:again('いちばん近い見え方は？'),no:'混ざっているなら｜数が多いほうを選んでください。',
     papers:['porereview'],pages:['pores']},
 
   // ---- ニキビ
@@ -454,13 +454,13 @@ const SkinInsight=(()=>{
     days:14,look:'皮膚科に行けたか。',
     yes:'行けたら｜効果を見るのは数週間先です。週1回、数を数えておくと相談しやすくなります。',no:'まだなら｜「伝える」のシートだけ、先に作っておきましょう。当日が楽になります。',
     papers:['scardelay','scarrisk','acnetime'],pages:['adult']},
-  {id:'acne-foam',buy:'洗顔料',of:'acne',w:7.2,when:c=>c.h('foam','night','rare'),seen:[['foam','night','rare'],['acneT'],['since','half','year']],act:'foam',at:'F',dial:{T:{wash:3},C:{wash:2}},
+  {id:'acne-foam',buy:'洗顔料',of:'acne',w:7.2,when:c=>c.h('foam','night','am','rare'),seen:[['foam','night','am','rare'],['acneT'],['since','half','year']],act:'foam',at:'F',dial:{T:{wash:3},C:{wash:2}},
     turn:'つっぱるなら｜洗顔料は抜かずに、泡を短くします。頬の乾く所だけ、保湿剤を足します。',
-    title:c=>c.h('foam','rare')?'ニキビには、“洗わない”が裏目に出ているのかもしれません':'朝を“水だけ”にしたことが、裏目に出ているのかもしれません',
+    title:c=>c.h('foam','rare')?'ニキビには、“洗わない”が裏目に出ているのかもしれません':c.h('foam','am')?'夜に“洗わない”ことが、裏目に出ているのかもしれません':'朝を“水だけ”にしたことが、裏目に出ているのかもしれません',
     why:'ニキビのある男性を、1日1回・2回・4回の洗顔に分けた6週間の試験があります。組の間にはっきりした差は出ませんでしたが、2回の組では詰まりが減り、1回の組では赤いニキビが増えていました。日本皮膚科学会も、朝と夜の2回の洗顔をすすめています。',
     todo:'6週間、朝も夜も洗顔料で洗う。ぬるま湯で、泡だけで、こすらずに。ほかは変えない。',quit:'洗顔料は減らしたまま、ニキビ用の美容液を足すこと',
     days:42,look:'週1回、同じ曜日に、顔の片側の赤いニキビを数える。6回分を並べます。',
-    yes:'下がっていれば｜朝の洗顔料は、抜かずに続けます。',no:'6週間で変わらなければ｜洗い方でできることは、ここまでのようです。皮膚科で、詰まりに働く塗り薬を相談します。',
+    yes:c=>'下がっていれば｜'+(c.h('foam','am')?'夜':'朝')+'の洗顔料は、抜かずに続けます。',no:'6週間で変わらなければ｜洗い方でできることは、ここまでのようです。皮膚科で、詰まりに働く塗り薬を相談します。',
     papers:['washing','twicemen'],pages:['jpwash']},
   {id:'acne-swap',act:'still',at:'F',hold:c=>c.known('have')&&c.lacks('cream')&&!c.owns('none')&&!c.t.tight&&!c.care('dry')?['保湿剤']:[],turn:'途中でつっぱるなら｜洗顔料は替えずに、頬だけ保湿剤を足します。数は、そのまま数え続けます。',buy:'洗顔料',of:'acne',w:7,when:c=>c.h('tried','swap')||c.h('habw','hop'),seen:[['tried','swap'],['habw','hop'],['acneT']],
     title:'“効かなかった”のではなく、まだ分かっていないのかもしれません',
@@ -532,8 +532,15 @@ const SkinInsight=(()=>{
     why:c=>(c.h('cond','preg')?'妊娠中は、顔に茶色い色が出やすく、産後に薄くなることもよくあります。ただ、':'')+'形・色・大きさが変わったシミは、見た目だけで見分けることができません。米国皮膚科学会も、変化している点は皮膚科で見てもらうようすすめています。'+(c.h('tried','clinic')&&!seen4(c)?'前に見てもらっていても、変わったのがそのあとなら、もう一度見てもらう理由になります。':'')+'何でもないと分かれば、それから落ち着いて選べます。',
     todo:c=>early4(c)+'今日のうちに、定規をあてて写真を1枚撮っておく。',quit:'確かめる前に、シミ用の化粧品やレーザーを試すこと',doctor:true,hold:['薬用の化粧水・クリーム'],
     days:7,look:asked4,
-    yes:c=>(seen4(c)?'相談できたら':'取れたら')+'｜写真と、変わり始めた時期を伝えてください。心配ないと言われたら、次は'+({freckle:'“夏に濃くしない”工夫',clear:'“消す”か“増やさない”かの選び方',haze:'ぼんやりした色の、見分け方',scar:'色を長引かせない工夫'}[c.a.spotsT]||'シミの種類の、見分け方')+'に進みます。',no:'かゆい、血が出る、急に大きくなるなら｜予約を待たずに受診してください。',
+    yes:c=>(seen4(c)?'相談できたら':'取れたら')+'｜写真と、変わり始めた時期を伝えてください。心配ないと言われたら、次は'+({freckle:'“夏に濃くしない”工夫',clear:'“消す”か“増やさない”かの選び方',haze:'ぼんやりした色の、見分け方',raised:'取るか、そのままにするかの選び方',scar:'色を長引かせない工夫'}[c.a.spotsT]||'シミの種類の、見分け方')+'に進みます。',no:'かゆい、血が出る、急に大きくなるなら｜予約を待たずに受診してください。',
     papers:['pregmelasma'],pages:['changing','melcause'],cite:EXPECTING},
+  {id:'spots-raised',act:'clinic',of:'spots',w:9,last:true,when:c=>c.h('spotsT','raised'),seen:[['spotsT','raised'],['spotsC','no','unk'],['since','half','year'],['tried','otc','swap']],
+    title:'盛り上がったシミは、塗るものを選ぶ前に、“何か”を確かめるほうが早そうです',
+    why:'平らな色と、盛り上がったものとでは、進む道が変わります。米国皮膚科学会によると、いぼのように盛り上がる茶色いものは、年齢とともに増え、害のないものがよくあります。取る方法に挙げられているのは、凍らせる、削るなどの医療で、塗る化粧品ではありません。ただ、似た別のものもあります。そう見えたものを取って調べた9,204件では、61件（0.7%）が皮膚がんでした。割合は小さくても、見た目だけでは分けきれない、ということです。',
+    todo:c=>visit4(c)+family(c)+'それまで、はがさない、削らない。定規をあてて、写真を1枚撮っておく。',quit:'シミ用の化粧品を塗り足すことと、自分ではがすこと',doctor:true,hold:['薬用の化粧水・クリーム'],
+    days:14,look:asked4,
+    yes:c=>(seen4(c)?'相談できたら':'取れたら')+'｜急がなくてよいものなら、そのままにする、という選び方もできます。取りたいときは、方法、費用、跡の残り方を聞きます。',no:'形や色が変わる、血が出る、急に大きくなるなら｜予約を待たずに受診してください。',
+    papers:['raisedspot'],pages:['aadraised','changing']},
   {id:'spots-scar-acne',act:'sun',buy:'日焼け止め',of:'spots',w:8.5,when:c=>c.h('spotsT','scar')&&acne(c),seen:[['spotsT','scar'],'ニキビも気になる',['habl','touch','nosun']],
     title:'シミのケアより、新しいニキビを止めるほうが先です',
     why:'ニキビのあとに色が残った人の半数以上で、その色は1年以上、22%では5年以上続いていました（アジア7か国の、受診した人の調査）。今ある色が薄くなる前に、次のニキビが新しい色を残していきます。',
@@ -592,9 +599,9 @@ const SkinInsight=(()=>{
     papers:['marks','pih'],pages:['fade']},
   {id:'spots-any',act:'still',buy:'日焼け止め',of:'spots',w:1,when:()=>true,seen:[['since','year']],
     last:true,title:'種類が分かるまで、美容液は決めずにおきましょう',
-    why:'点が散らばるもの、ふちがはっきりしたもの、広くぼんやりしたもの、ニキビのあと。見え方によって、向く方法が大きく変わります。どれにも共通するのは、日焼け止めです。',
+    why:'点が散らばるもの、ふちがはっきりしたもの、広くぼんやりしたもの、盛り上がったもの、ニキビのあと。見え方によって、向く方法が大きく変わります。どれにも共通するのは、日焼け止めです。',
     todo:'今日、明るい所で同じ場所を撮っておく。近い絵を、もう一度選ぶ。',quit:'種類が分からないまま、美白の美容液を買うこと',hold:['薬用の化粧水・クリーム'],
-    days:1,look:'4つの絵のうち、どれに近いか。',yes:again('近い見え方は？'),no:'どれとも言えない、変わってきているなら｜皮膚科で見てもらうのが早道です。',
+    days:1,look:'5つの絵のうち、どれに近いか。',yes:again('いちばん気になるシミは、どれ？'),no:'どれとも言えない、変わってきているなら｜皮膚科で見てもらうのが早道です。',
     papers:['types15'],pages:['fade']},
 
   // ---- 小ジワ
@@ -619,9 +626,16 @@ const SkinInsight=(()=>{
     days:1,look:'塗った側と、塗らない側の差。シワは午後のほうが目立つので、比べるのは朝にします。',
     yes:'差があれば｜乾きが関わっている見込みです。先に続けるのは、両側の朝晩の保湿です。',no:c=>'差がなければ｜乾き以外の小ジワかもしれません。'+(c.can('レチノール')?'日焼け止めと、'+(c.waits?'乾きが落ち着いてからの、':'')+'夜のレチノールの出番です。':'毎日の日焼け止めを優先します。'),
     papers:['humid','daytime'],pages:['dry']},
+  {id:'lines-smile',act:'sun',buy:'日焼け止め',of:'lines',w:6.1,when:c=>c.h('linesT','smile'),seen:[['linesT','smile'],['habl','nosun'],['outside','long','work'],['feel','tight','part'],['age','t40','t50']],
+    title:'笑ったときだけの線は、消すより“残さない”ほうが、手を打ちやすそうです',
+    why:'女性122人を8年追った調査では、笑ったときにできる線の形が、8年後に残ったシワの形を言い当てていました。残るのが速めだったのは、肌が乾いた人や、40代、閉経を迎えた人などです。笑うのを控える必要はありません。変えられるのは、線が残りやすくなる条件のほうです。米国皮膚科学会は、毎日の日焼け止めと、まぶしい日に目を細めずに済むサングラスを挙げています。',
+    todo:c=>'朝の日焼け止めを、目尻まで毎日。まぶしい日は、サングラスか、つばのある帽子で、目を細めずに済むようにする。'+(c.t.tight||c.care('dry')?'夜は、目もとにも保湿剤を薄く。':''),quit:'まだ残っていない線のために、シワ用の高い美容液を買うこと',
+    days:90,look:'真顔で、同じ場所に線が残っていないか。朝の、同じ光の写真で比べます。',
+    yes:'真顔では見えないままなら｜この守り方を続けます。それ以上は足しません。',no:c=>'真顔でも残ってきたなら｜細かい線の手当てに進みます。'+(c.can('レチノール')?'日焼け止めと、'+(c.waits?'乾きが落ち着いてからの、':'')+'夜のレチノールの出番です。':'毎日の日焼け止めを優先します。'),
+    papers:['wrinkle8','sunscreen'],pages:['aging','apply']},
   {id:'lines-always',act:c=>c.may('レチノール')&&!c.waits?'retinol':'sun',buy:'日焼け止め',of:'lines',w:6,when:c=>c.h('linesT','always'),seen:[['linesT','always'],['tried','more'],['cost','high']],
     title:'高い保湿クリームに、お金をかける所ではないかもしれません',
-    why:c=>(c.tried('lines-dryday')?'ひと晩の保湿で差が出なかったなら、':'いつも同じくらい目立つなら、')+'乾きだけでは説明しにくい小ジワです。顔の小ジワの比較試験で差が出ているのは、レチノール（0.1%、8週間から1年）でした。毎日の日焼け止めにも、老化の進みを抑えた試験があります。',
+    why:c=>(c.tried('lines-dryday')?'ひと晩の保湿で差が出なかったなら、乾きだけでは説明しにくい小ジワです。':c.tried('lines-smile')?'真顔でも見えるようになったなら、乾きだけでは説明しにくい小ジワです。':c.h('linesT','always')?'いつも同じくらい目立つなら、乾きだけでは説明しにくい小ジワです。':'見分けがつかなくても、試験で確かめられた方法から始められます。')+'顔の小ジワの比較試験で差が出ているのは、レチノール（0.1%、8週間から1年）でした。毎日の日焼け止めにも、老化の進みを抑えた試験があります。',
     todo:c=>'朝の日焼け止めを毎日に。'+(c.may('レチノール')?c.waits?'レチノールは、まだ足さない。始めの1〜2か月は乾きが増えやすいので、朝晩の保湿で'+c.damp+'が落ち着いてから、夜だけ週2回で。':'それができたら、夜だけ、レチノールの入ったものを1つ、週2回から。':c.skip('レチノール')+'、これ1本に絞る。'),quit:'保湿クリームを、もっと高いものに替えること',
     days:84,look:'朝の同じ時刻、同じ光で撮った写真。',
     yes:c=>'浅く見えたら｜そのまま続けます。'+(c.may('レチノール')&&!c.waits?'レチノールの1年間の試験では、続けるほど変化が進みました。':'日焼け止めを毎日塗る組は、4年半の試験で、老化の進みが遅くなっていました。'),
@@ -639,7 +653,7 @@ const SkinInsight=(()=>{
     title:'乾きの小ジワかどうかは、ひと晩で確かめられます',
     why:'湿度70%の部屋から40%の部屋に移ると、30分で目元の小ジワが増えた、という日本人20人の実験があります。乾いて出るものと、いつもあるものでは、お金をかける所が変わります。真顔でも残る深い線は、また別に考えます。',
     todo:'今夜、片方の目元だけに保湿剤を塗る。明日の朝、同じ鏡で左右を比べる。',quit:'確かめる前に、シワ用の美容液を買うこと',
-    days:1,look:'塗った側と、塗らない側の差。',yes:'差があれば｜「シワが目立つのは？」で「乾いているときだけ」を選んでください。',no:'差がなければ｜「いつも」の、細かい線か、深い線かを選んでください。仮説が変わります。',
+    days:1,look:'塗った側と、塗らない側の差。',yes:'差があれば｜「シワが目立つのは？」で「乾いているときだけ」を選んでください。',no:'差がなければ｜笑ったときだけか、「いつも」の細かい線か、深い線かを選んでください。仮説が変わります。',
     papers:['humid','daytime'],pages:['dry']},
 
   // ---- ニキビ跡
@@ -691,7 +705,7 @@ const SkinInsight=(()=>{
     title:'跡は、横からの光で“色”か“形”かが分かります',
     why:'へこみや盛り上がりは、横から光を当てると影ができます。赤や茶色だけなら、影はできません。色の跡は時間と日焼け止め、形の跡は皮膚科の治療と、進む道が分かれます。形の跡の治療をまとめた研究でも、化粧品ではなく、医療の方法が比べられています。',
     todo:'今夜、部屋を暗くして、スマートフォンのライトを横から当て、跡に影ができるかを見る。',quit:'色か形かが分からないまま、跡用の化粧品を買うこと',
-    days:1,look:'跡に、影ができたか。',yes:again('近い見え方は？'),no:'どちらとも言えないなら｜皮膚科で見てもらうのが、早道です。',
+    days:1,look:'跡に、影ができたか。',yes:again('いちばん気になる跡は、どれ？'),no:'どちらとも言えないなら｜皮膚科で見てもらうのが、早道です。',
     papers:['scarcare'],pages:['aadscar','fade']},
 
   // ---- くすみ
@@ -723,7 +737,7 @@ const SkinInsight=(()=>{
     days:28,look:'相談の予約ができたか。本数が変わったか。',
     yes:'変わったら｜1か月ごとに、同じ光の写真で明るさを比べます。',no:'難しければ｜1人で続かないのは普通です。薬局でも相談できます。',
     papers:['smokecolor','quitcolor'],pages:['aging']},
-  {id:'dull-sun',act:'sun',buy:'日焼け止め',of:'dull',w:7,when:c=>c.h('dullT','sunny','yellow')||c.h('habl','nosun')||c.lacks('sun'),seen:[['dullT','sunny','yellow'],['habl','nosun'],['outside','long','work']],
+  {id:'dull-sun',act:'sun',buy:'日焼け止め',of:'dull',w:7,when:c=>c.h('dullT','sunny','yellow','dark')||c.h('habl','nosun')||c.lacks('sun'),seen:[['dullT','sunny','yellow','dark'],['habl','nosun'],['outside','long','work']],
     title:'くすみの主役は、汚れではなく、メラニンと黄みかもしれません',
     why:'日本人女性50人の肌を専門家が見た研究では、くすみの強さに最も関わっていたのは、メラニンと黄みでした。どちらも、洗って落とせるものではありません。日焼け止めを毎日塗る組は、4年半で、肌の老化の進みが24%少なくなっていた試験があります（オーストラリアの903人）。',
     todo:c=>(c.owns('sun')?'今の日焼け止めを、':'日焼け止めを1本決めて、')+'毎朝、人差し指と中指の長さ分塗る。首まで、同じように。',quit:'くすみを落とすための、角質ケアや拭き取り',
@@ -741,16 +755,16 @@ const SkinInsight=(()=>{
     title:'くすみは、いつ暗く見えるかで、打つ手が変わります',
     why:'日本人女性50人の研究では、くすみの強さに、メラニン、黄み、赤み、ざらつき、透明感が、それぞれ違う強さで関わっていました。朝も夜も同じなのか、夕方だけなのかで、見る所が変わります。',
     todo:'明日1日だけ、朝と夜に、同じ場所と光で顔を撮る。首も、一緒に写す。',quit:'理由が分からないまま、くすみ用の美容液を買うこと',
-    days:1,look:'朝と夜で、顔と首の色の差が変わったか。',yes:again('くすんで見えるのは、どんなとき？'),no:'朝も夜も同じなら｜「いつも、黄色っぽい」を選んでください。白目まで黄色いときは、急いで内科へ。',
+    days:1,look:'朝と夜で、顔と首の色の差が変わったか。',yes:again('くすんで見えるのは、どんなとき？'),no:'朝も夜も同じなら｜「いつも、黄色っぽい」か「いつも、全体に暗い」を選んでください。白目まで黄色いときは、急いで内科へ。',
     papers:['dullness'],pages:['nhsjaun']},
 
   // ---- 目の下のクマ
-  {id:'eyes-shade',act:'still',at:'',turn:'急に片側だけはれた、痛い、見えにくいなら｜クマではないかもしれません。眼科か皮膚科へ。',of:'eyes',w:8.6,last:true,when:c=>c.h('eyesT','shade'),seen:[['eyesT','shade'],['tried','swap'],['eyesR','itch','makeup']],
+  {id:'eyes-shade',act:'still',at:'',turn:'急に片側だけはれた、痛い、見えにくいなら｜クマではないかもしれません。眼科か皮膚科へ。',of:'eyes',w:8.6,last:true,when:c=>c.h('eyesT','shade'),seen:[['eyesT','shade'],['tried','swap'],['eyesR','itch','makeup','habit']],
     title:'そのクマは、色ではなく“影”かもしれません',
     why:'台湾の65人の調査では、クマの78%は、茶色い色、血管の青み、形の影が混ざったものでした。上を向いて薄くなるなら、影が主役の見込みです。治療をまとめた研究でも、影には注入や手術、塗り薬が向くのは茶色いクマ、と分けられています。',
-    todo:c=>'クマ用のクリームは、買い足さない。'+(c.h('eyesR','itch','makeup')?'目もとをこする回数も、減らす。':'')+'変えたいなら、美容皮膚科か形成外科で「影のクマ」と伝え、できることと費用を聞く。',quit:'クマを消すための、アイクリームの買い替え',doctor:true,
+    todo:c=>'クマ用のクリームは、買い足さない。'+(c.h('eyesR','itch','makeup','habit')?'目もとをこする回数も、減らす。':'')+'変えたいなら、美容皮膚科か形成外科で「影のクマ」と伝え、できることと費用を聞く。',quit:'クマを消すための、アイクリームの買い替え',doctor:true,
     days:14,look:'いろいろな時間に上を向いて、いつも薄くなるか。',
-    yes:'いつも薄くなるなら｜塗るもので変える相手ではなさそうです。メイクか、医療の相談に切り替えます。',no:'上を向いても残るなら｜色のクマも混ざっていそうです。「茶色いまま」か「青黒いまま」を選び直してください。',
+    yes:'いつも薄くなるなら｜塗るもので変える相手ではなさそうです。メイクか、医療の相談に切り替えます。',no:'上を向いても残るなら｜色のクマも混ざっていそうです。「茶色いまま」か「青黒い、赤紫のまま」を選び直してください。',
     papers:['circles','circlecare'],pages:[]},
   {id:'eyes-itch',act:'still',at:'',turn:'目が痛い、まぶしい、見えにくい、真っ赤になるなら｜待たずに眼科へ。',of:'eyes',w:8.5,when:c=>c.h('eyesR','itch'),seen:[['eyesR','itch'],['eyesT'],['trig','season']],
     title:'クマ用のクリームより、“かゆみ”を先に止めるほうが近道かもしれません',
@@ -759,10 +773,10 @@ const SkinInsight=(()=>{
     days:14,look:'目もとをこする回数が、減ったか。',
     yes:'減ったら｜ここで初めて、クマの色を見直します。同じ光の写真で比べます。',no:'減らなければ｜眼科で、かゆみの理由から見てもらいます。',
     papers:['circlerub'],pages:['nhsitch']},
-  {id:'eyes-brown',act:'sun',buy:'日焼け止め',of:'eyes',w:7,when:c=>c.h('eyesT','brown'),seen:[['eyesT','brown'],['eyesR','itch','makeup'],['habl','nosun']],
+  {id:'eyes-brown',act:'sun',buy:'日焼け止め',of:'eyes',w:7,when:c=>c.h('eyesT','brown'),seen:[['eyesT','brown'],['eyesR','itch','makeup','habit'],['habl','nosun']],
     title:'茶色いクマは、“こすれ”と“塗り残し”から見直すほうが早そうです',
     why:'茶色と青みの混ざったクマの24人では、ビタミンC・A・Eを合わせたものを8週間塗った側で、色の測定値が良くなっていました。けれど、こすられ、日差しが当たり続ける間は、塗ったものが追いつきにくいのかもしれません。目の下は、日焼け止めを塗り残しやすい所でもあります。',
-    todo:c=>'4週間、日焼け止めを目の下のキワまで塗り、落とすときは押さえるだけにする。'+(c.may('アスコルビン酸')?'ビタミンCを足すのは、そのあと、片側だけで。':''),quit:'クマを消すために、強い美容液を重ねること',
+    todo:c=>'4週間、日焼け止めを目の下のキワまで塗り、落とすときは押さえるだけにする。'+(c.h('eyesR','habit')?'つい触る癖は、触った回数を数えて、気づくところから。':'')+(c.may('アスコルビン酸')?'ビタミンCを足すのは、そのあと、片側だけで。':''),quit:'クマを消すために、強い美容液を重ねること',
     days:28,look:'同じ光の写真で、目の下の色。左右で比べます。',
     yes:'薄くなっていれば｜この塗り方を続けます。',no:c=>'変わらなければ｜'+(c.may('アスコルビン酸')?'ビタミンCのものを、片側だけ8週間試します。それでも変わらなければ、':'')+'皮膚科で、色の治療を相談できます。',
     papers:['circlecream','circlecare'],pages:['apply']},
@@ -776,8 +790,8 @@ const SkinInsight=(()=>{
   {id:'eyes-any',act:'still',at:'',of:'eyes',w:c=>c.h('eyesT','unk')?6.8:1,when:()=>true,seen:[['eyesT','unk'],['eyesR']],
     title:'買う前に、鏡を持って上を向いてみてください',
     why:'クマには、皮膚の茶色い色、透けた血管の青み、形の影の3つがあり、台湾の65人では、78%が混ざったものでした。上を向いて薄くなれば影、茶色いままなら色、青黒いままなら血管が主役の見込みです。どれかによって、選ぶものが変わります。',
-    todo:'今夜、明るい所で手鏡を持ち、正面と、天井を見る向きで、目の下を見比べる。',quit:'どのクマか分からないまま、クマ用のものを買うこと',
-    days:1,look:'上を向いたとき、クマが薄くなったか。残った色は、茶色か、青黒いか。',yes:again('鏡を持って上を向くと、クマは？'),no:'見分けにくいなら｜スマートフォンで、正面と上向きを撮って見比べてください。',
+    todo:'今夜、明るい所で手鏡を持ち、正面と、天井を見る向きで、目の下を見比べる。見分けにくいときは、同じ向きで写真を撮る。',quit:'どのクマか分からないまま、クマ用のものを買うこと',
+    days:1,look:'上を向いたとき、クマが薄くなったか。残った色は、茶色か、青黒いか。',yes:again('鏡を持って上を向くと、クマは？'),no:'写真でも見分けにくいなら｜クマの種類は、皮膚科で見分けてもらえます。買い足すのは、そのあとで間に合います。',
     papers:['circles'],pages:['aadwhole']},
 
   // ---- ほうれい線・たるみ
@@ -789,7 +803,7 @@ const SkinInsight=(()=>{
     yes:'変わったら｜形の変化は、とてもゆっくりです。半年ごとに、朝の同じ光の写真で比べます。',no:'難しければ｜1人で続かないのは普通です。薬局でも相談できます。',
     papers:['smoketwin'],pages:['aging']},
   {id:'sag-lift',act:c=>c.may('レチノール')&&!c.waits?'retinol':'sun',buy:'日焼け止め',of:'sag',w:8,when:c=>c.h('sagT','fold','jaw'),seen:[['sagT','fold','jaw'],['habw','wipe'],['cost','high'],['since','year']],
-    title:c=>c.h('sagT','jaw')?'フェイスラインは、肌の表面ではなく、“重さ”で動いているのかもしれません':'その線は、肌の表面ではなく、“重さ”で動いているのかもしれません',
+    title:c=>(c.h('sagT','jaw')?'フェイスライン':c.h('sagT','fold')?'その線':'そのたるみ')+'は、肌の表面ではなく、“重さ”で動いているのかもしれません',
     why:'20〜69歳の女性60人を、座った姿勢とあおむけで測ると、頬、目の下、ほうれい線のまわりの皮膚が動き、年齢が高いほど大きく動いていました。米国皮膚科学会は、クリームで持ち上げることはできず、見た目の変化も、あってごくわずかと案内しています。レチノールの8週間の試験で良くなっていたのは、小ジワ、色むら、ハリの評価でした。',
     todo:c=>'今夜、あおむけで手鏡を見る。薄くなる分は、塗っても動かない分です。残りの、小ジワとハリのために、朝の日焼け止めを毎日。'+(c.may('レチノール')?c.waits?'レチノールは、まだ足さない。'+c.damp+'が落ち着いてから、夜だけ少量、週2回で。':'それができたら、夜だけレチノールを少量、週2回から。':c.skip('レチノール')+'、日焼け止めに絞る。')+(c.h('habw','wipe')?'強いマッサージとローラーは、休む。':''),
     quit:'「引き上げる」とうたう高いクリームや、美顔器を買い足すこと',
@@ -814,7 +828,7 @@ const SkinInsight=(()=>{
     title:'立った顔と、寝た顔。見比べると、動いている線が分かります',
     why:'あおむけになると、頬やほうれい線のまわりの皮膚が動く、という測定があります（女性60人）。朝より午後のほうが、シワは目立つという測定もあります。重さで動く分なのか、1日の中で動く分なのかで、手を打つ所が変わります。',
     todo:'今夜、明るい所で、立った顔とあおむけの顔を、手鏡で見比べる。明日の朝も、もう一度見る。',quit:'見比べる前に、引き上げるクリームを買うこと',
-    days:1,look:'あおむけで、どのくらい薄くなるか。朝と夜で、違うか。',yes:again('近いのはどれ？'),no:'差が小さいなら｜「ほうれい線が、くっきりしてきた」を選んでください。',
+    days:1,look:'あおむけで、どのくらい薄くなるか。朝と夜で、違うか。',yes:again('いちばん気になるのは、どれ？'),no:'差が小さいなら｜「ほうれい線や口もとの線が、くっきりしてきた」を選んでください。',
     papers:['lying','daytime'],pages:['sagging']},
 
   // ---- 赤み（症状や反応があるときは、rest の計画が先）
@@ -862,15 +876,25 @@ const SkinInsight=(()=>{
     days:14,look:'剃った翌日の、赤みとブツブツ。剃らない所と比べます。',
     yes:'減ったら｜剃り方が関わっていた見込みです。この剃り方を続けます。',no:'変わらなければ｜剃り方だけの話ではなさそうです。2週間を超えて続くなら、皮膚科へ。',
     papers:['shave340','shavereview'],pages:['shave']},
-  {id:'red-any',act:'still',at:'F',of:'red',w:1,when:()=>true,seen:[['redW']],
+  {id:'red-any',act:'still',at:'F',of:'red',w:c=>c.h('redT','mixed')?6.4:1,when:()=>true,seen:[['redT','mixed'],['redW']],
     title:'赤みは、いつ出るかで次の一手が決まります',
     why:'化粧品のあとならその1本、暑さや食事のあとなら体の反応、いつもなら別の理由。米国皮膚科学会は、顔の赤みの理由を10通り挙げています。見た目だけでは分けられません。',
     todo:'2週間、赤くなった日と、その直前にしたことを書く。',quit:'いつ赤くなるか分からないまま、赤み用の化粧品を足すこと',doctor:true,
     days:14,look:'赤くなる前に、いつも同じことをしていないか。',yes:again('赤くなるのはどんなとき？'),no:'2週間を超えて続くなら｜メモを持って皮膚科へ。',
     papers:['flush'],pages:['redness']},
 
+  // ---- 一覧にない悩み
+  {id:'base-other',act:'still',at:'',of:'base',w:8.5,when:c=>c.h('care','other'),seen:['一覧の悩みには、近いものがない',['since'],['trig'],['tried']],
+    turn:'痛い、かゆい、赤く広がるなら｜「最初から答え直す」で、いまの症状を選んでください。大切なことから、先に出します。',
+    title:'名前のない悩みは、“いつ・どこに・どんなとき”から見えてきます',
+    why:'一覧の11の悩みに当てはまらないなら、足りないのは化粧品ではなく、手がかりのほうかもしれません。ここで何かを足すと、変わった理由が、かえって分からなくなります。気づいたことを書いておけば、当てはまる悩みが見えてくることも、そのまま相談に使えることもあります。',
+    todo:'2週間、気になった日に、3つだけ書く。「どこが」「いつ」「その前に何をしたか」。今日のうちに、同じ場所と光で写真を1枚。手入れは今のまま、この悩みのためのものは足さない。',quit:'名前の分からない悩みに、合いそうな化粧品を次々と試すこと',hold:['保湿剤','洗顔料'],
+    days:14,look:'くり返し出てくる、場所、時間、きっかけがあるか。',
+    yes:'近いものが見えてきたら｜「気になるのはどれですか？」を選び直してください。提案が、その悩みのものに変わります。',no:'気にならなくなったら｜それも、1つの答えです。今の手入れを、そのまま続けます。',
+    papers:['asklist'],pages:['simple']},
+
   // ---- 基本（気になることがない人）
-  {id:'base-three',act:'still',at:'',of:'base',w:8,buy:c=>basics(c).now[0]||'',order:c=>basics(c).now,when:c=>c.lacks('wash')||c.lacks('sun')&&!c.h('itchy','both')||!c.known('have')||c.lacks('cream')&&(!c.h('age','u15','teen')||c.h('feel','tight','part')),seen:[['have'],['habw','nocream'],['foam','rare'],['goal','find','less']],
+  {id:'base-three',act:'still',at:'',of:'base',w:8,buy:c=>basics(c).now[0]||'',order:c=>basics(c).now,when:c=>!c.h('care','other')&&(c.lacks('wash')||c.lacks('sun')&&!c.h('itchy','both')||!c.known('have')||c.lacks('cream')&&(!c.h('age','u15','teen')||c.h('feel','tight','part'))),seen:[['have'],['habw','nocream'],['foam','rare'],['goal','find','less']],
     turn:'つっぱる、ベタつくなど、気になることが出てきたら｜数は増やさずに、「最初から答え直す」で、その悩みを選んでください。',
     title:c=>{const {now,then}=basics(c),n=now.length+then.length;return c.owns('none')?'そろえるのは、'+n+'つだけ。'+(n>1?'それも“1つずつ”です':'一式は要らなさそうです'):n>1?'足りないのは、あと'+n+'つ。足すのは“1つずつ”です':'足りないのは、あと1つだけです'},
     why:'オーストラリアの903人を4年半追った試験では、日焼け止めを毎日塗る組は、気が向いたときだけの組より、肌の老化の進みが24%少なめでした。保湿剤は、湿疹のある約6,600人の試験をまとめても、どれが優れているか、確かな差は見つかっていません。米国で売れている体用の保湿剤には、同じ量で95倍の値段の開きもありました。困っていない肌なら、一式そろえるより、手ごろなものを少ない数で切らさないほうが、理にかなっていそうです。',
@@ -879,7 +903,7 @@ const SkinInsight=(()=>{
     days:28,look:'赤み、かゆみ、ブツブツが出ていないか。写真も、今日のものと並べます。',
     yes:c=>'何も起きていなければ｜'+(basics(c).then.length?'次は、日焼け止めを1つ足します。「使うもの」に、数値と種類の選び方が出ます。':'その数で足りている見込みです。次を足すのは、気になることが出てきてからで間に合います。'),no:'赤み、かゆみ、ブツブツが出たなら｜最後に足した1つを休みます。1つずつ始めていれば、どれが合わなかったのか、見分けがつきます。',
     papers:['sunscreen','emollient','pricerange'],pages:['facewash','test']},
-  {id:'base-any',act:'still',at:'',of:'base',w:1,when:c=>c.owns('wash')&&(c.owns('sun')||c.h('itchy','both'))&&(c.owns('cream')||c.h('age','u15','teen')&&!c.h('feel','tight','part')),seen:[['have'],['feel'],['goal']],
+  {id:'base-any',act:'still',at:'',of:'base',w:1,when:c=>!c.h('care','other')&&c.owns('wash')&&(c.owns('sun')||c.h('itchy','both'))&&(c.owns('cream')||c.h('age','u15','teen')&&!c.h('feel','tight','part')),seen:[['have'],['feel'],['goal']],
     turn:'つっぱる、ベタつくなど、気になることが出てきたら｜数は増やさずに、「最初から答え直す」で、その悩みを選んでください。',
     title:'いま何も足さないのは、手抜きではなく“足りている”からかもしれません',
     why:'基本のものがそろっていて、困っていることもない。それなら、足す理由のほうが見当たりません。米国で売れている体用の保湿剤174品では、同じ量の値段に95倍の開きがあり、効き目を比べた資料は、わずかでした。次の1本より役に立ちそうなのは、いまの肌の記録です。変わったときに、いつから、どう変わったのかを、比べられます。',
@@ -967,7 +991,7 @@ const SkinInsight=(()=>{
     days:30,look:'朝と夜、切らさず続けられたか。',
     yes:'続いたら｜それが、合うものの第一候補です。',no:'続かなければ｜香り・ベタつき・手間のどれが理由かを、控えておきます。次に選ぶときの手がかりです。',
     papers:['emollient','ceramide','pricerange'],pages:[]},
-  {id:'way-side',act:'still',of:'way',w:6.25,when:c=>c.care('base')&&(c.lacks('cream')||c.lacks('sun')||!c.known('have')),seen:[['past','one','many','lost'],['sting'],['goal','find']],
+  {id:'way-side',act:'still',of:'way',w:6.25,when:c=>c.care('base')&&!c.h('care','other')&&(c.lacks('cream')||c.lacks('sun')||!c.known('have')),seen:[['past','one','many','lost'],['sting'],['goal','find']],
     turn:'水ぶくれ、強い腫れ、息苦しさが出たら｜その場で洗い流して、待たずに医療機関へ。',
     title:'足すものは、はじめの3日だけ“頬の片側”から始めると、戻しやすくなります',
     why:'合わない化粧品は、塗ってすぐではなく、何日かたってから赤くなることがあります。米国皮膚科学会も、新しいものは、狭い所で7〜10日試してから使うようすすめています。はじめから顔全体に塗ると、合わなかったときに、全部が荒れます。',
@@ -1062,7 +1086,7 @@ const SkinInsight=(()=>{
     yes:'右が明るければ｜両側に広げます。足すのは、その1つだけです。',no:'差がなければ｜目の下の色に、塗るもので届くのは、ここまでのようです。皮膚科で、色の治療を相談できます。',
     papers:['circlecream'],pages:[]},
   {id:'eyes-end',after:true,act:'clinic',of:'eyes',w:0,last:true,doctor:true,when:()=>false,step:true,seen:[['eyesT'],['since','half','year']],
-    title:'塗って変わらないクマは、“どの治療か”を聞く番です',
+    title:c=>c.past.some(x=>x.live&&x.id==='eyes-any')?'見分けにくいクマは、“どの種類か”を聞く番です':'塗って変わらないクマは、“どの治療か”を聞く番です',
     why:c=>sofar(c)+'39の研究をまとめた報告では、くぼみの影には注入、皮膚のたるみには手術、茶色いクマには塗り薬やピーリングが向くと分けられていました。質の高い研究は少ないので、急いで決める必要はありません。メイクで補いながら付き合う、という選び方もあります。',
     todo:c=>booking(c)+'聞くのは、自分のクマの種類、できること、休む日数、費用の4つ。',quit:NOMORE,days:30,look:'相談するかどうかを、決められたか。',yes:VISITED,no:NOTYET,
     papers:['circlecare'],pages:[]},
@@ -1101,6 +1125,11 @@ const SkinInsight=(()=>{
     days:30,look:'30日のうち、何日できたか。',
     yes:'20日以上できたら｜その1つは、習慣になりそうです。次の1つは、そのあとで足します。',no:'20日に届かなければ｜困っていない肌なら、いまは無理に続けなくてもかまいません。気になることが出てきたら、選び直してください。',
     papers:['sunscreen'],pages:[]},
+  {id:'base-seen',after:true,act:'clinic',of:'base',w:0,last:true,doctor:true,when:()=>false,step:true,seen:['一覧の悩みには、近いものがない',['since','half','year']],
+    title:'2週間の記録があれば、名前が分からないままでも、皮膚科で相談できます',
+    why:'続いているのに名前が分からないなら、化粧品で当てにいくより、見てもらうほうが早そうです。聞きたいことを先に書いた一覧があると、診察で質問しやすくなった、という16の論文のまとめもあります（がんの診察での結果です）。',
+    todo:c=>visit4(c)+family(c)+'3つを書いた記録と写真、「伝える」のシートを、そのまま見せる。',quit:'名前の分からないまま、化粧品を買い足すこと',days:30,look:'受診できたか。',yes:VISITED,no:NOTYET,
+    papers:['asklist'],pages:[]},
   // Everything that was checked is settled: the way it is done now stays as it is.
   {id:'way-keep',after:true,act:'still',at:'',of:'way',w:0,when:()=>false,step:true,seen:[],
     title:c=>last4(c,'次の1本より、“何も変えない30日”を試す番です','治療のあいだは、化粧品を“変えない”ほうが、薬の働きを見分けやすくなります','いまのやり方が、合っている見込みです',told(c,0,'先に確かめることは、済みました')),
@@ -1122,6 +1151,7 @@ const SkinInsight=(()=>{
   // aye and nay: what yes and no lead to when it is not good or no: fix (a question is
   // answered again), skip (the days begin anew), pass (on to the next), off (settled), turn.
   // go: it helped, and the concern still goes on. say: the labels, where the text is not enough.
+  // lost: what follows for those who looked and cannot tell. miss: how they say so, "label｜what follows".
   // whole: yes and no say already on how many days it was done.
   const look=c=>({plug:['pores-plug'],open:[scant(c)&&!young(c)?'pores-droop':'pores-open'],droop:[droop(c)?'pores-droop':'pores-open']})[list(c.a.poresT)[0]]||(c.known('poresT')?['pores-open']:['pores-any'])
   const smoke={did:'禁煙に取り組んだ',nay:'pass',go:true},washed=['acne-foam','acne-swap','acne-white','acne-base'],touched=['acne-touch','acne-hair',...washed]
@@ -1140,7 +1170,7 @@ const SkinInsight=(()=>{
     'dry-amount':{did:'保湿剤の量を増やした',step:true,next:['dry-age','dry-rich','end']},
     'dry-age':{did:'最後に、油分のあるクリームを塗った',next:['dry-cleanser','end']},
     'dry-flake':{did:'粉をふく所に、ワセリンかクリームを重ねた',next:['end']},
-    'dry-any':{did:'乾く時間を、1日見た',aye:'fix',fix:'dryT',next:['dry-amount']},
+    'dry-any':{did:'乾く時間を、1日見た',aye:'fix',fix:'dryT',next:['dry-amount'],lost:['dry-amount']},
     'dry-rich':{did:'保湿剤を、濃いものにした',next:['dry-cleanser','end']},
     'shine-turn':{next:c=>stiff(c)?['dry-cleanser','shine-nia','shine-hold']:['shine-nia','shine-hold']},
     'shine-foam':{next:['shine-nia','shine-hold']},
@@ -1151,9 +1181,9 @@ const SkinInsight=(()=>{
     'shine-all':{next:['shine-hold']},
     'shine-nia':{did:'ナイアシンアミドを、額と鼻に使った',next:['shine-hold']},
     'shine-press':{next:['end']},'shine-hold':{next:['end']},
-    'shine-any':{did:'皮脂の出る所を、紙で確かめた',aye:'fix',fix:'shineT',nay:'off',next:[]},
+    'shine-any':{did:'皮脂の出る所を、紙で確かめた',aye:'fix',fix:'shineT',nay:'off',next:[],lost:['shine-nia','shine-hold']},
     'pores-turn':{next:c=>slick(c)||cheekOnly(c)?['pores-open']:droop(c)?['pores-droop']:c.t.night&&!c.h('back','gentle')?['pores-foam','pores-acid','end']:['pores-acid','end']},
-    'pores-foam':{step:c=>c.h('foam','night','rare'),next:c=>cheekOnly(c)?['pores-open']:droop(c)?['pores-droop']:c.can('サリチル酸')?['pores-acid','end']:['pores-zone','end']},
+    'pores-foam':{step:c=>c.h('foam','night','am','rare'),next:c=>cheekOnly(c)?['pores-open']:droop(c)?['pores-droop']:c.can('サリチル酸')?['pores-acid','end']:['pores-zone','end']},
     'pores-strong':{go:look,next:look},
     'pores-rough':{next:c=>c.h('poresT','plug')?c.can('サリチル酸')?['pores-plug']:['end']:droop(c)?['pores-droop']:scant(c)?young(c)?['pores-calm']:['pores-dry']:['pores-open']},
     'pores-zone':{did:'額と鼻、頬で、洗い方と塗り方を分けた',step:true,say:['両方とも軽くなった','ざらつきは、変わらない'],next:c=>droop(c)?['pores-droop']:c.h('poresT','open')?['pores-open']:c.t.night&&!c.h('back','gentle')?['pores-foam','pores-acid','end']:['pores-acid','end']},
@@ -1162,9 +1192,9 @@ const SkinInsight=(()=>{
     'pores-open':{step:c=>!scant(c),next:['pores-droop','end']},
     'pores-calm':{did:'毛穴のケアを足さずに、洗顔だけにした',nay:c=>young(c)?'off':'no',next:['end'],found:'その毛穴とは、付き合い方が決まりました｜いつもの洗顔だけにしても気にならないなら、取り除くケアも、引き締めるものも、足さなくて済みます。｜鏡は、腕を伸ばした距離で見る。'},
     'pores-droop':{step:c=>!c.h('age','u15','teen'),next:['end']},'pores-acid':{did:'額と鼻に、サリチル酸の洗顔料を使った',next:['end']},
-    'pores-any':{aye:'fix',nay:'fix',fix:'poresT',next:[]},
+    'pores-any':{did:'明るい所で、毛穴の見え方を確かめた',aye:'fix',nay:'fix',fix:'poresT',next:[],lost:c=>cheekOnly(c)||scant(c)?['pores-dry','pores-open','end']:['pores-zone','end']},
     'acne-deep':{go:true},'acne-scar':{go:true},'acne-many':{go:true},'acne-late':{go:true,pass:'先に、化粧品でできることを試す',next:touched},
-    'acne-clinic':{did:'前の薬の名前と期間を、確かめた',kind:'look',go:true,nay:'skip',next:[]},
+    'acne-clinic':{did:'前の薬の名前と期間を、確かめた',kind:'look',go:true,nay:'skip',say:['分かった','まだ、調べていない'],next:[],lost:['end'],miss:'調べたが、わからない｜名前が分からなくても、相談できます。「前に塗り薬を使ったが、名前は分からない」と、そのまま伝えます。'},
     'acne-care':{did:'処方された薬を続けた',kind:'look',next:['end']},
     'acne-turn':{did:c=>c.h('back','moist')?'保湿剤を、乾く所だけにした':c.h('back','strong','peel')?'洗顔を朝と夜の2回にして、はがすケアを休んだ':'朝も夜も、洗顔料で洗った',next:['end']},
     'acne-cycle':{did:'生理の日と、新しくできた日を記録した',go:['end'],next:['end'],found:'増える時期が、読めるようになりました｜いつ増えるかが分かっていれば、その時期に化粧品を替えて、かえって荒らすことを避けられます。｜生理の前の1週間は、新しいものを始めない。印は、そのまま続ける。'},
@@ -1175,32 +1205,33 @@ const SkinInsight=(()=>{
     'acne-stress':{did:'忙しさと、新しくできた数を記録した',go:touched,next:touched,found:'増える時期が、読めるようになりました｜忙しい時期に増えると分かっていれば、その時期に化粧品を替えて、かえって荒らすことを避けられます。｜忙しい時期は、新しいものを始めない。'},
     'acne-mask':{did:'マスクの前後に、保湿剤を塗った',next:['acne-foam','acne-white','acne-base']},
     'acne-sweat':{did:'汗を、早めに流した',next:touched},'acne-white':{next:['end']},'acne-base':{next:['end']},
-    'spots-change':{go:true},'spots-scar-acne':{next:['end']},'spots-turn':{did:'美容液と、はがすケアを休んだ',go:true,next:['end']},
-    'spots-sun':{go:true,nay:'skip',say:['25日以上、塗れた','25日に届かない'],next:[]},
+    'spots-change':{go:true},'spots-raised':{found:'その盛り上がりは、急いで取らなくてよいと分かりました｜心配ないと言われたなら、そのままでもかまいません。塗って平らにするものではないので、シミ用の化粧品も、足さなくて済みます。｜形や色が変わったら、もう一度見てもらう。'},'spots-scar-acne':{next:['end']},'spots-turn':{did:'美容液と、はがすケアを休んだ',go:true,next:['end']},
+    'spots-sun':{go:true,nay:'skip',say:['25日以上、塗れた','25日に届かない・数えていない'],next:[]},
     'spots-both':{did:'色つきの日焼け止めに替えた',next:['end']},'spots-haze':{did:'色つきの日焼け止めに替えた',next:['end']},
     'spots-clear':{nay:'skip',mid:'増えていないが、薄くしたい｜次は、化粧品を足さずに、皮膚科で聞く番です。',next:['end']},'spots-freckle':{nay:'skip',mid:'濃くなっていないが、薄くしたい｜次は、化粧品を足さずに、皮膚科で聞く番です。',next:['end']},'spots-scar':{next:['end']},'spots-any':{did:'写真を撮って、見え方を確かめた',aye:'fix',fix:'spotsT',next:['end']},
     'lines-turn':{did:'美容液と、はがすケアを休んだ',go:true,next:['end']},'lines-smoke':smoke,
-    'lines-dryday':{did:'片方の目もとだけ、ひと晩保湿した',next:['lines-always']},'lines-always':{step:true,next:['end']},'lines-deep':{say:['深くなっていない','変わらないので、早く変えたい'],next:['end']},
-    'lines-any':{aye:'fix',nay:'fix',fix:'linesT',next:[]},
+    'lines-dryday':{did:'片方の目もとだけ、ひと晩保湿した',next:['lines-always']},'lines-smile':{did:'日焼け止めを、目尻まで毎日塗った',next:['lines-always','end']},'lines-always':{step:true,next:['end']},'lines-deep':{say:['深くなっていない','変わらないので、早く変えたい'],next:['end']},
+    'lines-any':{did:'片方の目元だけ、ひと晩保湿した',aye:'fix',nay:'fix',fix:'linesT',next:[],lost:['lines-always','end']},
     'mark-raise':{},'mark-dent':{},'mark-first':{did:'新しいニキビを、週1回数えた',go:true,next:['end']},
     'mark-rush':{did:'はがすケアと、拭き取りを休んだ',go:true,next:['end']},'mark-red':{next:['end']},'mark-brown':{next:['end']},
     'mark-any':{did:'横から光を当てて、跡を見た',aye:'fix',fix:'markT',next:['end']},
     'dull-pale':{body:true,go:true},'dull-rub':{did:'こする洗い方と、拭き取りを休んだ',next:c=>tired(c)?['dull-sleep','dull-sun']:['dull-sun']},
     'dull-sleep':{did:'寝る時間を、30分増やした',step:true,next:['dull-sun']},'dull-smoke':smoke,
     'dull-sun':{step:true,nay:'skip',say:['塗れて、差が縮まった','塗れない日が多かった'],mid:'塗れたが、変わらない｜日差しだけの話では、なさそうです。くすみの“もと”を、皮膚科で見てもらう番です。',next:['end']},
-    'dull-dry':{did:'顔の右半分に、保湿剤を重ねた',next:['dull-sun']},'dull-any':{aye:'fix',nay:'fix',fix:'dullT',next:[]},
+    'dull-dry':{did:'顔の右半分に、保湿剤を重ねた',next:['dull-sun']},'dull-any':{did:'朝と夜に、同じ光で顔を撮った',aye:'fix',nay:'fix',fix:'dullT',next:[],lost:c=>tired(c)?['dull-sleep','dull-sun','end']:['dull-sun','end']},
     'eyes-shade':{did:'上を向いて、影の動きを見た',nay:'fix',fix:'eyesT',next:[],found:'そのクマは、塗って追いかけなくてよいと分かりました｜いつ見ても、上を向くと薄くなるなら、色ではなく、形の影が主役の見込みです。クリームを替えても、影には届きにくいので、ここで買い替えを止められます。｜気になる日は、メイクで明るさを足す。変えたくなったら、美容皮膚科か形成外科で「影のクマ」と伝え、できることと費用を聞く。'},'eyes-clinic':{go:true},'eyes-itch':{did:'こすらずに、目もとを冷やした',go:true,next:['eyes-clinic']},
     'eyes-brown':{did:'目の下のキワまで、日焼け止めを塗った',next:['eyes-vitc','end']},'eyes-blue':{did:'寝る時間を、30分増やした',next:['end']},
-    'eyes-vitc':{did:'ビタミンCのものを、片側だけ塗った',next:['end']},'eyes-any':{aye:'fix',nay:'skip',fix:'eyesT',next:[]},
+    'eyes-vitc':{did:'ビタミンCのものを、片側だけ塗った',next:['end']},'eyes-any':{did:'正面と上向きで、目の下を見比べた',aye:'fix',nay:'pass',fix:'eyesT',next:[],lost:['end']},
     'sag-smoke':smoke,'sag-lift':{step:true,next:['end']},'sag-puff':{did:'朝と昼の顔を、写真で比べた',next:['sag-clinic'],found:'朝のむくみは、昼には引くと分かりました｜形が変わったのではなく、寝ているあいだに顔へ寄った水分が、昼までに動いていく見え方のようです。引き上げるケアも、美顔器も、足さなくて済みます。｜たるみが気になっても、朝いちばんの顔では決めない。見比べるのは、昼の同じ時刻にする。'},
-    'sag-noon':{did:'昼に、片側だけ保湿した',next:['sag-lift']},'sag-any':{aye:'fix',nay:'fix',fix:'sagT',next:[]},
+    'sag-noon':{did:'昼に、片側だけ保湿した',next:['sag-lift']},'sag-any':{did:'立った顔とあおむけの顔を、見比べた',aye:'fix',nay:'fix',fix:'sagT',next:[],lost:['sag-lift','end']},
     'red-flush':{did:'赤くなった場面を記録した',go:['end'],next:['red-always','end'],found:'赤くなる場面が、分かっています｜場面が分かっていれば、赤みを消す化粧品を探すより、その場面を減らすほうが近道です。｜メモにあった場面を、1つだけ減らしてみる。'},'red-always':{did:'使う化粧品を、3つまでに減らした',step:true,next:['end']},
     'red-sun':{did:'外に出る日に、日焼け止めを塗り直した',go:true,next:['end']},'red-nose':{did:'鼻をかむ紙を替えて、小鼻のまわりを守った',next:['end']},
+    'base-other':{did:'気になった日と場面を、書きとめた',aye:'fix',fix:'care',nay:'off',mid:'続いているが、まだ分からない｜書いたものと写真が、そのまま手がかりになります。皮膚科で見てもらう番です。',next:['base-seen']},'base-seen':{},
     'base-three':{did:'基本のものを、1つずつ足した',nay:'fix',fix:'now',next:['end']},'base-any':{did:'何も足さずに、写真で見比べた',nay:'fix',fix:'care',next:['end']},'base-end':{did:'1つだけを、続けた',nay:'off',whole:true,next:[]},
-    'red-season':{did:'その時期に、帰ってすぐ洗い流した',next:['end']},'red-shave':{did:'剃り方を変えた',next:['end']},'red-any':{did:'赤くなった日を記録した',aye:'fix',fix:'redT',next:['end']}
+    'red-season':{did:'その時期に、帰ってすぐ洗い流した',next:['end']},'red-shave':{did:'剃り方を変えた',next:['end']},'red-any':{did:'赤くなった日を記録した',aye:'fix',fix:'redT',next:['end'],lost:['red-always','end'],miss:'記録したが、わからない｜きっかけが分からなくても、使うものを減らして確かめられます。'}
   }
   for(const r of rules)Object.assign(r,day[r.id])
-  const byId=Object.fromEntries(rules.map(r=>[r.id,r]))
+  const byId=Object.fromEntries(rules.map(r=>[r.id,r])),closes=id=>/-(end|seen)$/.test(id)
   // What was done, where the rule itself does not say it.
   const deeds={moist:'保湿の塗り方を変えた',gentle:'洗い方をやさしくした',cheek:'朝、頬には洗顔料を使わなかった',zone:'額と鼻だけ、朝も夜も洗った',bare:'額と鼻の保湿を減らした',foam:'朝も夜も、洗顔料で洗った',acid:'サリチル酸の洗顔料を使った',med:'薬用の洗顔料を使った',
     nia:'ナイアシンアミドの保湿剤を使った',retinol:'レチノールを、夜に使った',sun:'日焼け止めを、毎日塗った',press:'昼に、皮脂を紙で押さえた',rest:'使う化粧品を減らした',clinic:'',still:''}
@@ -1225,8 +1256,9 @@ const SkinInsight=(()=>{
     const fits=k=>!rule.cite?.[k]||rule.cite[k](c)
     return {id:rule.id,of,...text,seen:[...tried,...clues(rule,c)].slice(0,4),days:rule.days,yes,no,turn,act,at:value(rule.at??places[act],c),dial:value(rule.dial,c)||null,papers:rule.papers.filter(fits),pages:rule.pages.filter(fits),
       doctor:!!value(rule.doctor,c),buy:value(rule.buy,c)||'',hold:value(rule.hold,c)||[],drop:value(rule.drop,c)||[],last:!!rule.last,light:!!value(rule.light,c),rich:!!value(rule.rich,c),tint:!!rule.tint,later:value(rule.later,c)||'',order:value(rule.order,c)||[],start:0,
-      mid,label,aye:rule.aye||'good',nay:value(rule.nay,c)||'no',fix:rule.fix||'',pass:rule.pass||'',body:!!rule.body,whole:!!rule.whole,visit:act==='clinic'&&rule.kind!=='look',end:/-end$/.test(rule.id)}
+      mid,label,aye:rule.aye||'good',nay:value(rule.nay,c)||'no',fix:rule.fix||'',pass:rule.pass||'',body:!!rule.body,whole:!!rule.whole,visit:act==='clinic'&&rule.kind!=='look',end:closes(rule.id),miss:rule.lost?missed(rule):null}
   }
+  const missed=rule=>(rule.miss||'見たが、わからない｜わかりました。見分けられなくても、できることから進めます。').split('｜')
   const weigh=(l,c)=>l.map(r=>({r,n:value(r.w,c)+clues(r,c).length/100})).sort((x,y)=>y.n-x.n)
   // over: ids that are finished, or were tried in vain.
   const best=(of,c,over)=>weigh(rules.filter(r=>r.of===of&&!r.after&&!over?.has(r.id)&&r.when(c)),c)[0]?.r
@@ -1239,7 +1271,7 @@ const SkinInsight=(()=>{
     return checks.filter(x=>byId[x.id]&&(['good','off','back'].includes(x.r)||at-x.at<180*DAY)).map(x=>{
       const rule=byId[x.id],cc={...c,...season(c.a,x.at-x.d*DAY),for:x.of},w=words(rule,cc)
       return {...x,live:x.at>=walked,place:value(rule.at??places[x.act],cc)||'',dial:value(rule.dial,cc)||null,go:!!rule.go,found:rule.found||'',
-        did:value(rule.did,cc)||deeds[x.act]||'',label:{good:w.label.good,back:w.label.good,same:w.mid?.[0]||w.label.no,no:w.label.no,turn:'途中で、別の悩みが出た'}[x.r]||'',buy:value(rule.buy,cc)||'',rich:!!value(rule.rich,cc),end:/-end$/.test(x.id)}
+        did:value(rule.did,cc)||deeds[x.act]||'',label:{good:w.label.good,back:w.label.good,same:w.mid?.[0]||'はっきりしない',no:w.label.no,turn:'途中で、別の悩みが出た',pass:rule.lost?missed(rule)[0]:''}[x.r]||'',buy:value(rule.buy,cc)||'',rich:!!value(rule.rich,cc),end:closes(x.id)}
     })
   }
   // For the sheet: what was done, for how long, and what the visitor said of it. No reading.
@@ -1277,11 +1309,11 @@ const SkinInsight=(()=>{
     const c={...base,for:of},mine=c.past.filter(x=>x.of===of),live=mine.filter(x=>x.live),last=live.at(-1)
     const over=new Set(mine.filter(x=>x.r!=='good'||x.live).map(x=>x.id))
     if(!last)return best(of,c,over)||byId[of+'-any']
-    const from=byId[last.id],helped=last.r==='good',ends=byId[of==='pores'&&quiet(c)&&!over.has('pores-calm')?'pores-calm':of+'-end'],tried=live.filter(vain)
+    const from=byId[last.id],helped=last.r==='good',ends=byId[of==='pores'&&quiet(c)&&!over.has('pores-calm')?'pores-calm':c.h('care','other')?'base-seen':of+'-end'],tried=live.filter(vain)
     if(last.r==='off'||helped&&!from.go)return null
     if(last.r==='back'&&from===ends||!helped&&last.r!=='turn'&&enough(tried,of,c))return ends
     const fits=r=>!over.has(r.id)&&(r.when(c)||value(r.step,c))&&!blocked(r,c)
-    const list=last.r==='turn'?[]:value(helped?from.go===true?[]:from.go:from.next||[],c)
+    const list=last.r==='turn'?[]:value(helped?from.go===true?[]:from.go:last.r==='pass'&&from.lost||from.next||[],c)
     for(const id of list){
       if(id==='end')return ends
       if(fits(byId[id]))return byId[id]
@@ -1382,12 +1414,13 @@ const SkinInsight=(()=>{
   function asks(x){
     if(x.id==='way-keep')return [['skip',x.label.good,x.yes[1]]]
     const later='日数を、今日から数え直します。'
-    if(x.visit)return [...(x.body?[['good','受診できた',x.yes[1]]]:[['derm','受診して、治療が始まった','ここからは、医師の指示を優先します。'],['good','受診して、心配ないと言われた','確かめられて、よかったです。']]),
+    if(x.visit)return [...(x.body?[['good','受診できた',x.yes[1]]]:[['derm','受診して、治療が始まった','ここからは、医師の指示を優先します。'],['good','受診して、心配ない・様子見と言われた','確かめられて、よかったです。']]),
       ...(x.no[0]==='まだなら'?[]:[['worse',x.label.no,x.no[1]]]),['skip','まだ、行けていない','「伝える」のシートだけ、先に作っておきましょう。'+later],
       ...(x.end&&x.of!=='acne'&&x.of!=='red'?[['off','相談しないことにした','それも、1つの答えです。気が変わったら、いつでもここから始められます。']]:x.pass?[['pass',x.pass,'わかりました。数が増える、痛む、跡が残るときは、待たずに皮膚科へ。']]:[])]
-    const watch=x.aye==='fix'||x.days<2,early=x.later?[['skip',x.later,later]]:[]
+    // Nobody is left without a row: who looked and cannot tell goes on, who did not look may begin again.
+    const watch=x.aye==='fix'||x.days<2,early=x.later?[['skip',x.later,later]]:[],lost=x.miss&&x.nay!=='pass'?[['pass',...x.miss]]:[]
     return [[x.aye,x.aye==='fix'&&x.nay==='fix'?'見分けがついた':x.label.good,x.yes[1]+(x.aye!=='fix'&&x.beside?.some(y=>y.id!=='tried')?'いっしょに変えた習慣も、続けます。':'')],...(x.mid?[['same',...x.mid]]:[]),...(x.nay==='fix'&&x.aye==='fix'?[]:[[x.nay,x.label.no,x.no[1]]]),
-      ...(watch?[['skip','まだ、確かめていない',later]]:[['turn','途中で、別の悩みが出た',''],...early,...(x.nay==='skip'||x.whole?[]:[['not','できない日が多かった','']])])]
+      ...lost,...(watch?[['skip','まだ、確かめていない',later]]:[['turn','途中で、別の悩みが出た',''],...early,...(x.nay==='skip'||x.whole?[]:[['not','できない日が多かった','']]),...(x.nay==='off'||x.nay==='skip'&&!x.mid?[]:[['unsure','わからない・見ていなかった','']])])]
   }
 
   // While skin is sore nothing may be added, but there is still an order to follow.
@@ -1403,12 +1436,12 @@ const SkinInsight=(()=>{
     // Red from the sun, and a nose rubbed raw, are told by the visitor's own words. A sunscreen that went wrong is the
     // first thing to look at when a cosmetic turns the skin red, but only while nothing hurts.
     const burnt=h('care','red')&&a.redT==='sun',raw=h('trig','nose')&&(h('care','red')&&h('redW','nose')||h('care','dry')&&h('dryW','nose'))
-    const kind=urgent.some(v=>v!=='eyes')?'now':urgent.length?'eyes':h('now','swell')?'swell':h('now','long')?'long':burnt?'burn':signs.length?(raw?'rubbed':h('trig','shave')?'shave':onlyItch&&nothing&&thirsty?'bare':'sore'):a.redT==='after'?(h('trig','shave')&&(!a.redW||h('redW','chin')||h('redW','cheek'))?'shave':h('screen','itch')?'filter':'after'):'strong'
+    const kind=urgent.some(v=>v!=='eyes')?'now':urgent.length?'eyes':h('now','swell')?'swell':h('now','long')?'long':h('now','other')?'other':burnt?'burn':signs.length?(h('now','rash')?'rash':raw?'rubbed':h('trig','shave')?'shave':onlyItch&&nothing&&thirsty?'bare':'sore'):a.redT==='after'?(h('trig','shave')&&(!a.redW||h('redW','chin')||h('redW','cheek'))?'shave':h('screen','itch')?'filter':'after'):'strong'
     const often=[h('habw','hot')?'湯の熱さ':'',h('habw','rub')?'こする力':'',h('habw','wash3')?'洗う回数':''].filter(Boolean),rough=kind==='sore'&&nothing&&often.length>0
     const back=order.filter(([k])=>h('have',k)).map(([,n])=>n),treated=h('cond','derm')
-    const drop=(['sore','after','swell'].includes(kind)?'いま顔に残っている化粧品は、ぬるま湯でやさしく流す。':'')+(h('screen','itch')&&a.redT==='after'?'荒れたことのある日焼け止めと、':'')+'この1か月に始めたもの、替えたもの'+(h('have','serum')?'、美容液':'')+'、こするケア、ピーリング、レチノールを休む。'
+    const drop=(['sore','after','swell','rash'].includes(kind)?'いま顔に残っている化粧品は、ぬるま湯でやさしく流す。':'')+(h('screen','itch')&&a.redT==='after'?'荒れたことのある日焼け止めと、':'')+'この1か月に始めたもの、替えたもの'+(h('have','serum')?'、美容液':'')+'、こするケア、ピーリング、レチノールを休む。'
     // Plain petrolatum is the one thing that may be added, never where acne is or where it went wrong.
-    const cover=!h('poor','vase')&&!h('care','acne')&&!treated&&kind!=='swell'?'足してよいのは、乾いてつらい所への、白色ワセリンだけ。':''
+    const cover=!h('poor','vase')&&!h('care','acne')&&!treated&&!['swell','other'].includes(kind)?'足してよいのは、乾いてつらい所への、白色ワセリンだけ。':''
     const otc=h('tried','otc')&&!treated?'市販の塗り薬をまだ使っているなら、それも休み、説明書を持って薬剤師か皮膚科に聞く。':''
     const shade=h('have','sun')||h('habl','nosun')?'休む間の日差しは、帽子や日傘でよける。':''
     const keep='残すのは、ぬるま湯'+(h('have','cream')?'と、しみない保湿剤1つだけ。':'だけ。'+cover)+otc+(treated?'処方された薬は自己判断で止めず、病院に電話で聞く。':'')+shade
@@ -1419,6 +1452,9 @@ const SkinInsight=(()=>{
       swell:['いまは選ぶより、診てもらう日です','腫れて痛い、ただれて汁や膿が出るときは、早めの受診がすすめられています。ここで1本足しても、良くなったのか悪くなったのか分からなくなります。','きょうのうちに、皮膚科へ。'],
       long:treated?['治療中でも2週間を超えて続くなら、薬の“使い方”を聞き直す番かもしれません','やめると戻るのは、薬が合っていないからとは限りません。塗り薬の研究では、顔と首を塗るのに、平均で指先2.5本分が必要でした（人差し指の先から第一関節までで1本）。塗る量、場所、続ける期間、よくなったあとの減らし方。変えられる所は、薬の種類のほかにもあります。化粧品で当てにいくと、かえって分かりにくくなります。','次の診察を待たずに、いまの皮膚科に相談する。']:
         ['2週間を超えて続く赤みは、皮膚科で確かめる目安です','米国皮膚科学会は、顔の赤みの理由を10通り挙げ、2週間を超えて続くなら皮膚科で確かめるようすすめています。見た目だけでは分けられないので、化粧品で当てにいくと遠回りになります。','皮膚科を予約する。'],
+      // Nothing in the list fitted. That is said as it is, and nothing is guessed.
+      other:['ここにない症状は、“選ぶ”より、診てもらうほうが早道です','この相談で聞けるのは、よくある症状だけです。当てはまるものがないときに、化粧品で当てにいくと、変わった理由が、かえって分かりにくくなります。どこが、どんなふうにつらいかを、そのまま伝えるほうが、早く済みそうです。',treated?'次の診察を待たずに、いまの皮膚科に相談する。':'皮膚科を予約する。'],
+      rash:['疑う相手は、“きょう使ったもの”とは限りません','英国の公的医療NHSの案内では、かぶれは、触れてから数時間、長いと数日たって出るとされています。きっかけに挙げられているのは、香料や防腐剤、毛染め、せっけんや洗剤、金属、ゴム、植物、塗り薬です。かぶれと決まったわけではありませんが、いちばんたどりやすいのは、触れたもの。きょう塗ったものだけを疑うと、外れるかもしれません。',''],
       burn:['いまは選ぶ時期ではなく、“冷まして、守る”時期です','日焼けの赤みは、たいてい7日以内に落ち着くとされています。早く消そうとして足した化粧品が、傷んだ肌にしみて、別の荒れにつながることもあります。先に冷まして、次に焼かない備えを決めるほうが、近道になりそうです。',''],
       rubbed:['足りないのは化粧品ではなく、“こすらない工夫”かもしれません',WIPEWHY,''],
       filter:['先に休むのは、日焼け止めだけ。全部やめる必要は、なさそうです','日焼け止めで赤みやかゆみが出た、という大事な手がかりがあります。603人が7か月、毎日塗った試験では、約5人に1人に肌トラブルが出ました。防止成分の入っていないクリームの組でも起きています。合わないのは日焼け止め全部ではなく、その1本の成分や、香料、土台のほうかもしれません。1つずつなら、確かめられます。',''],
@@ -1462,12 +1498,14 @@ const SkinInsight=(()=>{
           ['赤みが引いて7日たったら','“種類”を替えた1本を、腕で試す',other+'を1つ。ひじの内側に10円玉ほど、朝と夜、7〜10日。何も出なければ、頬の片側で数日。それから顔全体へ。荒れた1本には、戻しません。'],
         ['使えると分かったら','相談を答え直す','使うものと、朝晩の手順が出ます。']],papers:both?['suntrial','photopatch']:['suntrial','filterrev'],pages:['test','jpfilter','jpcaution']}
     }
-    const asking=kind==='long'&&treated?'聞くのは、4つ。塗る場所と量、続ける期間、目のまわりに塗ってよいか、よくなったあとの減らし方。いつから、どう変わったかは、シートにまとまっています。':'いつから、何を使って、どう変わったか。短い診察でも、伝え漏れが減ります。'
+    const asking=kind==='long'&&treated?'聞くのは、4つ。塗る場所と量、続ける期間、目のまわりに塗ってよいか、よくなったあとの減らし方。いつから、どう変わったかは、シートにまとまっています。':kind==='other'?'どこが、どんなふうに、いつからつらいかを、先に3行で書いておく。使っているものは、シートにまとまっています。':'いつから、何を使って、どう変わったか。短い診察でも、伝え漏れが減ります。'
     const steps=first?[[0,first,drop+keep],['受診のとき','「伝える」のシートを見せる',asking+'受診したあとは、医師の指示を優先します。'],['落ち着いて7日たったら','1つずつ戻す',returning]]:
-      [rough?[0,'塗るものは、足さない',(h('have','wash')?'洗顔料も、引くまで休む。':'')+keep]:[0,'減らす',drop+keep],[7,'引いたかを見る','引いていれば次へ。変わらない、強くなるなら、待たずに皮膚科へ。「伝える」のシートが使えます。'],['落ち着いて7日たったら','1つずつ戻す',returning]]
+      [rough?[0,'塗るものは、足さない',(h('have','wash')?'洗顔料も、引くまで休む。':'')+keep]:[0,'減らす',drop+keep],
+        ...(kind==='rash'?[[0,'数日前まで、さかのぼって書き出す','新しく使ったもの、毛染め、触れた植物や金属、始めた薬。出た日と、場所も。受診のときにも、聞かれることです。飲み始めた薬があるなら、自分ではやめずに、出した病院か薬局へ、きょう電話で聞く。']]:[]),
+        [7,'引いたかを見る',kind==='rash'?'引いていれば次へ。体にも広がる、痛む、目や口のまわりに出る、7日で引かないときは、待たずに皮膚科へ。「伝える」のシートと、書き出したものを見せる。':'引いていれば次へ。変わらない、強くなるなら、待たずに皮膚科へ。「伝える」のシートが使えます。'],['落ち着いて7日たったら','1つずつ戻す',returning]]
     if(!first&&often.length)steps.splice(rough?0:1,0,[0,often.join('と')+(rough?'を、減らす':'も、減らす'),'湯はぬるく、短く。こすらずに流し、拭くときは、押さえるだけ。'+(h('habw','wash3')?'洗顔料を戻したあとも、洗うのは朝と夜の2回まで。':'')])
     steps.push(['全部戻せたら','相談を答え直す','使うものと、朝晩の手順が出ます。'])
-    return {kind,title,why,steps,papers:kind==='long'&&treated?['fingertip']:rough?['hot','towel']:!first&&h('habw','hot')?['hot']:[],pages:kind==='swell'?['nhsecz','jpcaution','test']:['jpcaution','nhscontact','test','redness']}
+    return {kind,title,why,steps,papers:kind==='long'&&treated?['fingertip']:rough?['hot','towel']:!first&&h('habw','hot')?['hot']:[],pages:kind==='swell'?['nhsecz','jpcaution','test']:kind==='rash'?['nhscontact','nhscause','aadrash','jprash','test']:kind==='other'?['aadrash','jpcaution','test']:['jpcaution','nhscontact','test','redness']}
   }
   return {rules,read,rest,asks,results}
 })()

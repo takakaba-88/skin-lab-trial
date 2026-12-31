@@ -7,9 +7,9 @@ const SkinDiary=(()=>{
   // Rounded so that a clock change never adds or loses a day.
   const dayOf=(from,to)=>Math.max(0,Math.round((midnight(to)-midnight(from))/DAY))
   const zero=['0','ほとんど気にならない']
-  const uses=[['most','ほぼ毎日'],['half','半分くらい'],['stop','途中でやめた']]
-  const troubles=[['none','なかった'],['sting','しみた・痛い'],['red','赤くなった'],['itch','かゆい'],['acne','吹き出物が増えた'],['oily','ベタつき・角栓が増えた'],['dry','つっぱる・粉をふく'],['tone','色が抜けた・黒ずんだ']]
-  const starts={wash:'洗顔料',cream:'保湿剤',sun:'日焼け止め',care:'薬用の化粧水・クリーム',serum:'気になる成分の入ったもの',habit:'普段の習慣の見直し',keep:'今のケアのまま'}
+  const uses=[['most','ほぼ毎日'],['half','半分くらい'],['stop','途中でやめた・ほとんどできなかった']]
+  const troubles=[['none','なかった'],['sting','しみた・痛い'],['red','赤くなった'],['itch','かゆい'],['acne','吹き出物が増えた'],['oily','ベタつき・角栓が増えた'],['dry','つっぱる・粉をふく'],['tone','色が抜けた・黒ずんだ'],['other','そのほか']]
+  const starts={wash:'洗顔料',cream:'保湿剤',sun:'日焼け止め',care:'薬用の化粧水・クリーム',serum:'気になる成分の入ったもの',habit:'普段の習慣の見直し',other:'そのほかのもの',keep:'今のケアのまま'}
   // One thing better and another worse: what helped stays, and only the place that
   // suffered goes back. By what was started and which trouble came.
   const sides={
@@ -18,6 +18,7 @@ const SkinDiary=(()=>{
     sun:{oily:'日焼け止めはやめずに、軽いジェルに替えます。夜は、洗顔料で落とします。',dry:'頬だけ、先に保湿剤を塗ってから重ねます。'},
     care:{oily:'額と鼻には休み、頬だけ続けます。',dry:'1週間休みます。落ち着いたら、週2回から戻します。'},
     habit:{oily:'見直した習慣は残して、額と鼻だけ、泡を先にのせて洗います。',dry:'見直した習慣は残して、頬だけ保湿剤を重ねます。'},
+    other:{oily:'始めたものは、額と鼻だけ休みます。頬は、続けてかまいません。',dry:'始めたものは、1週間休みます。落ち着いたら、1日おきから戻します。'},
     keep:{oily:'ケアは変えていないので、季節や体調のほうを先に疑えます。足さずに、2週間後にもう一度記録します。',dry:'ケアは変えていないので、季節や体調のほうを先に疑えます。頬だけ保湿剤を重ねて、2週間後にもう一度記録します。'}
   }
   sides.serum=sides.care
@@ -37,8 +38,10 @@ const SkinDiary=(()=>{
     if(entry.bad.some(x=>['sting','red','itch'].includes(x)))return out('stop','始めたものは、いったんやめましょう','刺激やかゆみが出ています。落ち着くまで新しいものを足さず、続くときや強いときは皮膚科に相談してください。','水ぶくれ、皮むけ、急な腫れ、熱、息苦しさがあるときは、待たずに医療機関へ。')
     if(entry.use==='stop')return out('wait','続けられるものに替えましょう','途中でやめたため、合うかどうかはまだわかりません。使い心地や手間が理由なら、もっと軽いもの、手順の少ないものを選び直せます。')
     if(worse.length||entry.bad.includes('acne'))return out('stop','足したものをやめて、様子を見ましょう',(called(worse)||'吹き出物')+'が、始めたときより強くなっています。季節や体調の影響もありますが、いったん元のケアに戻すと見分けやすくなります。','戻しても続くときは、皮膚科に相談してください。')
-    const side=['oily','dry'].filter(x=>entry.bad.includes(x)).map(x=>sides[plan.what][x])
-    if(side.length)return out('wait',better.length?'良くなった所は残して、1か所だけ戻しましょう':'全部はやめずに、1か所だけ直しましょう',better.length?called(better)+'は、始めたときより軽くなっています。':'',...side,'2週間たったら、もう一度記録しましょう。続くときや、つらいときは皮膚科に相談してください。')
+    const side=['oily','dry'].filter(x=>entry.bad.includes(x)).map(x=>sides[plan.what][x]),odd=entry.bad.includes('other'),calm=['keep','habit'].includes(plan.what)
+    if(side.length)return out('wait',better.length?'良くなった所は残して、1か所だけ戻しましょう':'全部はやめずに、1か所だけ直しましょう',better.length?called(better)+'は、始めたときより軽くなっています。':'',...side,odd?'そのほかの困りごとは、日付と様子を書きとめておきます。':'','2週間たったら、もう一度記録しましょう。続くときや、つらいときは皮膚科に相談してください。')
+    // A trouble outside the list cannot be read, so only the newest thing is taken away.
+    if(odd)return out('wait',calm?'日付と様子を、書きとめておきましょう':'始めたものだけ、2週間休んでみましょう',better.length?called(better)+'は、始めたときより軽くなっています。':'',calm?'ケアは大きく変えていないので、季節や体調、飲んでいる薬が関わることもあります。':'ほかは、今のままにします。休んで引くなら、それが合わなかったのかもしれません。','続くときや、つらいときは、皮膚科に相談してください。')
     if(day<28)return out('wait','まだ判断する時期ではありません',better.length?called(better)+'は軽くなっています。このまま続けてみましょう。':'変化が出るには早い時期です。刺激がなければ続けましょう。')
     const half=entry.use==='half'?'使えた日が半分くらいなので、はっきりとは言えません。':''
     const longer=has('spots')||has('mark')?(has('spots')?'シミ':'跡の色')+'は、薄くなるまで6〜12か月、深いものは年単位とされます。日焼け止めを続けましょう。':''
@@ -69,7 +72,7 @@ const SkinDiary=(()=>{
     function options(){
       const r=karte.result(),map={洗顔料:'wash',保湿剤:'cream',日焼け止め:'sun','薬用の化粧水・クリーム':'care'}
       const kinds=r.products.map(p=>map[p.kind]).filter(Boolean)
-      return [...new Set([...kinds,...(r.keys.length?['serum']:[]),...(r.habits.length?['habit']:[]),'keep'])]
+      return [...new Set([...kinds,...(r.keys.length?['serum']:[]),...(r.habits.length?['habit']:[]),...(r.stop?[]:['other']),'keep'])]
     }
     function begin(what){
       if(!karte.done()||!options().includes(what))return false

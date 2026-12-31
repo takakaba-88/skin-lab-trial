@@ -43,7 +43,8 @@ const SkinType=(()=>{
 
   // Two dials for each place. wash: 3 with a cleanser morning and night, 2 the same
   // but short, 1 a cleanser at night only. moist: 0 none, 1 what is left on the
-  // hands, 2 thin, 3 plenty. They start from what the visitor does now, because
+  // hands, 2 thin, 3 plenty. One wash a day belongs to the evening, whenever it is
+  // done now; oily skin gets it back twice. They start from what the visitor does now, because
   // every needless change is another chance of trouble.
   function read(a){
     const care=list(a.care).slice(0,3),on=(...k)=>k.some(x=>care.includes(x)),has=(q,...v)=>v.some(x=>list(a[q]).includes(x))
@@ -52,7 +53,7 @@ const SkinType=(()=>{
     const id=grid[oil]?.[feel]||(!oil&&shine==='inner'?'inner':'unsure')
     // Dry now, with or without oil on top. Retinol does not begin here, and alcohol is looked for.
     const parched=on('dry')||['dry','inner'].includes(id)||feel==='tight'
-    const greasy=['inner','mixed','oily','tzone'].includes(id)||!oil&&feel==='oily',night=has('foam','night','rare'),back=v=>has('back',v)
+    const greasy=['inner','mixed','oily','tzone'].includes(id)||!oil&&feel==='oily',once=has('foam','am'),night=has('foam','night','rare')||once&&!greasy,back=v=>has('back',v)
     const T={wash:night?1:greasy?3:2,moist:greasy||on('pores','shine','acne')&&id!=='dry'?1:2}
     const C={wash:night?1:id==='oily'?3:2,moist:tight||on('dry')?3:2}
     // What worked before stays, on the cheeks or on the nose, wherever it worked.

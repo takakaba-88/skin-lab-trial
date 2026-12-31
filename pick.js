@@ -34,7 +34,7 @@ const SkinPick=(()=>{
   // Where colour or lines are the concern, long-wave light matters most, winter included.
   // A mark left by a pimple is either colour or shape. Two questions can tell which.
   const marks=a=>care(a,'mark')?({rosy:'color',brown:'color',dent:'dent',raise:'dent'}[a.markT]||''):care(a,'acne')?a.acneS||'':''
-  const colour=a=>care(a,'spots','lines','sag')||care(a,'pores')&&a.poresT==='droop'||marks(a)==='color'||care(a,'dull')&&['sunny','yellow'].includes(a.dullT)||care(a,'eyes')&&a.eyesT==='brown'||a.tan==='tan'
+  const colour=a=>care(a,'spots','lines','sag')||care(a,'pores')&&a.poresT==='droop'||marks(a)==='color'||care(a,'dull')&&['sunny','yellow','dark'].includes(a.dullT)||care(a,'eyes')&&a.eyesT==='brown'||a.tan==='tan'
   function need(a,m){
     const v=uv[place(a)][m],b=band(v)
     let [spf,pa]=steps[times[stay(a)][b]]

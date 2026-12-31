@@ -372,7 +372,11 @@ function startStudio24() {
     if(step==='full')toast('選べるのは3つまでです。外すと選び直せます。')
     else if(step==='done'){persist();updateLaunch();screen=counter?.mode==='sheet'?'sheet':'karte';render();offerKeep('答えを残しますか？')}
     else if(step==='alarm'){persist();go('urgent',true)}
-    else if(step==='stay')refresh()
+    else if(step==='stay'){
+      // Other words for a concern open below the line just pressed: they are brought into sight.
+      const open=body.querySelector('.near53');refresh()
+      if(!open)body.querySelector('.near53')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+    }
     else if(step==='offer'){
       persist();render()
       if(state.items.length<plus.capacity())openSheet('今、1本登録しますか？',`<p>成分表の写真か文字から、疑わしい成分を絞り込みます。登録すると、この続きから相談に戻ります。</p>${btn('past29',icon('camera')+'合わなかったものを登録','main24 full','bad')}${btn('dismiss','あとで登録する','link24 full')}`)
@@ -1008,7 +1012,7 @@ function startStudio24() {
           <details><summary>ボトルの色を選ぶ</summary>
           <div class="tones24">${swatches.map((s,i)=>btn('tone','<i style="--tone:'+s[1]+'"></i>','tone24',i,'aria-label="'+tones[i]+'" aria-pressed="'+(i===v.tone)+'"')).join('')}</div></details></div>
         </div>
-        <div class="kind24" ${v.slot==='shop'?'hidden':''}>${[0,1,2,3,4,5].map(i=>btn('kind',kindName(i),'kindKey',i,'aria-pressed="'+(v.kind===i)+'"')).join('')}</div>
+        <div class="kind24" ${v.slot==='shop'?'hidden':''}>${[0,1,2,3,4,5].map(i=>btn('kind',kindName(i),'kindKey',i,'aria-pressed="'+(v.kind===i)+'"')).join('')}</div>${v.slot==='shop'?'':'<p class="meta">'+SkinMatch.nearest+'</p>'}
       </div>
       <div class="panel24 price24" ${['check','shop','past'].includes(v.slot)?'hidden':''}>
         <h3>30日分の費用を比べる <small>任意</small></h3>

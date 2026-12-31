@@ -4,6 +4,8 @@
 // says that a product suits someone: amounts and formulas are not on a label.
 const SkinMatch=(()=>{
   const uses=[['0','化粧水'],['1','美容液'],['2','乳液'],['3','クリーム'],['wash','洗顔料'],['sun','日焼け止め']]
+  // Where to put what has no button of its own.
+  const nearest='ないものは、近いものへ。オールインワンは「クリーム」、クレンジングは「洗顔料」、下地は「日焼け止め」、パックは「美容液」。'
   const {retinol:[,retinoids],acid:[,acids],alcohol:[,alcohols],cool:[,cool],sls:[,sls]}=SkinPick.kin
   const scents=['香料','リモネン','リナロール','ゲラニオール']
   const strong=[...retinoids,...acids,'アゼライン酸','アスコルビン酸']
@@ -27,7 +29,7 @@ const SkinMatch=(()=>{
   // The same answer leads to the same name as in the consultation.
   const poreName={plug:'サリチル酸',droop:'レチノール'}
   const only={pores:(a,name)=>name===(poreName[a.poresT]||'ナイアシンアミド'),lines:(a,name)=>name!=='レチノール'||['always','deep'].includes(a.linesT),mark:a=>a.markT==='brown',eyes:a=>a.eyesT==='brown',
-    dull:(a,name)=>name==='グリセリン'?a.dullT==='rough':['sunny','yellow'].includes(a.dullT),sag:(a,name)=>name==='レチノール'?['fold','jaw'].includes(a.sagT):a.sagT==='noon'}
+    dull:(a,name)=>name==='グリセリン'?a.dullT==='rough':['sunny','yellow','dark'].includes(a.dullT),sag:(a,name)=>name==='レチノール'?['fold','jaw'].includes(a.sagT):a.sagT==='noon'}
   const fits=(k,name,a)=>!only[k]||only[k](a,name)
   const verdicts={
     wait:['いまは買わずに待ちましょう','症状があるうちは、新しいものを足さずに待ちます。落ち着いてから、もう一度確かめてください。'],
@@ -149,7 +151,7 @@ const SkinMatch=(()=>{
       if(!now())return start()
       const {item,use:u}=now(),j=judge(item,u,items(),skin()),[title,text]=verdicts[j.verdict]
       return `<div class="guidePath26">
-        <div class="kinds29" role="group" aria-label="商品の種類">${uses.map(([k,t])=>btn('use29',t,'',k,'aria-pressed="'+(k===u)+'"')).join('')}</div>
+        <div class="kinds29" role="group" aria-label="商品の種類">${uses.map(([k,t])=>btn('use29',t,'',k,'aria-pressed="'+(k===u)+'"')).join('')}</div><p class="meta">${nearest}</p>
         <div class="verdict28 verdict29 ${j.verdict}29"><small>${esc(item.title)}</small><b>${title}</b><p>${text}</p>${j.omitted?'<p class="partial29">読み取れない名前が'+j.omitted+'件あります。読み取れた範囲での結果です。</p>':''}</div>
         ${j.known?'':btn('ask27','<span><b>肌の相談に答えると、もっと詳しく見られます</b><small>今は、合わない成分の記録だけを見ています</small></span><span aria-hidden="true">›</span>','see26')}
         ${j.avoid.length?'<h3>見送りたい理由</h3>'+j.avoid.map(row).join(''):''}
@@ -172,5 +174,5 @@ const SkinMatch=(()=>{
     }
     return {view,start,use,useOwn,setUse,item:()=>now()?.item,open:i=>{if(seen[i])at=i},next:()=>'商品'+(seen.length+1),clear:()=>{at=-1}}
   }
-  return {uses,verdicts,wanted,judge,create}
+  return {uses,nearest,verdicts,wanted,judge,create}
 })()
