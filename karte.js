@@ -653,7 +653,7 @@ const SkinKarte=(()=>{
     const result=()=>read(answers(),items(),skin(),now())
     // walk: every question. gaps: only unanswered ones. one: a single correction.
     // anew: every answer is given again. held: what was under way before a correction.
-    let at=0,mode='walk',day=90,zone=0,part='read',spoken=null,warned=false,anew=false,held=null,reply=null,unfolded=''
+    let at=0,mode='walk',day=90,zone=0,part='read',spoken=null,warned=false,anew=false,held=null,reply=null,unfolded='',saidSome=false
     const DAY=864e5,midnight=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
     // Dates count from the day the questions were finished, not from today.
     const from=()=>skin().asked||now()
@@ -708,13 +708,16 @@ const SkinKarte=(()=>{
       const change=done(a)&&read(a,items(),skin()).notes.find(n=>n.id===id)?.to||''
       spoken={text,change:change.length<=46?change:''}
     }
-    // Whoever has named a symptom sees the whole list again.
+    // Whoever has named a symptom sees the whole list again. After "there is something",
+    // an earlier "calm" is not shown as the answer until a line of the list is chosen.
+    const blankList=id=>saidSome&&unfolded===id
     const folded=id=>!!questions[id].fold&&unfolded!==id&&!list(answers()[id]).some(v=>v!=='none')
     function choose(v){
-      const id=steps()[at],q=questions[id],before=answers(),quick=v==='none'&&folded(id)
+      const id=steps()[at],q=questions[id],before=answers(),quick=v==='none'&&folded(id),startOver=v==='none'&&blankList(id)
       if(q.fold)unfolded=id
-      if(v==='some'&&q.fold){spoken={text:'教えてくださって、ありがとうございます。',change:''};return 'next'}
-      const next=quick?tidy({...before,[id]:[v]},id):answer(before,id,v)
+      saidSome=!!q.fold&&v==='some'
+      if(saidSome){spoken={text:'教えてくださって、ありがとうございます。',change:''};return 'next'}
+      const next=quick||startOver?tidy({...before,[id]:[v]},id):answer(before,id,v)
       if(next===before)return q.max?'full':'same'
       edit(s=>s.answers=next)
       if(id==='alarm')warned=false
@@ -741,7 +744,7 @@ const SkinKarte=(()=>{
       if(at>=steps().length-1)return finish()
       at++;return 'next'
     }
-    const backward=()=>{if(unfolded&&!answers()[unfolded]){unfolded='';spoken=null;return true}if(at<1)return false;at--;mode='walk';spoken=null;unfolded='';return true}
+    const backward=()=>{if(unfolded&&(saidSome||!answers()[unfolded])){unfolded='';spoken=null;return true}if(at<1)return false;at--;mode='walk';spoken=null;unfolded='';return true}
     // The page takes the colour of what is being talked about.
     function tone(screen='karte'){
       const a=answers(),top=easy(a)?'dry':picked(a)[0]||'dry'
@@ -752,7 +755,7 @@ const SkinKarte=(()=>{
     }
     const placeText=k=>list(answers()[k+'W']).map(x=>places[x]).filter(Boolean).join('・')
     function ask(){
-      const all=steps(),id=all[at],q=questions[id],now=list(answers()[id]),must=['now','alarm','care'].includes(id),fold=folded(id)
+      const all=steps(),id=all[at],q=questions[id],now=blankList(id)?[]:list(answers()[id]),must=['now','alarm','care'].includes(id),fold=folded(id)
       // The redness of pimples is asked about on its own, so it does not count as a symptom here.
       const note=id==='past'&&guest()?'商品の名前は、あとでスタッフに伝えてください。':!q.fold?q.note:(fold?q.note:'いくつでも。新しい化粧品をすすめる前に、大切なことをお伝えします。')+(picked(answers()).some(k=>['acne','mark'].includes(k))?'ニキビの赤みは、このあと聞きます。':'')
       const rows=fold?[['none',q.fold[0]],['some',q.fold[1]]]:q.fold?[...q.o.slice(1),q.o[0]]:q.o.filter(([v])=>!retired(id,v)||now.includes(v))
