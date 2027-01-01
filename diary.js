@@ -52,14 +52,23 @@ const SkinDiary=(()=>{
     return out('wait','変わっていません',half,adjust,longer,doctor||(has('pores')?'毛穴の形は、化粧品では変わりにくいものです。詰まりや刺激が増えていなければ十分です。':has('sag')||has('eyes')?'影や、重さで動く線は、化粧品では変わりにくいものです。変わらないのは、ケアの失敗ではありません。':''))
   }
   const nextMark=(plan,log)=>marks.find(m=>!log.some(x=>dayOf(plan.at,x.at)>=m-3))||null
+  // Lines of a calendar file hold 75 bytes; a longer one goes on after a space.
+  const fold=line=>{
+    let out='',size=0
+    for(const c of line){const n=encodeURIComponent(c).replace(/%../g,'_').length;if(size+n>74){out+='\r\n ';size=1}out+=c;size+=n}
+    return out
+  }
   // check: the day the first suggestion is to be checked, when it is still ahead.
-  function calendar(plan,check=0){
+  // url or note: how to come back on the day.
+  const entries=(plan,check)=>[...(check?[[dayOf(plan.at,check),'答え合わせの日']]:[]),...marks.map(n=>[n,n+'日目の記録'])]
+  const dayAt=(plan,n)=>{const d=new Date(midnight(plan.at));return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+  function calendar(plan,check=0,{url='',note=''}={}){
     const stamp=t=>{const d=new Date(t);return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
-    const start=new Date(midnight(plan.at)),plus=n=>new Date(start.getFullYear(),start.getMonth(),start.getDate()+n)
     // Titles carry no skin details, because calendars are often shared.
-    const days=[...(check?[[dayOf(plan.at,check),'答え合わせの日']]:[]),...marks.map(n=>[n,n+'日目の記録'])]
-    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BASI Q WORKS//SKIN LAB//JA',...days.flatMap(([n,title],i)=>['BEGIN:VEVENT','UID:skinlab-'+plan.at+'-'+(check&&!i?'c':'')+n,'DTSTAMP:'+stamp(plan.at)+'T000000Z',
-      'DTSTART;VALUE=DATE:'+stamp(plus(n)),'DTEND;VALUE=DATE:'+stamp(plus(n+1)),'SUMMARY:SKIN LAB '+title,'END:VEVENT']),'END:VCALENDAR',''].join('\r\n')
+    const days=entries(plan,check)
+    const way=[...(note||url?[fold('DESCRIPTION:'+(note||url))]:[]),...(url?[fold('URL:'+url)]:[])]
+    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SKIN LAB//Record//JA',...days.flatMap(([n,title],i)=>['BEGIN:VEVENT','UID:skinlab-'+plan.at+'-'+(check&&!i?'c':'')+n,'DTSTAMP:'+stamp(plan.at)+'T000000Z',
+      'DTSTART;VALUE=DATE:'+stamp(dayAt(plan,n)),'DTEND;VALUE=DATE:'+stamp(dayAt(plan,n+1)),'SUMMARY:SKIN LAB '+title,...way,'END:VEVENT']),'END:VCALENDAR',''].join('\r\n')
   }
 
   function create({btn,icon,esc,state,karte,date,now=Date.now}){
@@ -147,7 +156,9 @@ const SkinDiary=(()=>{
         ${btn('renew28','新しく始め直す','link24 full')}</div>`
     }
     return {view,check,ahead,tone,open,pick,previous,save,begin,learned,drafting:()=>!!draft,forget:()=>{draft=null},
-      drop:at=>{state().skin.log=log().filter(x=>x.at!==at)},renew:()=>{delete state().skin.plan;delete state().skin.log},ics:()=>calendar(skin().plan,checkDay())}
+      drop:at=>{state().skin.log=log().filter(x=>x.at!==at)},renew:()=>{delete state().skin.plan;delete state().skin.log},ics:way=>calendar(skin().plan,checkDay(),way),
+      // The days still to come, for someone who writes them down.
+      days:()=>entries(skin().plan,checkDay()).map(([n,title])=>[dayAt(skin().plan,n).getTime(),title]).filter(([t])=>t>now()).sort((a,b)=>a[0]-b[0])}
   }
   return {dayOf,judge,nextMark,calendar,starts,troubles,sides,lesson,create}
 })()

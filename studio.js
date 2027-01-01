@@ -3,6 +3,10 @@
 // Address of the feedback form. tools/trial-build.cjs fills it in for the trial;
 // while it is empty no feedback link appears.
 const FEEDBACK='https://docs.google.com/forms/d/e/1FAIpQLSccLPKuZqym0SMWQ5rBjvBOsCzQ-99FfQYdrhBzpXB0K-WX7A/viewform'
+// The address this app has moved to. Only the trial is given one, when the public version is out.
+const MOVED=''
+// Who made it, as shown to visitors. tools/public-build.cjs puts the operator's name here.
+const MAKER='BASI Q WORKS'
 function startStudio24() {
   const dict=routineDict24, book=LabNotebook, lib=book.make(dict)
   const {bottle,mark,swatches}=LabGlass
@@ -55,6 +59,10 @@ function startStudio24() {
     }
   }catch{storageWarning='保存内容を開けませんでした。このページでの比較はできます。'}
   let isDemo=!state.items.length, samplePlan=lib.exampleBoard()
+  // Which browser this is decides how long a record lasts and where it can be seen.
+  const here=SkinPlace.look({ua:navigator.userAgent,alone:navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,touch:navigator.maxTouchPoints||0,search:location.search})
+  const homeUrl=location.origin+location.pathname.replace(/index\.html$/,'')
+  let carried=new URLSearchParams(location.search).has(SkinPlace.mark),warned=false
   let screen='result',activeList='added',from='cover',snapshot=null,gameBackup=null,guideTrial=null
   let scrollStack=[],editor=null
   const board=()=>isDemo?samplePlan:state.board
@@ -97,7 +105,7 @@ function startStudio24() {
         ${row('肌の相談・肌の記録・90日の変化','○','○')}${row('コスメの登録',LabPlus.FREE+'本',LabPlus.FULL+'本')}${row('比較の記録',LabPlus.FREE+'件',LabPlus.FULL+'件')}
         ${row('肌悩みガイド・成分の確認','○','○')}${row('シミュレーター','○','○')}</tbody></table>
       <p class="price27" id="plusPrice27">価格を確認しています…</p>
-      <p class="meta">1回だけの支払いで、自動更新はありません。${hasNotes()&&!persisted?'今の比較ノートが消えないように、この端末に保存してから決済画面へ進みます。':''}</p>
+      <p class="meta">1回だけの支払いで、自動更新はありません。${hasNotes()&&!persisted?'今の答えと記録が消えないように、この端末に保存してから決済画面へ進みます。':''}</p>
       ${btn('buy','決済画面へ進む','main24 full','','id="plusBuy27" disabled')}
       <p id="plusMsg27" role="status"></p>
       ${plus.hasPending()?btn('settle','支払いが済んだ方はこちら','minor full'):''}
@@ -157,30 +165,39 @@ function startStudio24() {
   }
   function storagePanel(){
     if(counter)return ''
+    const more=SkinPlace.keep(here)
     return `<div class="saveBox">
       <label><input id="s24remember" type="checkbox" ${persisted?'checked':''}>この端末に記録を残す</label>
-      <p class="meta">${storageWarning|| (persisted?'同じブラウザで次回も使えます。端末のデータを消すと失われます。':'今はこのページでのみ有効です。更新や終了で消えます。')}</p>
+      <p class="meta">${storageWarning|| (persisted?more?more.note:'同じブラウザで次回も使えます。端末のデータを消すと失われます。':'今はこのページでのみ有効です。更新や終了で消えます。')}</p>
+      ${persisted&&more?.later?btn('move35',more.later,'minor full'):''}
       <details><summary>保存するもの</summary>
         <p>愛称、容器、照合した成分、未照合数、価格、日数、比較の記録とメモ、注目成分、肌の相談の回答（いまの症状、妊娠・授乳、通院、年代、施術や診察の前に伝えることを含みます）、答え合わせの結果、肌の記録、使ってみた評価を保存します。写真と読み取り原文は残しません。シミュレーターの棚・アルバムとは別の設定です。</p>
       </details>
       <details><summary>控えの保存と復元（機種変更など）</summary>
-        <p>比較ノートをファイルに書き出しておくと、別の端末や、データを消したあとでも元に戻せます。コスメの愛称やメモも含まれるので、保管場所にご注意ください。</p>
+        <p>相談の答えと記録をファイルに書き出しておくと、別の端末や、データを消したあとでも元に戻せます。コスメの呼び名やメモも含まれるので、保管場所にご注意ください。</p>
         <div class="hPair">${btn('backup',icon('download',18)+'控えを保存','minor','',hasNotes()?'':'disabled')}
         <label class="minor file24">${icon('note',18)}控えから復元<input type="file" id="s24restoreFile" accept=".json,application/json"></label></div>
+        <p>同じ端末の、別のブラウザやホーム画面へは、コピーでも移せます。</p>
+        <div class="hPair">${btn('move35','続きを移す','minor','',hasNotes()?'':'disabled')}${btn('paste35','続きを貼り付ける','minor')}</div>
         <p class="meta">シミュレーターの棚とアルバムは控えに含みません。</p>
       </details></div>`
   }
   const hasNotes=()=>!!(state.items.length||state.notes.length||state.stars.length||state.skin&&(Object.keys(state.skin.answers).length||state.skin.ng.length))
-  const countText=s=>'コスメ '+s.items.length+'本、記録 '+s.notes.length+'件'
+  const countText=s=>[s.skin&&Object.keys(s.skin.answers).length?'相談の答え':'',s.skin?.plan?'肌の記録':'',s.items.length?'コスメ '+s.items.length+'本':'',s.notes.length?'比較の記録 '+s.notes.length+'件':''].filter(Boolean).join('、')||'中身なし'
+  // By the share sheet of a phone. Gives back whether the visitor has answered it.
+  async function handOut(file){
+    try{if(!navigator.canShare?.({files:[file]}))return '';await navigator.share({files:[file]});return 'done'}
+    catch(error){return error?.name==='AbortError'?'left':''}
+  }
   async function backup(){
     const now=new Date(),two=n=>String(n).padStart(2,'0')
     const name='skincare-backup-'+now.getFullYear()+two(now.getMonth()+1)+two(now.getDate())+'.json'
     const file=new File([lib.pack(state,now.getTime())],name,{type:'application/json'})
     // Phones offer their own save sheet. Everything else gets a normal download.
-    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
-      try{await navigator.share({files:[file]});toast('控えを書き出しました。');return}
-      catch(error){if(error?.name==='AbortError')return}
-    }
+    const way=here.sealed||matchMedia('(pointer:coarse)').matches?await handOut(file):''
+    if(way==='done')toast('控えを書き出しました。')
+    if(way)return
+    if(here.sealed){openMove();return}
     const url=URL.createObjectURL(file),a=document.createElement('a')
     a.href=url;a.download=name
     document.body.append(a);a.click();a.remove()
@@ -196,14 +213,60 @@ function startStudio24() {
     try{text=await file.text()}catch{toast('ファイルを開けませんでした。');return}
     if(!pop.open||screen==='editor')return
     const got=lib.unpack(text)
-    if(got.error){openSheet('復元できませんでした',`<p>${got.error}</p><p class="meta">今の比較ノートはそのまま残っています。</p>${btn('dismiss','戻る','main24 full')}`);return}
+    if(got.error){openSheet('復元できませんでした',`<p>${got.error}</p><p class="meta">今の答えと記録は、そのまま残っています。</p>${btn('dismiss','戻る','main24 full')}`);return}
     confirmSheet('控えから復元しますか？',(got.when?date(got.when)+'の控え':'控え')+'（'+countText(got.state)+'）に置き換えます。'+
-      (hasNotes()?'今の比較ノート（'+countText(state)+'）は消えます。必要なら先に控えを保存してください。':''),'置き換える',()=>{
+      (hasNotes()?'今の内容（'+countText(state)+'）は消えます。必要なら先に控えを保存してください。':''),'置き換える',()=>{
       state=got.state
       isDemo=false;snapshot=null;filterText='';activeList='added'
       persist();updateLaunch();go('shelf')
       toast(storageWarning||(persisted?'復元して、この端末に保存しました。':'復元しました。残すには端末への保存をオンにしてください。'))
     })
+  }
+  // ---- To another browser, the home screen or a new address, by way of the clipboard.
+  async function copyText(text){
+    try{await navigator.clipboard.writeText(text);return true}catch{}
+    // Browsers inside other apps often know only the older way.
+    const box=document.createElement('textarea');let done=false
+    box.value=text;box.readOnly=true;box.style.cssText='position:fixed;top:0;opacity:0';(sheet.open?sheet:document.body).append(box)
+    try{box.select();box.setSelectionRange(0,text.length);done=document.execCommand('copy')}catch{}
+    box.remove();return done
+  }
+  function openMove(title='',print=false){const m=SkinPlace.move(here,{btn,esc,has:hasNotes(),home:homeUrl,moved:MOVED,print});openSheet(title||m.title,m.html)}
+  // LINE opens a marked address in the phone's own browser. With nothing to carry, that is all there is to do.
+  function leaveApp(){if(here.app==='LINE'&&!here.stuck&&!MOVED&&!hasNotes())location.assign('./?openExternalBrowser=1');else openMove()}
+  // Inside another app a file or a print window may silently stay away; on an iPhone's home screen, the
+  // print window. Said once, then the press counts.
+  function blocked(print=false){
+    if(warned||!here.app&&!(here.sealed&&print))return false
+    warned=true
+    if(counter)openSheet('印刷できないことがあります',SkinPlace.shop+btn('dismiss','閉じる','main24 full'))
+    else openMove(here.app?'ここでは、できないことがあります':'',print)
+    return true
+  }
+  async function copyOut(what){
+    if(counter)return
+    const done=await copyText(what==='addr35'?homeUrl:SkinPlace.wrap(lib.pack(state,Date.now())))
+    if(done&&what==='copy35'&&here.app){const url=new URL(location.href);url.searchParams.set(SkinPlace.mark,'1');history.replaceState(history.state,'',url)}
+    if(el('copied35'))el('copied35').textContent=done?SkinPlace.copied(what):'コピーできませんでした。「控えを保存」のファイルをお使いください。'
+  }
+  const openTake=()=>openSheet('続きを貼り付ける',SkinPlace.take(here,{btn}))
+  async function takeIn(){
+    const hand=el('hand35'),box=el('text35');let text=box.value,read=false
+    if(!text.trim())try{text=await navigator.clipboard.readText();read=true}catch{}
+    if(!hand.isConnected)return
+    const got=lib.unpack(SkinPlace.unwrap(text))
+    if(got.error){hand.hidden=false;hand.firstElementChild.textContent=SkinPlace.missed(text);box.value='';box.focus();return}
+    const take=()=>{adopt(got.state);if(read)navigator.clipboard.writeText('').catch(()=>{})}
+    if(hasNotes())confirmSheet('続きに置き換えますか？','この画面の内容（'+countText(state)+'）は消え、コピーした続きに替わります。','置き換える',take)
+    else take()
+  }
+  function adopt(next){
+    state=next;isDemo=false;snapshot=null;filterText='';activeList='added'
+    storageWarning='';persisted=true;persist();navigator.storage?.persist?.().catch(()=>{})
+    if(carried){carried=false;const url=new URL(location.href);url.searchParams.delete(SkinPlace.mark);history.replaceState(history.state,'',url)}
+    karte.sync();diary.forget();updateLaunch()
+    if(pop.open){dismiss();go('shelf');toast(storageWarning||'続きを受け取り、この端末に残しました。');return}
+    openSheet('続きを受け取りました',`<p>${storageWarning||'この端末に残しました。ここから続きを使えます。'}</p>${karte.done()?btn('result35','相談の結果を見る','main24 full'):''}${btn('dismiss','閉じる',karte.done()?'link24 full':'main24 full')}`)
   }
   // Another tab saved the notebook. Adopt it instead of overwriting it later.
   function followOtherTab(e){
@@ -248,13 +311,14 @@ function startStudio24() {
   function initLanding(){
     const cover=el('cover'), hero=el('hero'),begin=el('begin'),trouble=el('trouble')
     cover.classList.add('landing')
+    const strip=SkinPlace.strip(here,MOVED)
     cover.innerHTML=`<div class="stage31" data-tone="dry">
-      <div class="logo24">${mark(34)}<span>SKIN LAB</span><button id="help24">使い方</button></div>
+      ${strip?`<button type="button" id="inside35"><span>${strip[0]}</span><b>${strip[1]}</b></button>`:''}<div class="logo24">${mark(34)}<span>SKIN LAB</span><button id="help24">使い方</button></div>
       <div class="hero31"><div class="who31"><button type="button" id="poke31" aria-label="ほかの悩みを見る"><div data-drop="dry" data-smile="1"></div></button><p class="worry31" id="worry31"></p></div>
       <div class="invite24"><h1>その肌の「なぜ<em>」</em>、<br>いっしょに解こう。</h1>
         <p>絵を選びながら、肌タイプから確かめます。1つ直して、別の悩みを増やさないために。</p>
         <button class="launchPrimary" id="needs26"><i></i><span aria-hidden="true">→</span></button>
-        <small class="privacy24">約8分・登録なし。答えも写真も外に送りません</small></div></div></div>
+        <small class="privacy24"></small><button type="button" id="carry35" hidden></button></div></div></div>
       <div class="below31"><div class="tiles31">
         <button id="shop29"><b>買う前チェック</b><small>成分表を撮ると、あなたの答えと照らし合わせます</small><img src="t-cream.webp" width="300" height="300" alt="" loading="lazy"></button>
         <button id="diary28"><b>肌の記録</b><small>30・60・90日で見比べる</small><img src="t-gel.webp" width="300" height="300" alt="" loading="lazy"></button>
@@ -265,7 +329,7 @@ function startStudio24() {
           <div class="compareRoute26"><button id="my24"><span></span></button><button id="example24">見本で試す</button></div>
           <div class="route24"></div></details><div id="status24"></div>
         <nav class="legal26" aria-label="規約など">${plus.selling?'<button type="button" id="plus27">買い切り版</button><a href="tokushoho.html" target="_blank" rel="noopener">特商法の表示</a>':''}<a href="terms.html" target="_blank" rel="noopener">利用規約</a><a href="privacy.html" target="_blank" rel="noopener">プライバシー</a>${FEEDBACK?`<a href="${esc(FEEDBACK)}" target="_blank" rel="noopener noreferrer">感想を送る</a>`:''}</nav>
-        <p class="made31">顔と肌の画像は、AIで作った架空のものです</p></div>`
+        <p class="made31"><span>広告も、商品の紹介料もありません。</span><span>顔と肌の画像は、AIで作った架空のものです</span></p></div>`
     el('help24').onclick=()=>openSheet('SKIN LAB の使い方',`<h3>肌の相談</h3><p>近い絵を選びながら25〜44問に答えると、肌タイプの見立て、朝と夜の手順、使うもの、見直す習慣が出ます。提案には、裏目に出たときの合図と、戻し方も付いています。とばすこともできます。続けた場合の90日のイメージも見られます。</p>
        <h3>伝えるシート</h3><p>相談の答えが、皮膚科やサロンでそのまま見せられる1枚になります。印刷やPDFにもできます。受診の目安も、同じ所で確かめられます。</p>
        <h3>肌の記録</h3><p>始めるものを1つ決め、30・60・90日に同じ絵で答えると、始めたときと見比べられます。</p>
@@ -274,10 +338,12 @@ function startStudio24() {
        <h3>コスメを比べる</h3><p>成分表の写真を撮るか、文字を入力。読めた名前を確認して、手持ちと候補を登録します。使い続ける美容液などは3本まで追加できます。</p>
        <h3>成分を組み合わせて試す</h3><p>架空の肌で2通りのケアを比べるシミュレーターです。頬や額のうるおいなどを調整したり、異なる成分の組み合わせを比べたりできます。実際の製品の効果や相性は予測できません。</p>
        <h3>クリニック・サロンで使う</h3><p>「店頭モード」では、受付のタブレットで答えてもらい、1枚のシートにまとめます。答えは端末に残りません。<a href="pro.html" target="_blank" rel="noopener">くわしい説明</a></p>
-       <h3>データについて</h3><p>成分表は端末内で読み取り、写真と読み取った原文は保存しません。比較ノートは、登録時や比較画面などで端末への保存をオンにすると、同じブラウザで開き直せます。</p>
+       <h3>データについて</h3><p>成分表は端末内で読み取り、写真と読み取った原文は保存しません。相談の答えと記録は、端末への保存をオンにすると、同じブラウザで開き直せます。</p>
+       <h3>記録を長く残すには</h3><p>iPhoneやiPadのブラウザは、1週間ほど開かないと、記録を消すことがあります。ホーム画面に入れて、そこから開くと残ります。LINEやInstagramの中で開いたときは、SafariやChromeで開き直してください。答えと記録は、コピーして移せます。</p>
+       <div class="hPair">${btn('move35',SkinPlace.keep(here)?.later||'続きを移す','minor','',hasNotes()||here.app||here.apple?'':'disabled')}${btn('paste35','続きを貼り付ける','minor')}</div>
        <h3>成分の研究</h3>${readingList()}
        <p class="meta">対応する表示名は${dict.keys.length}種。照合漏れもあるため、必ず現物の表示をご確認ください。診断・治療・アレルギー・商品の効果の判定には使えません。</p>
-       <p class="meta">SKIN LAB　β 0.30　／　BASI Q WORKS</p>
+       <p class="meta">SKIN LAB　β 0.30　／　${esc(MAKER)}</p>
        ${btn('dismiss','閉じる','main24 full')}`)
     begin.innerHTML='<span><b>成分シミュレーター</b><small>成分を組み合わせて、90日間の変化を比較</small></span>'+icon('lab',23)
     begin.className='playRoute'
@@ -288,6 +354,8 @@ function startStudio24() {
     el('status24').append(trouble)
     if(el('plus27'))el('plus27').onclick=()=>openPlus()
     el('needs26').onclick=()=>openStudio('consult')
+    if(el('inside35'))el('inside35').onclick=leaveApp
+    el('carry35').onclick=openTake
     el('poke31').onclick=()=>greet(1)
     el('shop29').onclick=()=>openStudio('shop')
     el('diary28').onclick=()=>openStudio('diary')
@@ -346,7 +414,10 @@ function startStudio24() {
   setInterval(()=>{if(!document.hidden&&!pop.open&&!sheet.open&&!el('cover').hidden&&scrollY<innerHeight*.7&&!matchMedia('(prefers-reduced-motion:reduce)').matches)greet(1)},3400)
   function updateLaunch(){
     el('needs26').firstElementChild.textContent=karte.done()?(karte.waiting().length?'答え合わせをする':'相談の結果を見る'):'肌の相談をはじめる'
-    document.querySelector('#cover .privacy24').textContent=(karte.done()?karte.waiting().length?'1分ほど・':'':'約8分・')+'登録なし。答えも写真も外に送りません'
+    const facts=[plus.selling?'':'無料',karte.done()?karte.waiting().length?'1分ほど':'':'約8分','登録なし'].filter(Boolean).join('・')
+    document.querySelector('#cover .privacy24').innerHTML='<span>'+facts+'。</span><span>答えも写真も外に送りません</span>'
+    el('carry35').hidden=!carried&&!(here.own&&!hasNotes())
+    el('carry35').textContent=carried?'続きを貼り付ける':'ほかの画面の続きを貼り付ける'
     el('my24').querySelector('span').textContent=state.items.length?'自分の比較を開く':'コスメを比べる'
     if(el('plus27'))el('plus27').textContent=plus.active()?'購入済み':'買い切り版'
   }
@@ -363,17 +434,22 @@ function startStudio24() {
   }
   function offerKeep(title){
     if(persisted||counter)return
-    openSheet(title,`<p>この端末に残すと、次に開いたときも続きから使えます。残さない場合は、ページを閉じると消えます。</p>
-      <p class="meta">写真は保存しません。外部にも送りません。共有の端末では残さないでください。</p>${btn('keep28','この端末に残す','main24 full')}${btn('dismiss','今は残さない','link24 full')}`)
+    const more=SkinPlace.keep(here)
+    openSheet(title,`<p>この端末に残すと、次に開いたときも続きから使えます。残さない場合は、ページを閉じると消えます。</p>${more?`<p class="fade35">${more.note}</p>`:''}
+      <p class="meta">写真は保存しません。外部にも送りません。共有の端末では残さないでください。</p>${more?.go?btn('home35',more.go,'main24 full')+btn('keep28',more.stay,'minor full'):btn('keep28','この端末に残す','main24 full')}${btn('dismiss','今は残さない','link24 full')}`)
   }
-  function keepHere(){
+  // thenMove: kept here first, so that nothing is lost when the move is not finished.
+  function keepHere(thenMove=false){
     if(counter)return
     storageWarning='';persisted=true;persist();dismiss();refresh()
     navigator.storage?.persist?.().catch(()=>{})
-    toast(storageWarning||'この端末に残しました。')
+    if(thenMove)openMove()
+    else toast(storageWarning||'この端末に残しました。')
   }
+  // The entry leads back here on the day. Nothing about the skin is in it.
   function saveCalendar(){
-    const a=document.createElement('a'),url=URL.createObjectURL(new Blob([diary.ics()],{type:'text/calendar'}))
+    if(here.sealed){openSheet('カレンダーに入れる',SkinPlace.agenda(diary.days(),{date})+btn('dismiss','閉じる','main24 full'));return}
+    const a=document.createElement('a'),url=URL.createObjectURL(new Blob([diary.ics(here.alone?{note:'ホーム画面のアイコンから開きます'}:{url:homeUrl})],{type:'text/calendar'}))
     a.href=url;a.download='skincare-record.ics';document.body.append(a);a.click();a.remove()
     setTimeout(()=>URL.revokeObjectURL(url),30000)
   }
@@ -1071,7 +1147,7 @@ function startStudio24() {
         <label>使い切る日数<input id="s24days" inputmode="numeric" maxlength="5" value="${v.days}" placeholder="例　45"></label></div>
         <p id="s24est" class="meta"></p><p id="s24daysHint" class="meta" hidden></p>
       </div>
-      ${!persisted&&!checking(v.slot)?'<label class="rememberOne"><input type="checkbox" id="s24keepOnSave">登録したコスメをこの端末に残す</label><p class="meta">オンにすると比較ノート全体を保存します。写真・読み取った原文は保存しません。共有端末ではオフのままお使いください。</p>':''}
+      ${!persisted&&!checking(v.slot)?'<label class="rememberOne"><input type="checkbox" id="s24keepOnSave">登録したコスメをこの端末に残す</label><p class="meta">オンにすると、相談の答えと記録も一緒に保存します。写真・読み取った原文は保存しません。共有端末ではオフのままお使いください。</p>':''}
       <div class="finish24"><div class="statusLine25"><div id="s24summary" role="status" aria-live="polite"></div>
         ${btn('reviewText','確認する','link24','','id="jump25" hidden')}</div>
         ${btn('register',v.id?'変更を反映':({a:step===1?'手持ちに登録して次へ':'手持ちに登録',b:'候補に登録して比べる',extra:'継続する一本に追加',shelf:'マイ棚に登録',check:'確認結果を見る',shop:'結果を見る',past:pastMark==='ok'?'登録する':'登録して評価する'})[v.slot],'main24 full')}
@@ -1386,11 +1462,11 @@ function startStudio24() {
       })
       line(r.omissions?'未照合 '+r.omissions+'件 ・ 読み取りが不完全なため成分差は未確定です。':'使い続けるもの '+extra.length+'本を含む ・ 照合した表示名のみ',60,1098,25,r.omissions?'#a8184a':'#4e4b70',600)
       line('登録した成分名を比較。濃度・効果・安全性は判断できません。',60,1142,23,'#4e4b70')
-      line('B A S I   Q   W O R K S',60,1205,20,'#8a86ad',600)
+      line([...MAKER].join(' '),60,1205,20,'#8a86ad',600)
       const url=cv.toDataURL('image/png')
       openSheet('比較カード',`<img id="cardImage24" src="${url}" alt="30日の差額と成分の比較カード">
-        <p class="meta">写真・愛称・メモは含みません。保存できない場合は画像を長押ししてください。</p>
-        <a class="main24 full" href="${url}" download="skincare-result.png">画像を保存する</a>`)
+        <p class="meta">写真・呼び名・メモは含みません。${here.sealed||here.app?'画像を長押しすると、保存できます。':'保存できない場合は画像を長押ししてください。'}</p>
+        ${here.sealed||here.app?btn('dismiss','閉じる','main24 full'):`<a class="main24 full" href="${url}" download="skincare-result.png">画像を保存する</a>`}`)
     }catch{if(stamp.isConnected)stamp.textContent='このブラウザでは画像を作成できませんでした。比較ノートへの記録をお試しください。'}
   }
   async function copyMemo(text,name='買い物メモ'){
@@ -1422,7 +1498,7 @@ function startStudio24() {
       signal(storageWarning||'このブラウザに保存しました。')
     }else{
       input.checked=true
-      confirmSheet('端末への保存をやめますか？','このブラウザに保存した比較ノート全体を消します。今のページ内では引き続き使えます。','端末から消す',()=>{
+      confirmSheet('端末への保存をやめますか？','このブラウザに保存した内容（'+countText(state)+'）を、すべて消します。今のページ内では引き続き使えます。','端末から消す',()=>{
         try{localStorage.removeItem(storeKey);persisted=false;storageWarning='';signal('端末保存をオフにしました。更新や終了で消えます。')}
         catch{signal('削除を確認できませんでした。ブラウザの設定もご確認ください。')}
       })
@@ -1475,7 +1551,7 @@ function startStudio24() {
       case 'doctor31':copyMemo(karte.doctorMemo(),'伝えるメモ');break
       case 'goOn31':scrollStack.pop();screen='ask';moveAsk(karte.forward());break
       case 'pre31':karte.choosePre(v);persist();refresh();break
-      case 'print31':printSheet();break
+      case 'print31':if(!blocked(true))printSheet();break
       case 'counterMode31':draft={mode:v,no:typedNo()};refresh();break
       case 'counterGo31':beginVisit();break
       case 'counterEnd31':case 'counterOff31':askEnd();break
@@ -1497,8 +1573,14 @@ function startStudio24() {
       case 'lesson33':{const x=diary.learned();if(x){karte.remember(x);persist();go('karte',true);toast('裏目に出たことを加えて、提案を組み直しました。')}break}
       case 'drop28':confirmSheet('この日の記録を削除しますか？','元に戻せません。','削除する',()=>{diary.drop(Number(v));persist();refresh()});break
       case 'renew28':confirmSheet('新しく始め直しますか？','今の開始日と、これまでの肌の記録は消えます。相談の答えとコスメは残ります。','始め直す',()=>{diary.renew();persist();refresh()});break
-      case 'ics28':saveCalendar();break
+      case 'ics28':if(!blocked())saveCalendar();break
       case 'keep28':keepHere();break
+      case 'home35':keepHere(true);break
+      case 'move35':openMove();break
+      case 'copy35':case 'addr35':copyOut(act);break
+      case 'paste35':openTake();break
+      case 'take35':takeIn();break
+      case 'result35':dismiss();openStudio('consult');break
       case 'shop29':match.clear();go('shop',true);break
       case 'scan29':startEditor('shop');break
       case 'again29':back();match.clear();go('shop',true);startEditor('shop');break
@@ -1617,7 +1699,7 @@ function startStudio24() {
         confirmSheet('前回の未照合分を解決しますか？','実際の成分欄と見比べて、不足していた名前を反映できた場合だけ確定してください。新しい未照合の名前は残ります。','確認できました',()=>{
           editor.retained=0;editor.dirty=true;showCheck();reviewText()
         });break
-      case 'backup':backup();break
+      case 'backup':if(!blocked())backup();break
       case 'buy':buy(key);break
       case 'settle':plusSay('確認しています…');settlePlus(true);break
       case 'useCode':

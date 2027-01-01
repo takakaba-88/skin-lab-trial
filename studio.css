@@ -85,6 +85,20 @@ body>details:last-of-type pre{text-align:left;overflow-wrap:anywhere}
 /* The page behind a sheet darkens gently, not at a stroke. */
 #s24sheet[open]::backdrop{animation:veil31 .24s ease-out}
 @keyframes veil31{from{opacity:0}}
+/* Carrying the answers to another browser, step by step. */
+#s24sheet .steps35{list-style:none;counter-reset:g;margin:14px 0;padding:0;display:grid;gap:10px}
+#s24sheet .steps35 li{position:relative;counter-increment:g;background:var(--paper);border-radius:26px;padding:16px 18px 16px 66px;min-height:70px}
+#s24sheet .steps35 li:before{content:counter(g);position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font:1.2rem/40px var(--round);text-align:center}
+#s24sheet .steps35 b{display:block;padding:6px 0 2px;font:1.08rem/1.5 var(--round)}
+#s24sheet .steps35 p{margin:2px 0 0;font-size:.95rem;line-height:1.7}
+#s24sheet .steps35 p:empty{display:none}
+#s24sheet .days35{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:8px}
+#s24sheet .days35 li{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:13px 18px;border-radius:20px;background:var(--paper);font-size:.95rem;line-height:1.6}
+#s24sheet .days35 b{font:1.05rem/1.5 var(--round)}
+#s24sheet .hPair+h3{margin-top:28px}
+#s24sheet .addr35{overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+#s24sheet a.main24{box-sizing:border-box;text-decoration:none}
+#s24sheet .fade35{padding:13px 16px;border-radius:18px;background:#fff3c0}
 #studio24 .headline24{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
 #studio24 .headline24 h3{font:600 1.16rem/1.4 var(--round);letter-spacing:.04em}
 #studio24 .labStage{background:radial-gradient(ellipse at 21% 34%,#ffffff8c,transparent 55%),#dccffb;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px;overflow:hidden;isolation:isolate;position:relative}

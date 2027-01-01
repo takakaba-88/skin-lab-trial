@@ -20,10 +20,12 @@ const SkinDrop=(()=>{
   const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)
   const outline='M50 6C44 22 18 44 18 66a32 32 0 0 0 64 0C82 44 56 22 50 6Z'
   let n=0
-  // The same character without a GPU, for print, small marks and older phones.
-  const still=(tone='dry',size=96,face=true)=>{
+  // The same character without a GPU, for print, small marks and older phones. On the stage it
+  // leaves the same room around itself as the drawn one, so the words below never cover its chin.
+  const stage='-9.4 -6.5 118.8 118.8'
+  const still=(tone='dry',size=96,face=true,view='0 0 100 100')=>{
     const t=tones[tone]||tones.dry,id='dr'+(++n)
-    return `<svg class="drop31" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="${t.pale}"/><stop offset=".45" stop-color="${t.deep}"/><stop offset="1" stop-color="${t.pale}"/></linearGradient></defs>
+    return `<svg class="drop31" width="${size}" height="${size}" viewBox="${view}" aria-hidden="true"><defs><linearGradient id="${id}" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="${t.pale}"/><stop offset=".45" stop-color="${t.deep}"/><stop offset="1" stop-color="${t.pale}"/></linearGradient></defs>
       <path d="${outline}" fill="url(#${id})"/><path d="M33 52c2-8 7-14 11-19 3-3 6-1 4 3-4 7-8 12-9 18-1 5-7 4-6-2Z" fill="#fff" opacity=".85"/>${face?'<g fill="#1b1840"><ellipse cx="41" cy="66" rx="3.6" ry="5"/><ellipse cx="59" cy="66" rx="3.6" ry="5"/></g><path d="M46 74q4 3.4 8 0" fill="none" stroke="#1b1840" stroke-width="2" stroke-linecap="round"/>':''}</svg>`
   }
   const vertex='attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'
@@ -79,7 +81,7 @@ void main(){vec2 p=v*.93;p.y+=.03;float d=shape(p),a=1.-smoothstep(-px,px,d);
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
     const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0)
     for(const k of ['t','px','squash','lean','blink','smile','calm','gaze','pale','deep','feed','ink','more'])at[k]=gl.getUniformLocation(p,k)
-    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;gl=null;cancelAnimationFrame(frame);if(host?.isConnected)host.innerHTML=still(host.dataset.tone,size())})
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;gl=null;cancelAnimationFrame(frame);if(host?.isConnected)host.innerHTML=still(host.dataset.tone,size(),true,stage)})
     return true
   }
   const size=()=>Math.round(host?.clientWidth||96)
@@ -126,7 +128,7 @@ void main(){vec2 p=v*.93;p.y+=.03;float d=shape(p),a=1.-smoothstep(-px,px,d);
     host=next;host.dataset.tone=tone||host.dataset.drop||'dry'
     const t=tones[host.dataset.tone]||tones.dry
     goal.pale=rgb(t.pale);goal.deep=rgb(t.deep);goal.smile=smile??Number(host.dataset.smile||0)
-    if(!build()){host.innerHTML=still(host.dataset.tone,size());return}
+    if(!build()){host.innerHTML=still(host.dataset.tone,size(),true,stage);return}
     if(canvas.parentNode!==host)host.replaceChildren(canvas)
     seen=true;watch?.observe(host);wake()
   }

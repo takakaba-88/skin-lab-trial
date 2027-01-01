@@ -3,6 +3,10 @@
 #cover.landing .stage31{position:relative;background:var(--field);border-radius:0 0 48px 48px;padding:0 24px 30px;transition:background-color .7s;overflow:hidden}
 #cover.landing .logo24{display:flex;align-items:center;gap:8px;max-width:1080px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 0 0}
 #cover.landing .logo24 svg{color:var(--ink)}
+/* Opened inside LINE or another app, or at an old address: one line above everything else. */
+#cover.landing #inside35{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:1080px;min-height:44px;margin:calc(10px + env(safe-area-inset-top)) auto 0;padding:5px 5px 5px 18px;border:0;border-radius:99px;background:#fff;font:.86rem/1.4 system-ui,"Yu Gothic UI",sans-serif;text-align:left;color:var(--ink)}
+#cover.landing #inside35 b{flex:none;padding:7px 14px;border-radius:99px;background:var(--sun);font:.86rem/1.4 var(--round)}
+#cover.landing #inside35+.logo24{padding-top:8px}
 #cover.landing .logo24 span{font:1.5rem/1.2 var(--round);letter-spacing:.02em;color:var(--ink)}
 #cover.landing #help24{margin-left:auto;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:#fff;font-size:.95rem}
 #cover.landing .hero31{max-width:1080px;margin:0 auto}
@@ -18,6 +22,9 @@
 #cover.landing #needs26 *{font-style:normal}
 #cover.landing #needs26 span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--ink);font:1.1rem/1 var(--round)}
 #cover.landing .privacy24{display:block;margin-top:12px;text-align:center;font-size:.9rem;line-height:1.6;color:var(--ink)}
+#cover.landing :is(.privacy24,.made31) span{display:inline-block}
+#cover.landing #carry35{display:flex;width:max-content;max-width:100%;min-height:46px;margin:10px auto 0;padding:9px 22px;border:0;border-radius:99px;background:#fff;font:.95rem/1.45 var(--round);color:var(--ink)}
+#cover.landing #carry35[hidden]{display:none}
 #cover.landing .below31{max-width:1080px;margin:0 auto;padding:26px 16px 40px}
 #cover.landing .tiles31{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #cover.landing .tiles31 button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:196px;padding:20px 18px;border:0;border-radius:34px;background:#fff;text-align:left;overflow:hidden;font:1.2rem/1.4 var(--round);color:var(--ink)}
@@ -53,7 +60,9 @@
 body>details:last-of-type{font-size:.8125rem;text-align:center;background:transparent;color:var(--quiet);padding:14px;margin:0 auto;max-width:720px}
 body>details:last-of-type pre{text-align:left;overflow-wrap:anywhere}
 @media(hover:hover){#cover.landing .tiles31 button:hover img{transform:rotate(-8deg) scale(1.08)}#cover.landing #needs26:hover{background:#322d72}}
-@media(max-height:700px) and (max-width:700px){#cover.landing #poke31{width:min(52vw,31svh)}#cover.landing h1{margin-top:14px}#cover.landing .invite24>p{margin:8px auto 14px}#cover.landing #needs26{min-height:60px}}
+@media(max-height:700px) and (max-width:700px){#cover.landing #poke31{width:min(52vw,31svh)}#cover.landing #inside35~.hero31 #poke31{width:min(40vw,22svh)}#cover.landing h1{margin-top:14px}#cover.landing .invite24>p{margin:8px auto 14px}#cover.landing #needs26{min-height:60px}}
+/* The two lines of the heading stay two on the narrowest phones, so the button is in sight. */
+@media(max-width:340px){#cover.landing h1{font-size:1.82rem}}
 @media(max-width:374px){
   #cover.landing .tiles31 #shop29 img{width:124px;height:124px;right:-22px;bottom:-26px}
   #cover.landing .tiles31 #shop29{min-height:164px}
@@ -69,6 +78,7 @@ body>details:last-of-type pre{text-align:left;overflow-wrap:anywhere}
   #cover.landing .worry31{margin-top:-30px;font-size:1.25rem;padding:12px 28px}
   #cover.landing :is(h1,.invite24>p,.privacy24){text-align:left;margin-inline:0}
   #cover.landing .invite24>p{font-size:1.15rem;margin-block:18px 28px;text-wrap:pretty}
+  #cover.landing #carry35{margin-inline:0}
   #cover.landing #needs26{width:auto;padding:0 34px 0 44px}
   #cover.landing .below31{padding:34px 48px 60px}
   #cover.landing .tiles31{grid-template-columns:1.6fr 1fr 1fr;gap:16px}
